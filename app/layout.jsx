@@ -1,8 +1,8 @@
-import { Michroma, Inter, JetBrains_Mono } from "next/font/google";
+import { Marcellus, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Michroma({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
+const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
@@ -10,7 +10,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Istack Integrated Solutions Ltd. · Web apps and data systems · Founded by Isah Garba Isah",
+  title: "Istack Integrated Solutions Ltd. · Websites, software and data systems in Northern Nigeria",
   description:
     "Istack Integrated Solutions Ltd., founded by full-stack developer Isah Garba Isah in Katsina, Nigeria, builds websites, web apps, backend systems and data solutions for businesses, schools and organisations.",
   keywords: [
@@ -34,7 +34,7 @@ export const metadata = {
   twitter: { card: "summary_large_image", images: [{ url: "/isah-garba.webp", width: 640, height: 640 }] },
 };
 
-export const viewport = { themeColor: "#ffffff" };
+export const viewport = { themeColor: "#1c2554" };
 
 export default function RootLayout({ children }) {
   return (

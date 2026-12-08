@@ -1,16 +1,14 @@
-export default function LogoMark({ size = 30 }) {
+export default function LogoMark({ size = 38 }) {
+  const angles = [0, 45, 90, 135, 180, 225, 270, 315];
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <defs>
-        <linearGradient id="istack-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ff3d2e" />
-          <stop offset="1" stopColor="#ffb800" />
-        </linearGradient>
-      </defs>
-      <rect x="3" y="3" width="6" height="26" fill="url(#istack-g)" />
-      <rect x="13" y="3" width="16" height="6" fill="currentColor" />
-      <rect x="13" y="13" width="16" height="6" fill="currentColor" />
-      <rect x="13" y="23" width="16" height="6" fill="currentColor" />
+    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M4 40V16C4 8.3 11.2 2 20 2s16 6.3 16 14v24z" fill="#1c2554" />
+      <g fill="#c8962e">
+        {angles.map((a) => (
+          <path key={a} d="M20 20.5 C23 17 23 13 20 10 C17 13 17 17 20 20.5Z" transform={`rotate(${a} 20 22)`} />
+        ))}
+      </g>
+      <circle cx="20" cy="22" r="2.2" fill="#1c2554" />
     </svg>
   );
 }

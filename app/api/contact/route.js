@@ -71,7 +71,7 @@ export async function POST(req) {
         userAgent: clean(req.headers.get("user-agent") || "", 400) || null,
       },
     });
-    return NextResponse.json({ ok: true, message: "Request received. I'll reply within 24 hours." }, { status: 201 });
+    return NextResponse.json({ ok: true, message: "Request received. We'll reply within one working day." }, { status: 201 });
   } catch (err) {
     console.error("contact: failed to save message", err);
     return NextResponse.json({ error: "Inbox not available." }, { status: 503 });

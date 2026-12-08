@@ -4,7 +4,7 @@ import { useState } from "react";
 
 function summary(d) {
   return [
-    `Hello Isah, I'd like to work with you.`,
+    `Hello Istack, I'd like to discuss a project.`,
     ``,
     `Name: ${d.name || ""}`,
     `Email: ${d.email || ""}`,
@@ -37,7 +37,7 @@ export default function HireForm({ options, email, whatsapp }) {
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
         form.reset();
-        setState({ status: "ok", msg: json.message || "Request received. I'll reply within 24 hours." });
+        setState({ status: "ok", msg: json.message || "Request received. We'll reply within one working day." });
       } else if (res.status === 503) {
         const text = summary(data);
         setState({
@@ -58,7 +58,7 @@ export default function HireForm({ options, email, whatsapp }) {
     <form className="hire-form" onSubmit={onSubmit}>
       <div className="row2">
         <label className="field">
-          <span>Your name *</span>
+          <span>Full name *</span>
           <input name="name" required maxLength={120} autoComplete="name" />
         </label>
         <label className="field">
@@ -72,7 +72,7 @@ export default function HireForm({ options, email, whatsapp }) {
           <input name="phone" type="tel" maxLength={40} autoComplete="tel" />
         </label>
         <label className="field">
-          <span>Company</span>
+          <span>Organisation</span>
           <input name="company" maxLength={160} autoComplete="organization" />
         </label>
       </div>
@@ -111,14 +111,14 @@ export default function HireForm({ options, email, whatsapp }) {
       </div>
 
       <label className="field">
-        <span>Tell me about it *</span>
+        <span>Project details *</span>
         <textarea
           name="message"
           required
           minLength={10}
           maxLength={5000}
           rows={5}
-          placeholder="What are you building, who is it for, and what does done look like?"
+          placeholder="What do you need, who is it for, and when do you need it?"
         />
       </label>
 
@@ -126,7 +126,7 @@ export default function HireForm({ options, email, whatsapp }) {
       <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
 
       <button className="btn btn-dark btn-wide" type="submit" disabled={state.status === "sending"}>
-        {state.status === "sending" ? "Sending…" : "Send request →"}
+        {state.status === "sending" ? "Sending…" : "Send request"}
       </button>
 
       {state.msg && (
