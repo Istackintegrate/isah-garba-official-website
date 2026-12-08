@@ -24,10 +24,10 @@ export const metadata = {
   openGraph: {
     title: "Isah Garba Isah · Istack Integrated Solutions Ltd.",
     description: "Technology & data professional building web interfaces, clean data and digital systems.",
-    images: ["/og.jpg"],
+    images: [{ url: "/isah-garba.webp", width: 640, height: 640 }],
     type: "website",
   },
-  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", images: [{ url: "/isah-garba.webp", width: 640, height: 640 }] },
 };
 
 export const viewport = { themeColor: "#06080c" };

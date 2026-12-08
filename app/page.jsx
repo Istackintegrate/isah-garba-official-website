@@ -84,8 +84,8 @@ export default function Home() {
                   <Image
                     src={person.photo}
                     alt={`Portrait of ${person.name}`}
-                    width={900}
-                    height={900}
+                    width={640}
+                    height={640}
                     priority
                     sizes="(max-width: 900px) 80vw, 420px"
                   />
