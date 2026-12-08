@@ -19,6 +19,11 @@ model ContactMessage {
   id        String        @id @default(cuid())
   name      String        @db.VarChar(120)
   email     String        @db.VarChar(200)
+  phone     String?       @db.VarChar(40)
+  company   String?       @db.VarChar(160)
+  service   String?       @db.VarChar(80)
+  budget    String?       @db.VarChar(40)
+  timeline  String?       @db.VarChar(40)
   subject   String?       @db.VarChar(200)
   message   String        @db.Text
   status    MessageStatus @default(NEW)

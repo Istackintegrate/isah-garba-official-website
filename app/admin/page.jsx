@@ -49,6 +49,17 @@ export default async function AdminPage({ searchParams }) {
             <p className="muted">
               {m.name} · <a href={`mailto:${m.email}?subject=${encodeURIComponent("Re: " + (m.subject || "your message"))}`}>{m.email}</a>
             </p>
+            <div className="admin-facts mono">
+              {m.service && <span>need: {m.service}</span>}
+              {m.budget && <span>budget: {m.budget}</span>}
+              {m.timeline && <span>timeline: {m.timeline}</span>}
+              {m.company && <span>company: {m.company}</span>}
+              {m.phone && (
+                <span>
+                  phone: <a href={`https://wa.me/${m.phone.replace(/[^0-9]/g, "").replace(/^0/, "234")}`}>{m.phone}</a>
+                </span>
+              )}
+            </div>
             <p className="admin-body">{m.message}</p>
             <div className="admin-actions">
               {m.status !== "READ" && (

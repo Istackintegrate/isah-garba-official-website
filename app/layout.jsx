@@ -1,7 +1,8 @@
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Michroma, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const display = Michroma({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
@@ -9,32 +10,35 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Isah Garba Isah · Istack Integrated Solutions Ltd.",
+  title: "Isah Garba Isah · Full-Stack Developer · Istack Integrated Solutions Ltd.",
   description:
-    "Official website of Isah Garba Isah: technology and data professional in Katsina, Nigeria. Web development, UI/UX design, data collection and validation, ICT support and research writing.",
+    "Hire Isah Garba Isah, full-stack developer and founder of Istack Integrated Solutions Ltd. in Katsina, Nigeria: web apps, websites, backend APIs, databases, UI/UX and data systems.",
   keywords: [
     "Isah Garba Isah",
     "Istack Integrated Solutions",
     "Katsina",
-    "web developer Katsina",
+    "full-stack developer Katsina",
+    "web developer Nigeria",
+    "hire developer Katsina",
+    "Gradepy Technologies",
     "UI/UX designer Nigeria",
     "data validation",
     "KoboCollect",
   ],
   openGraph: {
-    title: "Isah Garba Isah · Istack Integrated Solutions Ltd.",
-    description: "Technology & data professional building web interfaces, clean data and digital systems.",
+    title: "Isah Garba Isah · Full-Stack Developer",
+    description: "Founder of Istack Integrated Solutions Ltd. Web apps, APIs, databases and data systems, built end to end.",
     images: [{ url: "/isah-garba.webp", width: 640, height: 640 }],
     type: "website",
   },
   twitter: { card: "summary_large_image", images: [{ url: "/isah-garba.webp", width: 640, height: 640 }] },
 };
 
-export const viewport = { themeColor: "#06080c" };
+export const viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -34,7 +34,12 @@ export async function POST(req) {
 
   const name = clean(body.name, 120);
   const email = clean(body.email, 200);
-  const subject = clean(body.subject, 200);
+  const phone = clean(body.phone, 40);
+  const company = clean(body.company, 160);
+  const service = clean(body.service, 80);
+  const budget = clean(body.budget, 40);
+  const timeline = clean(body.timeline, 40);
+  const subject = clean(body.subject, 200) || (service ? `Enquiry: ${service}` : "");
   const message = clean(body.message, 5000);
 
   if (name.length < 2) return NextResponse.json({ error: "Please enter your name." }, { status: 422 });
@@ -56,12 +61,17 @@ export async function POST(req) {
       data: {
         name,
         email,
+        phone: phone || null,
+        company: company || null,
+        service: service || null,
+        budget: budget || null,
+        timeline: timeline || null,
         subject: subject || null,
         message,
         userAgent: clean(req.headers.get("user-agent") || "", 400) || null,
       },
     });
-    return NextResponse.json({ ok: true, message: "Message received. I'll get back to you soon." }, { status: 201 });
+    return NextResponse.json({ ok: true, message: "Request received. I'll reply within 24 hours." }, { status: 201 });
   } catch (err) {
     console.error("contact: failed to save message", err);
     return NextResponse.json({ error: "Inbox not available." }, { status: 503 });
