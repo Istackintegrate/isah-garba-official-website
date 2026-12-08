@@ -24,6 +24,7 @@ export default function Nav() {
   const close = () => setOpen(false);
 
   return (
+    <>
     <header className="nav">
       <div className="container nav-inner">
         <a href="/" className="logo" onClick={close} aria-label="Istack Integrated Solutions, home">
@@ -52,6 +53,7 @@ export default function Nav() {
           <span />
         </button>
       </div>
+    </header>
 
       <div id="mobile-menu" className={`menu-overlay ${open ? "open" : ""}`} aria-hidden={!open}>
         <nav className="container menu-links" aria-label="Mobile">
@@ -66,6 +68,6 @@ export default function Nav() {
           <p className="menu-foot">Istack Integrated Solutions Ltd. · Katsina, Nigeria</p>
         </nav>
       </div>
-    </header>
+    </>
   );
 }
