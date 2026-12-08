@@ -219,15 +219,19 @@ export default async function Home() {
         </section>
 
         {/* ───────── INSIGHTS ───────── */}
-        {posts.length > 0 && (
-          <section className="section">
-            <div className="container">
-              <div className="insights-head">
-                <Heading kicker="Insights" title="Practical guides from our team" />
-                <a href="/blog" className="text-link">
-                  See all insights
-                </a>
-              </div>
+        <section id="insights" className="section">
+          <div className="container">
+            <div className="insights-head">
+              <Heading
+                kicker="Insights"
+                title="Practical guides from our team"
+                lead="Plain-language advice on websites, software, data and going digital, written for organisations in Northern Nigeria."
+              />
+              <a href="/blog" className="text-link">
+                Visit the blog
+              </a>
+            </div>
+            {posts.length > 0 ? (
               <div className="insights">
                 {posts.map((p) => (
                   <a key={p.slug} href={`/blog/${p.slug}`} className="insight reveal">
@@ -237,9 +241,20 @@ export default async function Home() {
                   </a>
                 ))}
               </div>
-            </div>
-          </section>
-        )}
+            ) : (
+              <div className="insights-empty reveal">
+                <Rosette size={56} stroke="#c8962e" width={2} />
+                <div>
+                  <h3>Our first guides are being prepared</h3>
+                  <p>
+                    New articles are reviewed by our founder before they go live. Is there a question you&apos;d like us to
+                    answer? <a href="#contact">Suggest a topic</a>.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
 
         {/* ───────── CONTACT ───────── */}
         <section id="contact" className="section contact">

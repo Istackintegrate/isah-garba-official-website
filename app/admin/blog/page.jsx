@@ -1,6 +1,6 @@
 import { getPrisma } from "@/lib/prisma";
 import { emailConfigured } from "@/lib/email";
-import { APPROVER_EMAIL } from "@/lib/site";
+import { APPROVER_EMAIL, siteUrl } from "@/lib/site";
 import { BLOG_MODEL } from "@/lib/ai";
 import { generateAction, decideAction, resendAction, deleteAction } from "./actions";
 import GenerateButton from "./GenerateButton";
@@ -52,6 +52,26 @@ export default async function AdminBlog({ searchParams }) {
           <GenerateButton />
         </form>
         <p className="tiny-note">Model: {BLOG_MODEL}</p>
+      </section>
+
+      <section className="connector-card">
+        <h2>Claude connector (MCP)</h2>
+        <p className="muted">
+          Manage the blog from any Claude chat: ask Claude to write a post, list drafts or edit one. Drafts still come to
+          your email for approval; Claude can&apos;t publish.
+        </p>
+        {process.env.MCP_SECRET ? (
+          <>
+            <code className="connector-url">{`${siteUrl()}/api/mcp/${process.env.MCP_SECRET}`}</code>
+            <ol>
+              <li>In Claude, open Settings → Connectors → Add custom connector.</li>
+              <li>Name it &ldquo;Istack blog&rdquo; and paste the URL above. Leave the OAuth fields empty.</li>
+              <li>Keep this URL private: anyone with it can submit drafts.</li>
+            </ol>
+          </>
+        ) : (
+          <p className="admin-warn">MCP_SECRET isn&apos;t set, so the connector is off.</p>
+        )}
       </section>
 
       <h2 className="admin-sub">Waiting for approval ({pending.length})</h2>

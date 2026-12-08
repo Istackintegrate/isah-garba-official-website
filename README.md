@@ -21,6 +21,9 @@ Next.js (App Router) front end with a Prisma + Neon Postgres backend, deployed o
 - The writer runs on Vercel AI Gateway (default model `anthropic/claude-haiku-5.5`, change with `BLOG_MODEL`). On Vercel it authenticates with the project's OIDC token, so no key is needed.
 - Its instructions (who Istack is, the audience, and rules such as never inventing statistics or clients) live in `lib/ai.js`.
 
+## Claude connector (MCP)
+`/api/mcp/<MCP_SECRET>` is a Model Context Protocol server (Streamable HTTP, stateless). Add it in Claude under Settings → Connectors → Add custom connector. Tools: `list_posts`, `get_post`, `submit_draft`, `generate_draft`, `update_draft`, `resend_approval_email`, `delete_draft`. There is no publish tool: every draft is emailed for approval. The full URL is shown on `/admin/blog`.
+
 ## Environment variables
 | Key | Purpose |
 | --- | --- |
@@ -30,6 +33,7 @@ Next.js (App Router) front end with a Prisma + Neon Postgres backend, deployed o
 | `APPROVER_EMAIL` | Who approves posts (default isahstack@gmail.com) |
 | `CRON_SECRET` | Protects the weekly writer job |
 | `BLOG_MODEL` | Optional AI Gateway model id |
+| `MCP_SECRET` | Secret part of the Claude connector URL |
 
 ## Local development
 ```bash
