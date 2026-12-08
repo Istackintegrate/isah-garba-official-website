@@ -1,0 +1,30 @@
+// All database access goes through Prisma: no raw SQL anywhere in this project.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MessageStatus {
+  NEW
+  READ
+  ARCHIVED
+}
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String        @db.VarChar(120)
+  email     String        @db.VarChar(200)
+  subject   String?       @db.VarChar(200)
+  message   String        @db.Text
+  status    MessageStatus @default(NEW)
+  userAgent String?       @db.VarChar(400)
+  createdAt DateTime      @default(now())
+
+  @@index([createdAt])
+  @@index([status])
+}

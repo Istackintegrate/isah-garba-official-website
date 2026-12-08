@@ -1,0 +1,78 @@
+import { getPrisma } from "@/lib/prisma";
+import { setStatus, deleteMessage } from "./actions";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Inbox · Istack admin", robots: { index: false, follow: false } };
+
+export default async function AdminPage({ searchParams }) {
+  const prisma = getPrisma();
+  const params = await searchParams;
+  const filter = ["NEW", "READ", "ARCHIVED"].includes(params?.status) ? params.status : undefined;
+
+  if (!prisma) {
+    return (
+      <main className="admin container">
+        <h1>Inbox</h1>
+        <p className="muted">No database connected yet. Connect a Neon database to this project in Vercel → Storage, then redeploy.</p>
+      </main>
+    );
+  }
+
+  const [messages, counts] = await Promise.all([
+    prisma.contactMessage.findMany({ where: filter ? { status: filter } : undefined, orderBy: { createdAt: "desc" }, take: 200 }),
+    prisma.contactMessage.groupBy({ by: ["status"], _count: { _all: true } }),
+  ]);
+  const count = (s) => counts.find((c) => c.status === s)?._count._all ?? 0;
+
+  return (
+    <main className="admin container">
+      <div className="admin-head">
+        <h1>
+          <span className="accent mono">~/</span>inbox
+        </h1>
+        <nav className="admin-tabs mono">
+          <a href="/admin" className={!filter ? "active" : ""}>all</a>
+          <a href="/admin?status=NEW" className={filter === "NEW" ? "active" : ""}>new ({count("NEW")})</a>
+          <a href="/admin?status=READ" className={filter === "READ" ? "active" : ""}>read ({count("READ")})</a>
+          <a href="/admin?status=ARCHIVED" className={filter === "ARCHIVED" ? "active" : ""}>archived ({count("ARCHIVED")})</a>
+        </nav>
+      </div>
+      {messages.length === 0 && <p className="muted">No messages here yet.</p>}
+      <div className="admin-list">
+        {messages.map((m) => (
+          <article key={m.id} className={`admin-msg ${m.status === "NEW" ? "is-new" : ""}`}>
+            <div className="admin-meta mono">
+              <span className="accent">{m.status}</span>
+              <span className="muted">{new Date(m.createdAt).toLocaleString("en-GB", { timeZone: "Africa/Lagos" })}</span>
+            </div>
+            <h3>{m.subject || "(no subject)"}</h3>
+            <p className="muted">
+              {m.name} · <a href={`mailto:${m.email}?subject=${encodeURIComponent("Re: " + (m.subject || "your message"))}`}>{m.email}</a>
+            </p>
+            <p className="admin-body">{m.message}</p>
+            <div className="admin-actions">
+              {m.status !== "READ" && (
+                <form action={setStatus}>
+                  <input type="hidden" name="id" value={m.id} />
+                  <input type="hidden" name="status" value="READ" />
+                  <button className="btn btn-sm btn-ghost">mark read</button>
+                </form>
+              )}
+              {m.status !== "ARCHIVED" && (
+                <form action={setStatus}>
+                  <input type="hidden" name="id" value={m.id} />
+                  <input type="hidden" name="status" value="ARCHIVED" />
+                  <button className="btn btn-sm btn-ghost">archive</button>
+                </form>
+              )}
+              <form action={deleteMessage}>
+                <input type="hidden" name="id" value={m.id} />
+                <button className="btn btn-sm btn-danger">delete</button>
+              </form>
+            </div>
+          </article>
+        ))}
+      </div>
+    </main>
+  );
+}
