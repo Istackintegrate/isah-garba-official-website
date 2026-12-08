@@ -1,64 +1,70 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import LogoMark from "./Logo";
 
 const LINKS = [
-  ["What I do", "#services"],
-  ["Work", "#work"],
-  ["About", "#about"],
-  ["Experience", "#experience"],
+  ["What we do", "/#services"],
+  ["Our work", "/#work"],
+  ["Founder", "/#founder"],
+  ["Blog", "/blog"],
+  ["Contact", "/#hire"],
 ];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const close = () => setOpen(false);
 
   return (
-    <header className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
+    <header className="nav">
       <div className="container nav-inner">
-        <a href="#top" className="logo" onClick={close} aria-label="Isah Garba Isah, home">
-          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-            <defs>
-              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#ff3d2e" />
-                <stop offset="1" stopColor="#ffb800" />
-              </linearGradient>
-            </defs>
-            <rect x="3" y="3" width="6" height="26" fill="url(#lg)" />
-            <rect x="13" y="3" width="16" height="6" fill="#0b0b0c" />
-            <rect x="13" y="13" width="16" height="6" fill="#0b0b0c" />
-            <rect x="13" y="23" width="16" height="6" fill="#0b0b0c" />
-          </svg>
-          <span className="logo-word display">ISAH GARBA</span>
+        <a href="/" className="logo" onClick={close} aria-label="Istack Integrated Solutions, home">
+          <LogoMark />
+          <span className="logo-word display">ISTACK</span>
         </a>
-        <nav className={`nav-links ${open ? "open" : ""}`} aria-label="Main">
+        <nav className="nav-links" aria-label="Main">
           {LINKS.map(([label, href]) => (
-            <a key={href} href={href} onClick={close}>
+            <a key={href} href={href}>
               {label}
             </a>
           ))}
-          <a href="#hire" className="btn btn-dark btn-sm" onClick={close}>
-            Hire me
+          <a href="/#hire" className="btn btn-dark btn-sm">
+            Start a project
           </a>
         </nav>
         <button
           className={`burger ${open ? "open" : ""}`}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="mobile-menu"
           onClick={() => setOpen((o) => !o)}
         >
           <span />
           <span />
+          <span />
         </button>
+      </div>
+
+      <div id="mobile-menu" className={`menu-overlay ${open ? "open" : ""}`} aria-hidden={!open}>
+        <nav className="container menu-links" aria-label="Mobile">
+          {LINKS.map(([label, href]) => (
+            <a key={href} href={href} onClick={close} tabIndex={open ? 0 : -1} className="display">
+              {label}
+            </a>
+          ))}
+          <a href="/#hire" onClick={close} tabIndex={open ? 0 : -1} className="btn btn-dark btn-block">
+            Start a project
+          </a>
+          <p className="menu-foot">Istack Integrated Solutions Ltd. · Katsina, Nigeria</p>
+        </nav>
       </div>
     </header>
   );

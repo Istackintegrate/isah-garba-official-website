@@ -1,3 +1,3 @@
 export default function robots() {
-  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api"] }] };
+  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api", "/blog/review"] }] };
 }

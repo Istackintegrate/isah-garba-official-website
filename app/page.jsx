@@ -1,13 +1,35 @@
 import Image from "next/image";
 import Nav from "./components/Nav";
+import Footer from "./components/Footer";
 import Reveal from "./components/Reveal";
 import HireForm from "./components/HireForm";
-import { person, ventures, about, pillars, projects, experience, stack, hireOptions } from "@/lib/content";
+import HeroArt from "./components/HeroArt";
+import { person, company, ventures, about, pillars, projects, experience, stack, hireOptions } from "@/lib/content";
+import { getPublishedPosts } from "@/lib/blog";
 
-function Arrow() {
+export const revalidate = 300;
+
+function Chevron() {
   return (
     <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
       <path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+function Bolt() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Shield() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
     </svg>
   );
 }
@@ -21,8 +43,10 @@ function SectionTitle({ kicker, title, center }) {
   );
 }
 
-export default function Home() {
-  const year = new Date().getFullYear();
+const fmt = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+export default async function Home() {
+  const posts = await getPublishedPosts(3);
   const live = projects.filter((p) => p.url.startsWith("http")).length + 1;
 
   return (
@@ -34,104 +58,51 @@ export default function Home() {
         <section className="hero">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="kicker grad-text">From idea to production</p>
+              <p className="eyebrow">
+                <span className="eb-a">{company.eyebrowA}</span> <span className="eb-b">{company.eyebrowB}</span>
+              </p>
               <h1 className="display hero-title">
-                Full-stack
-                <br />
-                software
-                <br />
-                <span className="grad-text">that works.</span>
-              </h1>
-              <p className="hero-sub">
-                I&apos;m <strong>{person.name}</strong>, founder of {person.company} I build web apps end to end:
-                interfaces, APIs, databases and deployment.
-              </p>
-              <p className="hero-sub muted">
-                Available for freelance projects, contracts and full-time roles. Tell me what you need and I&apos;ll
-                reply within a day.
-              </p>
-              <div className="cta-row">
-                <a href="#hire" className="btn btn-dark">
-                  Hire me <Arrow />
-                </a>
-                <a href="#work" className="btn btn-light">
-                  See my work <Arrow />
-                </a>
-              </div>
-              <div className="badges">
-                <span className="badge">
-                  <span className="live-dot" /> {live} projects live
-                </span>
-                {ventures.map((v) => (
-                  <span key={v.org} className="badge">
-                    {v.role} · {v.org}
+                {company.headline.map((l) => (
+                  <span key={l} className="line">
+                    {l}
                   </span>
                 ))}
+                <span className="line hot">
+                  <span className="hot-a">{company.headlineHot[0]}</span> <span className="hot-b">{company.headlineHot[1]}</span>
+                </span>
+              </h1>
+              <p className="hero-sub">{company.intro}</p>
+              <p className="hero-sub">{company.intro2}</p>
+              <div className="cta-row">
+                <a href="#work" className="btn btn-dark btn-hero">
+                  See our work <Chevron />
+                </a>
+                <a href="#hire" className="btn btn-light btn-hero">
+                  Start a project <Chevron />
+                </a>
               </div>
+              <ul className="badges">
+                <li>
+                  <Bolt /> {live} projects live
+                </li>
+                <li>
+                  <Shield /> Founder-led · Katsina, Nigeria
+                </li>
+              </ul>
             </div>
-
-            <div className="hero-visual">
-              <div className="device">
-                <div className="device-bar">
-                  <span />
-                  <span />
-                  <span />
-                  <em>istack · profile</em>
-                </div>
-                <div className="device-body">
-                  <div className="portrait">
-                    <Image
-                      src={person.photo}
-                      alt={`Portrait of ${person.name}`}
-                      width={640}
-                      height={640}
-                      priority
-                      sizes="(max-width: 900px) 60vw, 300px"
-                    />
-                  </div>
-                  <div className="device-side">
-                    <p className="mono tiny muted">ROLE</p>
-                    <p className="side-strong">{person.title}</p>
-                    <p className="mono tiny muted">BASED IN</p>
-                    <p className="side-strong">{person.location}</p>
-                    <div className="bars" aria-hidden="true">
-                      {[38, 52, 46, 64, 58, 76, 70, 92].map((h, i) => (
-                        <span key={i} style={{ height: `${h}%` }} className={i === 7 ? "hot" : ""} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="float-card api mono" aria-hidden="true">
-                <span className="m">POST</span> /api/projects <span className="ok">201</span>
-              </div>
-              <div className="float-card db mono" aria-hidden="true">
-                <svg width="16" height="18" viewBox="0 0 18 20">
-                  <ellipse cx="9" cy="4" rx="8" ry="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                  <path d="M1 4v12c0 1.7 3.6 3 8 3s8-1.3 8-3V4M1 10c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                </svg>
-                postgres · prisma
-              </div>
-
-              <div className="layer-line mono">
-                <span>Frontend</span>
-                <span>Backend</span>
-                <span>Data</span>
-              </div>
-            </div>
+            <HeroArt />
           </div>
         </section>
 
-        {/* ───────── WHAT I DO ───────── */}
+        {/* ───────── WHAT WE DO ───────── */}
         <section id="services" className="section">
           <div className="container">
-            <SectionTitle title="What I do" center />
+            <SectionTitle title="What we do" center />
             <div className="pillars">
               {pillars.map((p) => (
                 <article key={p.num} className="pillar reveal" style={{ "--top": p.color }}>
-                  <p className="mono tiny pillar-tag" style={{ color: p.color }}>
-                    {p.num} · {p.tag.toUpperCase()}
+                  <p className="pillar-tag" style={{ color: p.color }}>
+                    {p.num} · {p.tag}
                   </p>
                   <h3 className="display">{p.title}</h3>
                   <p className="muted small">{p.tagline}</p>
@@ -141,7 +112,7 @@ export default function Home() {
                     ))}
                   </ul>
                   <a href="#hire" className="pill-btn" style={{ background: p.color }}>
-                    Start a project <Arrow />
+                    Start a project <Chevron />
                   </a>
                   <span className="pillar-num display" aria-hidden="true">
                     {p.num}
@@ -155,14 +126,14 @@ export default function Home() {
         {/* ───────── WORK ───────── */}
         <section id="work" className="section section-grey">
           <div className="container">
-            <SectionTitle kicker="Built & shipped" title="My work" />
+            <SectionTitle kicker="Built and shipped" title="Our work" />
             <div className="projects">
               {projects.map((p) => (
                 <article key={p.name} className="project reveal">
                   <div className="project-top">
-                    <span className="mono tiny muted">{p.kind.toUpperCase()}</span>
-                    <span className="live mono tiny">
-                      <span className="live-dot" /> LIVE
+                    <span className="project-kind">{p.kind}</span>
+                    <span className="live">
+                      <span className="live-dot" /> Live
                     </span>
                   </div>
                   <h3>{p.name}</h3>
@@ -186,60 +157,63 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <p className="center-link reveal">
-              <a href="#hire">
-                Want something like this? Let&apos;s talk <Arrow />
-              </a>
-            </p>
           </div>
         </section>
 
-        {/* ───────── ABOUT ───────── */}
-        <section id="about" className="section">
-          <div className="container about-grid">
+        {/* ───────── FOUNDER ───────── */}
+        <section id="founder" className="section">
+          <div className="container founder-grid">
+            <div className="founder-photo reveal">
+              <Image
+                src={person.photo}
+                alt={`Portrait of ${person.name}`}
+                width={640}
+                height={640}
+                sizes="(max-width: 900px) 90vw, 420px"
+              />
+            </div>
             <div className="reveal">
-              <SectionTitle kicker="About" title="Engineer. Founder. Operator." />
+              <SectionTitle kicker="Meet the founder" title={person.name} />
+              <ul className="founder-roles">
+                {ventures.map((v) => (
+                  <li key={v.org}>
+                    <strong>{v.role}</strong>, {v.org}
+                  </li>
+                ))}
+                <li>
+                  <strong>Full-stack developer</strong>: React, Next.js, Node.js, Prisma, PostgreSQL
+                </li>
+              </ul>
               {about.map((p, i) => (
                 <p key={i} className={i === 0 ? "about-lead" : "about-p"}>
                   {p}
                 </p>
               ))}
-            </div>
-            <div className="stack-box reveal">
-              <p className="mono tiny muted">TOOLKIT</p>
-              {Object.entries(stack).map(([group, items]) => (
-                <div key={group} className="stack-row">
-                  <p className="stack-group">{group}</p>
-                  <div className="tags">
-                    {items.map((s) => (
-                      <span key={s} className="tag">
-                        {s}
-                      </span>
-                    ))}
+              <div className="stack-box">
+                {Object.entries(stack).map(([group, items]) => (
+                  <div key={group} className="stack-row">
+                    <p className="stack-group">{group}</p>
+                    <div className="tags">
+                      {items.map((s) => (
+                        <span key={s} className="tag">
+                          {s}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              ))}
-              <div className="stack-row">
-                <p className="stack-group">Languages</p>
-                <div className="tags">
-                  <span className="tag">English · fluent</span>
-                  <span className="tag">Hausa · fluent</span>
-                </div>
+                ))}
               </div>
             </div>
           </div>
-        </section>
 
-        {/* ───────── EXPERIENCE ───────── */}
-        <section id="experience" className="section section-grey">
           <div className="container">
-            <SectionTitle kicker="Track record" title="Experience" />
+            <h3 className="track-title display reveal">Track record</h3>
             <div className="timeline">
               {experience.map((e) => (
                 <article key={e.role + e.org} className="t-item reveal">
-                  <p className="t-period mono tiny">{e.period}</p>
+                  <p className="t-period">{e.period}</p>
                   <div className="t-body">
-                    <h3>{e.role}</h3>
+                    <h4>{e.role}</h4>
                     <p className="t-org">{e.org}</p>
                     <ul>
                       {e.points.map((pt) => (
@@ -253,20 +227,50 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ───────── BLOG ───────── */}
+        {posts.length > 0 && (
+          <section className="section section-grey">
+            <div className="container">
+              <div className="blog-head reveal">
+                <div>
+                  <p className="eyebrow small-eb">
+                    <span className="eb-a">From</span> <span className="eb-b">the blog</span>
+                  </p>
+                  <h2 className="display">Latest guides</h2>
+                </div>
+                <a href="/blog" className="all-link">
+                  All posts <Chevron />
+                </a>
+              </div>
+              <div className="guides">
+                {posts.map((p) => (
+                  <a key={p.slug} href={`/blog/${p.slug}`} className="guide reveal">
+                    <h3>{p.title}</h3>
+                    <p>{p.excerpt}</p>
+                    <span className="guide-meta">
+                      {fmt(p.publishedAt)} · {p.readingMinutes} min read
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* ───────── HIRE ───────── */}
         <section id="hire" className="section hire">
           <div className="container">
             <SectionTitle title="Got something to build?" center />
             <p className="hire-lead reveal">
-              A project, a contract or a full-time role: send the details below and they land straight in my inbox. I
-              reply within 24 hours.
+              Tell us what it is. We work with businesses, schools and organisations directly, and with agencies that
+              need a delivery partner. Isah reads every request and replies within 24 hours.
             </p>
             <div className="hire-grid">
               <div className="reveal">
                 <HireForm options={hireOptions} email={person.email} whatsapp={person.whatsappNumber} />
               </div>
               <aside className="direct reveal">
-                <p className="mono tiny muted">OR REACH ME DIRECTLY</p>
+                <p className="direct-h">Or reach us directly</p>
                 <a className="direct-row" href={person.whatsapp} target="_blank" rel="noopener noreferrer">
                   <span className="direct-k">WhatsApp</span>
                   <span>{person.phone}</span>
@@ -280,57 +284,15 @@ export default function Home() {
                   <span>{person.phone}</span>
                 </a>
                 <div className="direct-row static">
-                  <span className="direct-k">Based in</span>
-                  <span>{person.location} · works remotely</span>
+                  <span className="direct-k">Office</span>
+                  <span>{person.location} · remote-friendly</span>
                 </div>
               </aside>
             </div>
           </div>
         </section>
       </main>
-
-      <footer className="footer">
-        <div className="container footer-grid">
-          <div>
-            <p className="logo-word display">
-              ISTACK<span className="grad-text">.</span>
-            </p>
-            <p className="footer-blurb">
-              {person.company} builds full-stack web products, data systems and digital services in Katsina, for
-              clients anywhere.
-            </p>
-          </div>
-          <div>
-            <p className="foot-h">Navigate</p>
-            <a href="#services">What I do</a>
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-          </div>
-          <div>
-            <p className="foot-h">Services</p>
-            <a href="#hire">Websites</a>
-            <a href="#hire">Web apps & SaaS</a>
-            <a href="#hire">Backend & APIs</a>
-            <a href="#hire">Data & reporting</a>
-          </div>
-          <div>
-            <p className="foot-h">Contact</p>
-            <a href={`mailto:${person.email}`}>{person.email}</a>
-            <a href={person.whatsapp} target="_blank" rel="noopener noreferrer">
-              WhatsApp
-            </a>
-            <a href={person.phoneHref}>{person.phone}</a>
-            <a href="#hire">Start a project</a>
-          </div>
-        </div>
-        <div className="container footer-bottom mono tiny">
-          <span>
-            © {year} {person.name} · {person.company} · {person.location}
-          </span>
-          <span className="grad-text">FROM IDEA TO PRODUCTION</span>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

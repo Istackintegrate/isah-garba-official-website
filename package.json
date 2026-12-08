@@ -14,7 +14,8 @@
     "@prisma/client": "^6.16.0",
     "next": "^15.5.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "@vercel/oidc": ">=2.0.0"
   },
   "devDependencies": {
     "prisma": "^6.16.0"

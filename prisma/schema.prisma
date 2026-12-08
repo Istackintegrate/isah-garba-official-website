@@ -33,3 +33,31 @@ model ContactMessage {
   @@index([createdAt])
   @@index([status])
 }
+
+enum PostStatus {
+  PENDING
+  PUBLISHED
+  REJECTED
+}
+
+// Blog posts drafted by the AI writer. Nothing is public until Isah approves
+// it from the email link (or the admin page).
+model BlogPost {
+  id             String     @id @default(cuid())
+  slug           String     @unique @db.VarChar(120)
+  title          String     @db.VarChar(200)
+  excerpt        String     @db.VarChar(400)
+  content        String     @db.Text
+  tags           String[]
+  topic          String?    @db.VarChar(300)
+  readingMinutes Int        @default(4)
+  status         PostStatus @default(PENDING)
+  reviewToken    String     @unique @db.VarChar(64)
+  emailSent      Boolean    @default(false)
+  emailError     String?    @db.VarChar(400)
+  createdAt      DateTime   @default(now())
+  reviewedAt     DateTime?
+  publishedAt    DateTime?
+
+  @@index([status, publishedAt])
+}

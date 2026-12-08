@@ -1,0 +1,68 @@
+import Nav from "../components/Nav";
+import Footer from "../components/Footer";
+import { getPublishedPosts } from "@/lib/blog";
+
+export const revalidate = 300;
+export const metadata = {
+  title: "Blog · Istack Integrated Solutions Ltd.",
+  description: "Practical guides on websites, web apps, backend systems and data from Istack Integrated Solutions in Katsina, Nigeria.",
+};
+
+const fmt = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+export default async function BlogIndex() {
+  const posts = await getPublishedPosts(60);
+  const [lead, ...rest] = posts;
+
+  return (
+    <>
+      <Nav />
+      <main className="blog-index">
+        <header className="container blog-hero">
+          <p className="eyebrow">
+            <span className="eb-a">From</span> <span className="eb-b">the blog</span>
+          </p>
+          <h1 className="display">Guides for building and running digital products</h1>
+          <p className="blog-intro">
+            Plain-language notes on websites, web apps, databases and data collection, written for businesses, schools
+            and developers in Northern Nigeria.
+          </p>
+        </header>
+
+        <div className="container">
+          {!lead && (
+            <div className="blog-empty">
+              <h2>The first guide is on its way</h2>
+              <p>New posts go up after Isah reviews them. In the meantime, tell us what you&apos;d like us to write about.</p>
+              <a href="/#hire" className="btn btn-dark">Suggest a topic</a>
+            </div>
+          )}
+
+          {lead && (
+            <a href={`/blog/${lead.slug}`} className="lead-post">
+              <span className="post-date">{fmt(lead.publishedAt)}</span>
+              <h2>{lead.title}</h2>
+              <p>{lead.excerpt}</p>
+              <span className="read-link">Read the guide · {lead.readingMinutes} min</span>
+            </a>
+          )}
+
+          {rest.length > 0 && (
+            <ol className="post-list">
+              {rest.map((p) => (
+                <li key={p.slug}>
+                  <a href={`/blog/${p.slug}`}>
+                    <span className="post-date">{fmt(p.publishedAt)}</span>
+                    <span className="post-title">{p.title}</span>
+                    <span className="post-excerpt">{p.excerpt}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

@@ -10,9 +10,9 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Isah Garba Isah · Full-Stack Developer · Istack Integrated Solutions Ltd.",
+  title: "Istack Integrated Solutions Ltd. · Web apps and data systems · Founded by Isah Garba Isah",
   description:
-    "Hire Isah Garba Isah, full-stack developer and founder of Istack Integrated Solutions Ltd. in Katsina, Nigeria: web apps, websites, backend APIs, databases, UI/UX and data systems.",
+    "Istack Integrated Solutions Ltd., founded by full-stack developer Isah Garba Isah in Katsina, Nigeria, builds websites, web apps, backend systems and data solutions for businesses, schools and organisations.",
   keywords: [
     "Isah Garba Isah",
     "Istack Integrated Solutions",
