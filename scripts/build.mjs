@@ -5,6 +5,10 @@ import { execSync } from "node:child_process";
 
 const run = (cmd) => execSync(cmd, { stdio: "inherit" });
 
+if (process.env.DATABASE_URL && !process.env.DATABASE_URL_UNPOOLED) {
+  process.env.DATABASE_URL_UNPOOLED = process.env.DATABASE_URL;
+}
+
 run("npx prisma generate");
 
 if (process.env.DATABASE_URL) {
