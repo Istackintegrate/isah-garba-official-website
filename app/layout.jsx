@@ -28,10 +28,9 @@ export const metadata = {
   openGraph: {
     title: "Isah Garba Isah · Full-Stack Developer",
     description: "Founder of Istack Integrated Solutions Ltd. Web apps, APIs, databases and data systems, built end to end.",
-    images: [{ url: "/isah-garba.webp", width: 640, height: 640 }],
     type: "website",
   },
-  twitter: { card: "summary_large_image", images: [{ url: "/isah-garba.webp", width: 640, height: 640 }] },
+  twitter: { card: "summary" },
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 

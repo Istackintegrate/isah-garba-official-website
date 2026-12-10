@@ -1,4 +1,3 @@
-import Image from "next/image";
 import GasNav from "./GasNav";
 import { GasMark } from "./GasLogo";
 import NewsletterForm from "../components/NewsletterForm";
@@ -184,9 +183,6 @@ export default function GasRefilSite() {
         {/* FOUNDER */}
         <section id="founder" className="g-section">
           <div className="container g-founder">
-            <div className="g-founder-photo">
-              <Image src={person.photo} alt={`${founder.name}, founder of GasRefil`} width={640} height={640} sizes="(max-width: 900px) 70vw, 340px" />
-            </div>
             <div>
               <p className="g-kicker">Meet the founder</p>
               <h2 className="g-h2">{founder.name}</h2>

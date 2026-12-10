@@ -591,3 +591,9 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
 }
 .partner-chip img[src*="umyu"] { height: 84px; }
 .partner-tile img[src*="umyu"] { height: 110px; }
+
+/* founder sections without a photo */
+.founder { grid-template-columns: 1fr; }
+.founder-story { grid-template-columns: 1fr; max-width: 860px; }
+.me-hero-grid { grid-template-columns: 1fr; max-width: 900px; }
+.g-founder { grid-template-columns: 1fr; max-width: 860px; }

@@ -12,7 +12,6 @@ export function personJsonLd() {
     name: "Isah Garba Isah",
     alternateName: ["Isah Garba", "Isah Garba Isah Katsina"],
     url: `${url}/isah`,
-    image: `${url}${person.photo}`,
     jobTitle: "Full-stack developer and founder",
     description:
       "Isah Garba Isah is a Nigerian full-stack developer and technology entrepreneur in Katsina, founder of Istack Integrated Solutions Ltd. and GasRefil, and co-founder and COO of Gradepy Technologies Ltd.",
