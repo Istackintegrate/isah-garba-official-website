@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import Label from "../components/Label";
@@ -43,6 +44,9 @@ export default function About() {
 
         <section id="founder" className="section section-soft">
           <div className="container founder-story">
+            <div className="founder-photo big">
+              <Image src={person.photo} alt={`${founder.name}, ${founder.role}`} width={640} height={640} sizes="(max-width: 900px) 90vw, 420px" />
+            </div>
             <div>
               <Label>The founder</Label>
               <h2 className="founder-name">{founder.name}</h2>

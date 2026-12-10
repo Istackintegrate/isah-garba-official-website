@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Label from "./components/Label";
@@ -225,6 +226,9 @@ export default async function Home() {
         {/* ───────── FOUNDER ───────── */}
         <section className="section">
           <div className="container founder reveal">
+            <div className="founder-photo">
+              <Image src={person.photo} alt={`${founder.name}, ${founder.role}`} width={640} height={640} sizes="(max-width: 900px) 70vw, 300px" />
+            </div>
             <div>
               <Label>Meet the founder</Label>
               <h2>{founder.name}</h2>

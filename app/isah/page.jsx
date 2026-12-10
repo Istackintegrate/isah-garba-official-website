@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { FlowMark } from "../components/Logo";
 import { person, experience, stack } from "@/lib/content";
 import { products, company, socials } from "@/lib/istack";
@@ -10,6 +11,7 @@ export const metadata = {
     title: "Isah Garba Isah · Full-stack developer and founder",
     description: "Full-stack developer in Katsina, Nigeria. Founder of Istack Integrated Solutions Ltd. and GasRefil, co-founder & COO of Gradepy Technologies Ltd.",
     type: "profile",
+    images: [{ url: "/isah-garba-og.jpg", width: 1200, height: 1200, alt: "Isah Garba Isah" }],
   },
   description:
     "Personal website of Isah Garba Isah: full-stack developer, founder of Istack Integrated Solutions Ltd. and co-founder & COO of Gradepy Technologies Ltd., based in Katsina, Nigeria.",
@@ -60,6 +62,9 @@ export default function IsahSite() {
                 <a href="#contact" className="btn btn-cyan">Work with me</a>
                 <a href="#work" className="btn btn-ghost">See my work</a>
               </div>
+            </div>
+            <div className="me-photo">
+              <Image src={person.photo} alt="Portrait of Isah Garba Isah" width={640} height={640} priority sizes="(max-width: 900px) 70vw, 380px" />
             </div>
           </div>
         </section>
