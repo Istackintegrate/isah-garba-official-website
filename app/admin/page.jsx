@@ -43,7 +43,7 @@ export default async function AdminPage({ searchParams }) {
         <summary>
           <strong>Newsletter subscribers ({subscribers.length})</strong>
         </summary>
-        <p className="tiny-note">{subscribers.map((x) => x.email).join(", ") || "No subscribers yet."}</p>
+        <p className="tiny-note">{subscribers.map((x) => `${x.email}${x.source === "gasrefil" ? " (GasRefil)" : ""}`).join(", ") || "No subscribers yet."}</p>
       </details>
       {messages.length === 0 && <p className="muted">No messages here yet.</p>}
       <div className="admin-list">

@@ -18,8 +18,7 @@ export default function Footer() {
           <a href="/services">Services</a>
           <a href="/blog">Blog</a>
           <a href="/partners">Partners</a>
-          <a href="https://codelab-academy.vercel.app" target="_blank" rel="noopener noreferrer">Academy</a>
-          <a href="https://gasrefil.vercel.app" target="_blank" rel="noopener noreferrer">GasRefil</a>
+          <a href="/gasrefil">GasRefil</a>
           <a href="/isah">Founder</a>
         </div>
         <div>

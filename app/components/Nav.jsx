@@ -9,8 +9,7 @@ const LINKS = [
   ["Services", "/services"],
   ["Blog", "/blog"],
   ["Partners", "/partners"],
-  ["Academy", "https://codelab-academy.vercel.app"],
-  ["GasRefil", "https://gasrefil.vercel.app"],
+  ["GasRefil", "/gasrefil"],
   ["Founder", "/isah"],
 ];
 

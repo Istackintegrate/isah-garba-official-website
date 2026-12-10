@@ -171,8 +171,8 @@ export default async function Home() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <a href={gasrefil.url} target="_blank" rel="noopener noreferrer" className="btn btn-cyan">
-                Visit {gasrefil.host} <Arrow />
+              <a href="/gasrefil" className="btn btn-cyan">
+                Learn about GasRefil <Arrow />
               </a>
             </div>
             <div className="product-visual" aria-hidden="true">
@@ -210,9 +210,6 @@ export default async function Home() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <a href={codelab.url} target="_blank" rel="noopener noreferrer" className="link-arrow">
-                Visit {codelab.host} <Arrow />
-              </a>
             </article>
             <article className="product-card reveal">
               <p className="live-badge">
@@ -220,9 +217,6 @@ export default async function Home() {
               </p>
               <h3>{qrvault.name}</h3>
               <p>{qrvault.text}</p>
-              <a href={qrvault.url} target="_blank" rel="noopener noreferrer" className="link-arrow">
-                Visit {qrvault.host} <Arrow />
-              </a>
             </article>
           </div>
         </section>

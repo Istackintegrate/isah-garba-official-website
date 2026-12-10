@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function NewsletterForm() {
+export default function NewsletterForm({ source = "istack", button = "Subscribe", placeholder = "Your email address" }) {
   const [state, setState] = useState({ status: "idle", msg: "" });
 
   async function onSubmit(e) {
@@ -14,7 +14,7 @@ export default function NewsletterForm() {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, source }),
       });
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
@@ -31,10 +31,10 @@ export default function NewsletterForm() {
   return (
     <form className="newsletter-form" onSubmit={onSubmit}>
       <label className="sr-only" htmlFor="nl-email">Email address</label>
-      <input id="nl-email" name="email" type="email" required placeholder="Your email address" autoComplete="email" />
+      <input id="nl-email" name="email" type="email" required placeholder={placeholder} autoComplete="email" />
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
       <button className="btn btn-primary" disabled={state.status === "sending"}>
-        {state.status === "sending" ? "Subscribing…" : "Subscribe"}
+        {state.status === "sending" ? "Sending…" : button}
       </button>
       {state.msg && (
         <p className={`nl-status ${state.status}`} role="status">

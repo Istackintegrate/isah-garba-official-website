@@ -13,7 +13,7 @@ const work = [
   { ...products.gasrefil, role: "Product build" },
   { ...products.codelab, role: "Full-stack build" },
   { ...products.qrvault, role: "Full-stack build" },
-  { name: "Istack company website", text: "Istack's company website, with a database-backed enquiry inbox, an AI-assisted blog with email approval, and a Claude connector.", url: "/", host: "istack website", role: "Design and full-stack build" },
+  { name: "Istack company website", text: "Istack's company website, with a database-backed enquiry inbox, an AI-assisted blog with email approval, and a Claude connector.", role: "Design and full-stack build" },
 ];
 
 export default function IsahSite() {
@@ -85,9 +85,6 @@ export default function IsahSite() {
                   <p className="me-card-role">{w.role}</p>
                   <h3>{w.name}</h3>
                   <p>{w.text}</p>
-                  <a href={w.url} {...(w.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="link-arrow">
-                    {w.url.startsWith("http") ? `Visit ${w.host} ↗` : "Visit Istack"}
-                  </a>
                 </article>
               ))}
             </div>

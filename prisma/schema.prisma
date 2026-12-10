@@ -67,5 +67,6 @@ model BlogPost {
 model Subscriber {
   id        String   @id @default(cuid())
   email     String   @unique @db.VarChar(200)
+  source    String   @default("istack") @db.VarChar(40)
   createdAt DateTime @default(now())
 }
