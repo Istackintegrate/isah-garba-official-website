@@ -488,8 +488,8 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
 .g-btn:hover { background: var(--em-dd); border-color: var(--em-dd); transform: translateY(-1px); }
 .g-btn-ghost { background: #fff; color: var(--g-ink); border-color: #d6e6de; }
 .g-btn-ghost:hover { background: #fff; border-color: var(--em-d); color: var(--em-d); }
-.g-btn-light { background: #fff; color: var(--navy); border-color: #fff; }
-.g-btn-light:hover { background: var(--cyan); border-color: var(--cyan); color: var(--navy); }
+.g-btn-light { background: #fff; color: var(--em-dd); border-color: #fff; }
+.g-btn-light:hover { background: #d1fae5; border-color: #d1fae5; color: var(--em-dd); }
 .g-btn-sm { padding: 10px 18px; font-size: 0.92rem; }
 .g-btn-block { width: 100%; }
 .g-hero { padding: 140px 0 90px; background: radial-gradient(800px 460px at 85% 25%, rgba(16, 185, 129, 0.16), transparent 70%), linear-gradient(180deg, #f5fcf8, #fff); }
@@ -500,7 +500,7 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
 .g-lead { font-size: 1.18rem; color: var(--g-body); max-width: 54ch; }
 .g-cta { display: flex; flex-wrap: wrap; gap: 14px; margin: 32px 0 26px; }
 .g-built { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: var(--g-body); font-weight: 600; }
-.g-built a { color: var(--navy); font-weight: 800; border-bottom: 2px solid var(--cyan); }
+.g-built a { color: var(--em-dd); font-weight: 800; border-bottom: 2px solid #6ee7b7; }
 .g-visual { display: grid; place-items: center; }
 .g-phone { width: 290px; background: #fff; border: 9px solid var(--g-ink); border-radius: 40px; padding: 24px 20px; box-shadow: 0 50px 90px -40px rgba(6, 95, 70, 0.55); }
 .g-phone-top { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.9rem; }
@@ -547,16 +547,16 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
 .g-bio { color: var(--g-body); font-size: 1.05rem; line-height: 1.85; margin-bottom: 12px; max-width: 64ch; }
 .g-site-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 24px; padding: 22px 26px; border-radius: 20px; background: var(--em-d); color: #fff; font-weight: 700; font-size: 1.1rem; box-shadow: 0 20px 40px -24px rgba(6, 95, 70, 0.8); transition: background 0.15s; }
 .g-site-card:hover { background: var(--em-dd); }
-.g-istack { background: radial-gradient(600px 380px at 90% 10%, rgba(24, 181, 201, 0.25), transparent 70%), var(--navy); color: #c9dbe7; }
+.g-istack { background: radial-gradient(600px 380px at 90% 10%, rgba(52, 211, 153, 0.28), transparent 70%), #064e3b; color: #c7eadb; }
 .g-istack h2 { color: #fff; margin: 22px 0 14px; max-width: 22ch; }
 .g-istack p { font-size: 1.08rem; max-width: 58ch; margin-bottom: 28px; }
 .g-istack-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: center; }
 .g-istack-logo { display: inline-flex; align-items: center; gap: 12px; }
 .g-istack-logo strong { display: block; font-size: 1.5rem; color: #fff; letter-spacing: -0.03em; line-height: 1; }
-.g-istack-logo em { font-style: normal; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #8fb3cc; }
+.g-istack-logo em { font-style: normal; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #6ee7b7; }
 .g-istack-services { display: grid; gap: 10px; }
-.g-istack-services li { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); color: #e3eef5; font-weight: 600; }
-.g-istack-services span { color: var(--cyan); font-weight: 800; }
+.g-istack-services li { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); color: #ecfdf5; font-weight: 600; }
+.g-istack-services span { color: #6ee7b7; font-weight: 800; }
 .g-wait { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: var(--em-d); color: #d1fae5; border-radius: 30px; padding: 52px; }
 .g-wait h2 { color: #fff; margin-bottom: 8px; }
 .g-wait .newsletter-form .btn-primary { background: var(--g-ink); box-shadow: none; }

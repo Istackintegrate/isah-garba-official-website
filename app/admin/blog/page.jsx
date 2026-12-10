@@ -42,7 +42,7 @@ export default async function AdminBlog({ searchParams }) {
         <h2>Write a new draft</h2>
         <p className="muted">
           The writer drafts a post and emails it to {APPROVER_EMAIL}. Nothing goes live until you press Publish. It also
-          writes one draft by itself every Monday morning.
+          writes one draft by itself every morning at 8am.
         </p>
         <form action={generateAction} className="writer-form">
           <label className="field">
@@ -51,7 +51,7 @@ export default async function AdminBlog({ searchParams }) {
           </label>
           <GenerateButton />
         </form>
-        <p className="tiny-note">Model: {BLOG_MODEL}</p>
+        <p className="tiny-note">Writer: Neon AI gateway (fallback: Vercel AI Gateway, {BLOG_MODEL})</p>
       </section>
 
       <section className="connector-card">

@@ -63,7 +63,7 @@ export default function GasRefilSite() {
                 <a href="#how" className="g-btn g-btn-ghost">See how it works</a>
               </div>
               <p className="g-built">
-                <FlowMark size={20} />
+                <FlowMark size={20} tones={["#34d399", "#059669", "#065f46"]} />
                 <span>
                   Built by <a href="#istack">Istack Integrated Solutions Ltd.</a>
                 </span>
@@ -194,7 +194,7 @@ export default function GasRefilSite() {
           <div className="container g-istack-grid">
             <div>
               <div className="g-istack-logo">
-                <FlowMark size={44} light />
+                <FlowMark size={44} tones={["#6ee7b7", "#d1fae5", "#a7f3d0"]} />
                 <span>
                   <strong>Istack</strong>
                   <em>Integrated Solutions</em>
