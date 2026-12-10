@@ -1,5 +1,6 @@
 import { siteUrl } from "./site";
 import { person } from "./content";
+import { socials } from "./istack";
 
 // Structured data (schema.org) so search engines understand who Isah is.
 export function personJsonLd() {
@@ -25,7 +26,7 @@ export function personJsonLd() {
       { "@type": "Organization", name: "Katsina Digital Innovation Hub" },
     ],
     knowsAbout: ["Full-stack web development", "React", "Next.js", "Node.js", "PostgreSQL", "Prisma", "UI/UX design", "Data collection and validation", "ICT training"],
-    sameAs: ["https://github.com/Istackintegrate", "https://gasrefil.ng"],
+    sameAs: [socials.linkedin, socials.facebook, socials.x, socials.instagram, socials.github, "https://gasrefil.ng"],
   };
 }
 
@@ -45,7 +46,7 @@ export function organizationJsonLd() {
     email: person.email,
     telephone: person.phone,
     founder: { "@type": "Person", "@id": `${url}/isah#person`, name: "Isah Garba Isah", alternateName: "Isah Garba", url: `${url}/isah` },
-    sameAs: ["https://github.com/Istackintegrate", "https://gasrefil.ng"],
+    sameAs: [socials.x, socials.instagram, socials.github, "https://gasrefil.ng"],
   };
 }
 

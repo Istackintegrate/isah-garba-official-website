@@ -2,7 +2,7 @@ import Image from "next/image";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import Label from "../components/Label";
-import { company, founder } from "@/lib/istack";
+import { company, founder, socials } from "@/lib/istack";
 import { person } from "@/lib/content";
 
 export const metadata = {
@@ -59,9 +59,10 @@ export default function About() {
                 </svg>
               </a>
               <div className="social-links">
+                <a href={socials.linkedin} target="_blank" rel="noopener noreferrer me">LinkedIn</a>
+                <a href={socials.x} target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+                <a href={socials.facebook} target="_blank" rel="noopener noreferrer me">Facebook</a>
                 <a href={person.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                <a href={`mailto:${person.email}`}>Email</a>
-                <a href={company.github} target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import Logo from "./Logo";
-import { company } from "@/lib/istack";
+import { company, socials } from "@/lib/istack";
 import { person } from "@/lib/content";
 
 export default function Footer() {
@@ -26,7 +26,11 @@ export default function Footer() {
           <a href={`mailto:${person.email}`}>{person.email}</a>
           <a href={person.phoneHref}>{person.phone}</a>
           <a href={person.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href={company.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={socials.x} target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+          <a href={socials.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href={socials.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href={socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
       <div className="container footer-bottom">

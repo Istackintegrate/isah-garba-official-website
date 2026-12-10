@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { FlowMark } from "../components/Logo";
 import { person, experience, stack } from "@/lib/content";
-import { products, company } from "@/lib/istack";
+import { products, company, socials } from "@/lib/istack";
 import { JsonLd, personJsonLd } from "@/lib/seo";
 
 export const metadata = {
@@ -148,7 +148,10 @@ export default function IsahSite() {
             <div className="me-contact-links">
               <a href={`mailto:${person.email}`}>{person.email}</a>
               <a href={person.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {person.phone}</a>
-              <a href={company.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={socials.linkedin} target="_blank" rel="noopener noreferrer me">LinkedIn</a>
+              <a href={socials.facebook} target="_blank" rel="noopener noreferrer me">Facebook</a>
+              <a href={socials.x} target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+              <a href={socials.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
               <a href="/partners#request">Request a project via Istack</a>
             </div>
           </div>
