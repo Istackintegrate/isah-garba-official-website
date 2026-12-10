@@ -18,6 +18,7 @@ export const metadata = {
     type: "website",
   },
   icons: { icon: "/gasrefil-icon.svg" },
+  alternates: { canonical: "https://gasrefil.ng" },
 };
 
 const features = [
@@ -46,6 +47,20 @@ const audiences = [
 export default function GasRefilSite() {
   return (
     <div className="g">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "GasRefil",
+            url: "https://gasrefil.ng",
+            description: "Smart cooking-gas delivery for Nigerian homes and businesses.",
+            founder: { "@type": "Person", name: "Isah Garba Isah", alternateName: "Isah Garba", url: `${ISTACK}/isah` },
+            parentOrganization: { "@type": "Organization", name: "Istack Integrated Solutions Ltd.", url: ISTACK },
+          }),
+        }}
+      />
       <GasNav />
       <main id="top">
         {/* HERO */}

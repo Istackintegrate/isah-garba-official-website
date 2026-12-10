@@ -8,6 +8,7 @@ import { FlowMark } from "./components/Logo";
 import { company, badges, coreServices, stats, network, products, founder } from "@/lib/istack";
 import { person } from "@/lib/content";
 import { getPublishedPosts } from "@/lib/blog";
+import { JsonLd, organizationJsonLd } from "@/lib/seo";
 
 export const revalidate = 300;
 
@@ -36,6 +37,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={organizationJsonLd()} />
       <Nav />
       <Reveal />
       <main>
@@ -147,10 +149,10 @@ export default async function Home() {
           </div>
           <div className="marquee" aria-label="Organisations in our network">
             <div className="marquee-track">
-              {[...network, ...network].map((n, i) => (
+              {[...network, ...network, ...network, ...network].map((n, i) => (
                 <span key={i} className="partner-chip" aria-hidden={i >= network.length}>
-                  <FlowMark size={18} />
-                  {n}
+                  <img src={n.logo} alt={i < network.length ? `${n.name} logo` : ""} width={n.w} height={n.h} loading="lazy" />
+                  <span className="sr-only">{n.name}</span>
                 </span>
               ))}
             </div>

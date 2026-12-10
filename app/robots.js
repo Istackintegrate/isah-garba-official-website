@@ -1,3 +1,8 @@
+import { siteUrl } from "@/lib/site";
+
 export default function robots() {
-  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api", "/blog/review"] }] };
+  return {
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api", "/blog/review"] }],
+    sitemap: `${siteUrl()}/sitemap.xml`,
+  };
 }

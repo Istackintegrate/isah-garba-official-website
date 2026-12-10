@@ -2,7 +2,6 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import Label from "../components/Label";
 import HireForm from "../components/HireForm";
-import { FlowMark } from "../components/Logo";
 import { network } from "@/lib/istack";
 import { person, hireOptions } from "@/lib/content";
 
@@ -36,9 +35,9 @@ export default function Partners() {
         <section className="section section-tight">
           <div className="container partner-grid">
             {network.map((n) => (
-              <div key={n} className="partner-tile">
-                <FlowMark size={22} />
-                <span>{n}</span>
+              <div key={n.name} className="partner-tile">
+                <img src={n.logo} alt={`${n.name} logo`} width={n.w} height={n.h} loading="lazy" />
+                <span>{n.name}</span>
               </div>
             ))}
           </div>

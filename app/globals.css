@@ -143,7 +143,8 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
 .marquee-track { display: flex; gap: 16px; width: max-content; animation: marquee 32s linear infinite; padding: 4px 0; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(calc(-50% - 8px)); } }
-.partner-chip { display: inline-flex; align-items: center; gap: 12px; padding: 18px 26px; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.partner-chip { display: inline-flex; align-items: center; justify-content: center; height: 104px; min-width: 220px; padding: 16px 30px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.partner-chip img { height: 64px; width: auto; max-width: 220px; object-fit: contain; }
 
 /* product feature (GasRefil) */
 .product { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 50px; align-items: center; border-radius: 30px; padding: 56px; }
@@ -237,8 +238,9 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
 .svc-row h2 { font-size: 1.45rem; margin-bottom: 8px; }
 .svc-row p { color: var(--body-c); }
 .svc-row .ticks { margin: 0; }
-.partner-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.partner-tile { display: flex; align-items: center; gap: 14px; padding: 24px 26px; border: 1px solid var(--line); border-radius: 18px; font-weight: 700; color: var(--navy); font-size: 1.05rem; }
+.partner-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.partner-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 30px 24px; border: 1px solid var(--line); border-radius: 18px; font-weight: 700; color: var(--navy); font-size: 1.02rem; text-align: center; }
+.partner-tile img { height: 90px; width: auto; max-width: 100%; object-fit: contain; }
 .request-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: start; }
 .contact-lines { display: grid; border-top: 1px solid var(--line); }
 .contact-lines a { display: grid; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--navy); }
@@ -295,6 +297,7 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
 .me-hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; }
 .me-hello { color: var(--cyan); font-weight: 700; font-size: 1.1rem; }
 .me-hero h1 { color: #fff; font-size: clamp(2.6rem, 6vw, 4.6rem); letter-spacing: -0.04em; margin: 6px 0 16px; }
+.me-aka { color: #8fb3cc; font-weight: 600; margin: -6px 0 14px; }
 .me-roles { font-weight: 700; color: #e3eef5; font-size: 1.05rem; margin-bottom: 18px; }
 .me-intro { font-size: 1.12rem; max-width: 58ch; }
 .me-photo { border-radius: 28px; overflow: hidden; border: 6px solid rgba(255, 255, 255, 0.12); }
@@ -586,3 +589,5 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
   .g-wait { padding: 30px 22px; border-radius: 24px; }
   .g-phone { width: 260px; }
 }
+.partner-chip img[src*="umyu"] { height: 84px; }
+.partner-tile img[src*="umyu"] { height: 110px; }

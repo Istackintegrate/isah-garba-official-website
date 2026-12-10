@@ -2,9 +2,17 @@ import Image from "next/image";
 import { FlowMark } from "../components/Logo";
 import { person, experience, stack } from "@/lib/content";
 import { products, company } from "@/lib/istack";
+import { JsonLd, personJsonLd } from "@/lib/seo";
 
 export const metadata = {
-  title: "Isah Garba Isah · Full-stack developer and founder",
+  title: "Isah Garba Isah (Isah Garba) · Full-stack developer, founder of Istack Integrated Solutions",
+  alternates: { canonical: "/isah" },
+  openGraph: {
+    title: "Isah Garba Isah · Full-stack developer and founder",
+    description: "Full-stack developer in Katsina, Nigeria. Founder of Istack Integrated Solutions Ltd. and GasRefil, co-founder & COO of Gradepy Technologies Ltd.",
+    type: "profile",
+    images: [{ url: "/isah-garba.webp", width: 640, height: 640, alt: "Isah Garba Isah" }],
+  },
   description:
     "Personal website of Isah Garba Isah: full-stack developer, founder of Istack Integrated Solutions Ltd. and co-founder & COO of Gradepy Technologies Ltd., based in Katsina, Nigeria.",
 };
@@ -19,6 +27,7 @@ const work = [
 export default function IsahSite() {
   return (
     <div className="me">
+      <JsonLd data={personJsonLd()} />
       <header className="me-nav">
         <div className="container me-nav-inner">
           <a href="/isah" className="me-brand">
@@ -42,7 +51,8 @@ export default function IsahSite() {
             <div>
               <p className="me-hello">Hello, I&apos;m</p>
               <h1>Isah Garba Isah</h1>
-              <p className="me-roles">Full-stack developer · Founder, Istack Integrated Solutions · Co-founder &amp; COO, Gradepy Technologies</p>
+              <p className="me-aka">Also known as Isah Garba · Katsina, Nigeria</p>
+              <p className="me-roles">Full-stack developer · Founder, Istack Integrated Solutions &amp; GasRefil · Co-founder &amp; COO, Gradepy Technologies</p>
               <p className="me-intro">
                 I build complete web products, from the interface people use to the APIs, databases and deployment behind
                 it. I&apos;m based in Katsina, Nigeria, and I work with businesses, schools and organisations that want

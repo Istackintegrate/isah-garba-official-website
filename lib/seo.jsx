@@ -1,0 +1,54 @@
+import { siteUrl } from "./site";
+import { person } from "./content";
+
+// Structured data (schema.org) so search engines understand who Isah is.
+export function personJsonLd() {
+  const url = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${url}/isah#person`,
+    name: "Isah Garba Isah",
+    alternateName: ["Isah Garba", "Isah Garba Isah Katsina"],
+    url: `${url}/isah`,
+    image: `${url}${person.photo}`,
+    jobTitle: "Full-stack developer and founder",
+    description:
+      "Isah Garba Isah is a Nigerian full-stack developer and technology entrepreneur in Katsina, founder of Istack Integrated Solutions Ltd. and GasRefil, and co-founder and COO of Gradepy Technologies Ltd.",
+    email: `mailto:${person.email}`,
+    address: { "@type": "PostalAddress", addressLocality: "Katsina", addressRegion: "Katsina State", addressCountry: "NG" },
+    nationality: { "@type": "Country", name: "Nigeria" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Federal University Dutsin-Ma" },
+    worksFor: [
+      { "@type": "Organization", name: "Istack Integrated Solutions Ltd.", url },
+      { "@type": "Organization", name: "Gradepy Technologies Ltd." },
+      { "@type": "Organization", name: "Katsina Digital Innovation Hub" },
+    ],
+    knowsAbout: ["Full-stack web development", "React", "Next.js", "Node.js", "PostgreSQL", "Prisma", "UI/UX design", "Data collection and validation", "ICT training"],
+    sameAs: ["https://github.com/Istackintegrate", "https://gasrefil.ng"],
+  };
+}
+
+export function organizationJsonLd() {
+  const url = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${url}/#organization`,
+    name: "Istack Integrated Solutions Ltd.",
+    alternateName: "Istack",
+    url,
+    logo: `${url}/icon.svg`,
+    description:
+      "Nigerian technology company in Katsina building websites, custom software, school and organisation systems, data collection and reporting, and ICT training.",
+    address: { "@type": "PostalAddress", addressLocality: "Katsina", addressRegion: "Katsina State", addressCountry: "NG" },
+    email: person.email,
+    telephone: person.phone,
+    founder: { "@type": "Person", "@id": `${url}/isah#person`, name: "Isah Garba Isah", alternateName: "Isah Garba", url: `${url}/isah` },
+    sameAs: ["https://github.com/Istackintegrate", "https://gasrefil.ng"],
+  };
+}
+
+export function JsonLd({ data }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}

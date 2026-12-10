@@ -4,8 +4,8 @@ import "./globals.css";
 const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+import { siteUrl as getSiteUrl } from "@/lib/site";
+const siteUrl = getSiteUrl();
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -14,6 +14,7 @@ export const metadata = {
     "Istack Integrated Solutions Ltd., founded by full-stack developer Isah Garba Isah in Katsina, Nigeria, builds websites, web apps, backend systems and data solutions for businesses, schools and organisations.",
   keywords: [
     "Isah Garba Isah",
+    "Isah Garba",
     "Istack Integrated Solutions",
     "Katsina",
     "full-stack developer Katsina",
@@ -31,6 +32,7 @@ export const metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image", images: [{ url: "/isah-garba.webp", width: 640, height: 640 }] },
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 export const viewport = { themeColor: "#062a4a" };
