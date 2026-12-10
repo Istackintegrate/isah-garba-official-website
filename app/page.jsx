@@ -33,7 +33,7 @@ function Check() {
 
 export default async function Home() {
   const posts = await getPublishedPosts(3);
-  const { gasrefil, codelab, qrvault } = products;
+  const { gasrefil, codelab, qrvault, climasense } = products;
 
   return (
     <>
@@ -219,6 +219,16 @@ export default async function Home() {
               </p>
               <h3>{qrvault.name}</h3>
               <p>{qrvault.text}</p>
+            </article>
+            <article className="product-card product-wide reveal">
+              <p className="live-badge">{climasense.badge}</p>
+              <h3>{climasense.name}</h3>
+              <p>{climasense.text}</p>
+              <ul className="ticks">
+                {climasense.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
             </article>
           </div>
         </section>

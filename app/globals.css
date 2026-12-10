@@ -591,3 +591,7 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
 }
 .partner-chip img[src*="umyu"] { height: 84px; }
 .partner-tile img[src*="umyu"] { height: 110px; }
+
+.product-wide { grid-column: 1 / -1; }
+.product-wide .ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+@media (max-width: 900px) { .product-wide .ticks { grid-template-columns: 1fr; } }
