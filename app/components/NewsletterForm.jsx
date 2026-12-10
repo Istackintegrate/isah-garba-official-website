@@ -1,0 +1,46 @@
+"use client";
+
+import { useState } from "react";
+
+export default function NewsletterForm() {
+  const [state, setState] = useState({ status: "idle", msg: "" });
+
+  async function onSubmit(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    setState({ status: "sending", msg: "" });
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        form.reset();
+        setState({ status: "ok", msg: json.message || "You're subscribed." });
+      } else {
+        setState({ status: "error", msg: json.error || "Couldn't subscribe. Please try again." });
+      }
+    } catch {
+      setState({ status: "error", msg: "Network error. Please try again." });
+    }
+  }
+
+  return (
+    <form className="newsletter-form" onSubmit={onSubmit}>
+      <label className="sr-only" htmlFor="nl-email">Email address</label>
+      <input id="nl-email" name="email" type="email" required placeholder="Your email address" autoComplete="email" />
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
+      <button className="btn btn-primary" disabled={state.status === "sending"}>
+        {state.status === "sending" ? "Subscribing…" : "Subscribe"}
+      </button>
+      {state.msg && (
+        <p className={`nl-status ${state.status}`} role="status">
+          {state.msg}
+        </p>
+      )}
+    </form>
+  );
+}

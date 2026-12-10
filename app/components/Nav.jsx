@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import LogoMark from "./Logo";
+import Logo from "./Logo";
 
 const LINKS = [
-  ["Services", "/#services"],
-  ["Who we serve", "/#sectors"],
-  ["How we work", "/#process"],
-  ["Our work", "/#work"],
-  ["About", "/#leadership"],
-  ["Insights", "/blog"],
+  ["Home", "/"],
+  ["About", "/about"],
+  ["Services", "/services"],
+  ["Blog", "/blog"],
+  ["Partners", "/partners"],
+  ["Academy", "https://codelab-academy.vercel.app"],
+  ["GasRefil", "https://gasrefil.vercel.app"],
+  ["Founder", "/isah"],
 ];
 
 export default function Nav() {
@@ -17,7 +19,7 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -31,28 +33,25 @@ export default function Nav() {
   }, [open]);
 
   const close = () => setOpen(false);
+  const ext = (href) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
   return (
     <>
-      <header className={`nav ${scrolled ? "nav-solid" : ""}`}>
+      <header className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
         <div className="container nav-inner">
-          <a href="/" className="brand" onClick={close} aria-label="Istack Integrated Solutions, home">
-            <LogoMark />
-            <span className="brand-text">
-              <span className="brand-name">Istack</span>
-              <span className="brand-sub">Integrated Solutions Ltd.</span>
-            </span>
+          <a href="/" onClick={close} aria-label="Istack Integrated Solutions, home">
+            <Logo />
           </a>
           <nav className="nav-links" aria-label="Main">
             {LINKS.map(([label, href]) => (
-              <a key={href} href={href}>
+              <a key={label} href={href} {...ext(href)}>
                 {label}
               </a>
             ))}
-            <a href="/#contact" className="btn btn-gold btn-sm">
-              Request a proposal
-            </a>
           </nav>
+          <a href="/partners#request" className="btn btn-primary btn-sm nav-cta">
+            Partner With Us
+          </a>
           <button
             className={`burger ${open ? "open" : ""}`}
             aria-label={open ? "Close menu" : "Open menu"}
@@ -70,14 +69,14 @@ export default function Nav() {
       <div id="mobile-menu" className={`menu-overlay ${open ? "open" : ""}`} aria-hidden={!open}>
         <nav className="container menu-links" aria-label="Mobile">
           {LINKS.map(([label, href]) => (
-            <a key={href} href={href} onClick={close} tabIndex={open ? 0 : -1}>
+            <a key={label} href={href} onClick={close} tabIndex={open ? 0 : -1} {...ext(href)}>
               {label}
+              {href.startsWith("http") && <span aria-hidden="true">↗</span>}
             </a>
           ))}
-          <a href="/#contact" onClick={close} tabIndex={open ? 0 : -1} className="btn btn-gold btn-block">
-            Request a proposal
+          <a href="/partners#request" onClick={close} tabIndex={open ? 0 : -1} className="btn btn-primary btn-block">
+            Partner With Us
           </a>
-          <p className="menu-foot">Katsina, Nigeria · English and Hausa</p>
         </nav>
       </div>
     </>

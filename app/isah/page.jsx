@@ -1,0 +1,159 @@
+import Image from "next/image";
+import { FlowMark } from "../components/Logo";
+import { person, experience, stack } from "@/lib/content";
+import { products, company } from "@/lib/istack";
+
+export const metadata = {
+  title: "Isah Garba Isah · Full-stack developer and founder",
+  description:
+    "Personal website of Isah Garba Isah: full-stack developer, founder of Istack Integrated Solutions Ltd. and co-founder & COO of Gradepy Technologies Ltd., based in Katsina, Nigeria.",
+};
+
+const work = [
+  { ...products.gasrefil, role: "Product build" },
+  { ...products.codelab, role: "Full-stack build" },
+  { ...products.qrvault, role: "Full-stack build" },
+  { name: "Istack company website", text: "Istack's company website, with a database-backed enquiry inbox, an AI-assisted blog with email approval, and a Claude connector.", url: "/", host: "istack website", role: "Design and full-stack build" },
+];
+
+export default function IsahSite() {
+  return (
+    <div className="me">
+      <header className="me-nav">
+        <div className="container me-nav-inner">
+          <a href="/isah" className="me-brand">
+            Isah Garba Isah
+          </a>
+          <nav className="me-links" aria-label="Personal site">
+            <a href="#about">About</a>
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+            <a href="/" className="me-istack">
+              <FlowMark size={18} light /> Istack ↗
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="me-hero">
+          <div className="container me-hero-grid">
+            <div>
+              <p className="me-hello">Hello, I&apos;m</p>
+              <h1>Isah Garba Isah</h1>
+              <p className="me-roles">Full-stack developer · Founder, Istack Integrated Solutions · Co-founder &amp; COO, Gradepy Technologies</p>
+              <p className="me-intro">
+                I build complete web products, from the interface people use to the APIs, databases and deployment behind
+                it. I&apos;m based in Katsina, Nigeria, and I work with businesses, schools and organisations that want
+                technology that simply works.
+              </p>
+              <div className="cta-row">
+                <a href="#contact" className="btn btn-cyan">Work with me</a>
+                <a href="#work" className="btn btn-ghost">See my work</a>
+              </div>
+            </div>
+            <div className="me-photo">
+              <Image src={person.photo} alt="Portrait of Isah Garba Isah" width={640} height={640} priority sizes="(max-width: 900px) 70vw, 380px" />
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="section">
+          <div className="container me-about">
+            <h2>About me</h2>
+            <div>
+              <p>
+                I trained as a biochemist at Federal University Dutsin-Ma, and that habit of careful, evidence-first work
+                shapes how I build software. Today I run Istack Integrated Solutions, co-lead operations at Gradepy
+                Technologies, and support digital services and training at Katsina Digital Innovation Hub.
+              </p>
+              <p>
+                My work spans full-stack development with React, Next.js, Node.js, Prisma and PostgreSQL, UI/UX design,
+                field data collection and validation, and ICT training in English and Hausa.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="section section-soft">
+          <div className="container">
+            <h2 className="me-h2">Selected work</h2>
+            <div className="me-work">
+              {work.map((w) => (
+                <article key={w.name} className="me-card">
+                  <p className="me-card-role">{w.role}</p>
+                  <h3>{w.name}</h3>
+                  <p>{w.text}</p>
+                  <a href={w.url} {...(w.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="link-arrow">
+                    {w.url.startsWith("http") ? `Visit ${w.host} ↗` : "Visit Istack"}
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" className="section">
+          <div className="container">
+            <h2 className="me-h2">Experience</h2>
+            <ol className="me-timeline">
+              {experience.map((e) => (
+                <li key={e.role + e.org}>
+                  <span className="me-period">{e.period}</span>
+                  <div>
+                    <h3>{e.role}</h3>
+                    <p className="me-org">{e.org}</p>
+                    <ul>
+                      {e.points.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="section section-soft">
+          <div className="container">
+            <h2 className="me-h2">Skills and tools</h2>
+            <div className="me-skills">
+              {Object.entries(stack).map(([group, items]) => (
+                <div key={group}>
+                  <h3>{group}</h3>
+                  <p>{items.join(" · ")}</p>
+                </div>
+              ))}
+              <div>
+                <h3>Education</h3>
+                <p>B.Sc. Biochemistry, Federal University Dutsin-Ma (2020 – 2024) · NYSC (2026)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="me-contact">
+          <div className="container">
+            <h2>Let&apos;s build something useful</h2>
+            <p>For projects, collaborations or speaking, reach me directly. For company work, you can also go through Istack.</p>
+            <div className="me-contact-links">
+              <a href={`mailto:${person.email}`}>{person.email}</a>
+              <a href={person.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {person.phone}</a>
+              <a href={company.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="/partners#request">Request a project via Istack</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="me-foot">
+        <div className="container me-foot-inner">
+          <span>© {new Date().getFullYear()} Isah Garba Isah</span>
+          <a href="/">Istack Integrated Solutions Ltd. ↗</a>
+        </div>
+      </footer>
+    </div>
+  );
+}

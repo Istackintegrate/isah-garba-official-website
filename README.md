@@ -1,6 +1,6 @@
 # isah-garba-official-website
 
-Official website of **Isah Garba Isah** · Istack Integrated Solutions Ltd.
+Company website of **Istack Integrated Solutions Ltd.**, with the founder's personal site at `/isah`.
 
 Next.js (App Router) front end with a Prisma + Neon Postgres backend, deployed on Vercel.
 

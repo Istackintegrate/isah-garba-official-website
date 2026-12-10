@@ -62,3 +62,10 @@ model BlogPost {
 
   @@index([status, publishedAt])
 }
+
+// Newsletter sign-ups from the "Stay updated" form.
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique @db.VarChar(200)
+  createdAt DateTime @default(now())
+}
