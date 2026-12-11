@@ -1,11 +1,15 @@
+import { headers } from "next/headers";
 import { siteUrl } from "@/lib/site";
 import { getPublishedPosts } from "@/lib/blog";
 
-export const revalidate = 3600;
-
+// Each website lists only its own addresses: Google rejects sitemap entries from another host.
 export default async function sitemap() {
-  const url = siteUrl();
   const now = new Date();
+  const host = ((await headers()).get("host") || "").toLowerCase().split(":")[0];
+  if (host === "gasrefil.ng" || host === "www.gasrefil.ng") {
+    return [{ url: "https://gasrefil.ng", lastModified: now, changeFrequency: "monthly", priority: 1 }];
+  }
+  const url = siteUrl();
   const pages = ["", "/isah", "/about", "/services", "/partners", "/blog", "/privacy"].map((p) => ({
     url: `${url}${p}`,
     lastModified: now,
@@ -18,5 +22,5 @@ export default async function sitemap() {
     changeFrequency: "yearly",
     priority: 0.6,
   }));
-  return [...pages, ...posts, { url: "https://gasrefil.ng", lastModified: now, priority: 0.8 }];
+  return [...pages, ...posts];
 }
