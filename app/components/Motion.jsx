@@ -29,6 +29,31 @@ export default function Motion() {
     window.addEventListener("resize", onScroll);
     update();
 
+    // Count-up for numbers like "3" or "6+" once they scroll into view.
+    const counters = [];
+    document.querySelectorAll(".stat-value").forEach((el) => {
+      const match = /^(\d+)(\D*)$/.exec(el.textContent.trim());
+      if (!match || reduce) return;
+      const target = Number(match[1]);
+      const suffix = match[2];
+      const co = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          co.disconnect();
+          const start = performance.now();
+          const step = (now) => {
+            const t = Math.min(1, (now - start) / 1100);
+            el.textContent = `${Math.round(target * (1 - Math.pow(1 - t, 3)))}${suffix}`;
+            if (t < 1) requestAnimationFrame(step);
+          };
+          el.textContent = `0${suffix}`;
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.6 });
+      co.observe(el);
+      counters.push(co);
+    });
+
     let io;
     if (!reduce && "IntersectionObserver" in window) {
       io = new IntersectionObserver(
@@ -59,6 +84,7 @@ export default function Motion() {
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
       if (io) io.disconnect();
+      counters.forEach((c) => c.disconnect());
       bar.remove();
     };
   }, []);

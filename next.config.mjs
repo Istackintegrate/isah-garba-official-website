@@ -3,6 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   eslint: { ignoreDuringBuilds: true },
+  experimental: { serverActions: { allowedOrigins: ["gasrefil.ng", "www.gasrefil.ng"] } },
   images: { formats: ["image/avif", "image/webp"] },
 };
 export default nextConfig;

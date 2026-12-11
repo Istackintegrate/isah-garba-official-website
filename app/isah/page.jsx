@@ -11,7 +11,7 @@ export const metadata = {
     title: "Isah Garba Isah · Full-stack developer and founder",
     description: "Full-stack developer in Katsina, Nigeria. Founder of Istack Integrated Solutions Ltd. and GasRefil, co-founder & COO of Gradepy Technologies Ltd.",
     type: "profile",
-    images: [{ url: "/isah-garba-og.jpg", width: 1200, height: 1200, alt: "Isah Garba Isah" }],
+    images: [{ url: "/og-istack.png", width: 1200, height: 630, alt: "Istack Integrated Solutions Ltd." }],
   },
   description:
     "Personal website of Isah Garba Isah: full-stack developer, founder of Istack Integrated Solutions Ltd. and co-founder & COO of Gradepy Technologies Ltd., based in Katsina, Nigeria.",

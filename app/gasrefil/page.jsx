@@ -16,7 +16,9 @@ export const metadata = {
     title: "GasRefil · Never run out of cooking gas again",
     description: "Smart gas-level monitoring, low-gas alerts and doorstep refills. Built by Istack Integrated Solutions Ltd.",
     type: "website",
+    images: [{ url: "https://gasrefil.ng/og-gasrefil.png", width: 1200, height: 630, alt: "GasRefil" }],
   },
+  twitter: { card: "summary_large_image", images: ["https://gasrefil.ng/og-gasrefil.png"] },
   icons: { icon: "/gasrefil-icon.svg" },
   alternates: { canonical: "https://gasrefil.ng" },
 };

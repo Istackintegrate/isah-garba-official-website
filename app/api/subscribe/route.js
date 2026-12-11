@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { getPrisma } from "@/lib/prisma";
+import { getPrisma, withDb } from "@/lib/prisma";
+import { sendWelcomeEmail } from "@/lib/email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,8 +21,19 @@ export async function POST(req) {
   const prisma = getPrisma();
   if (!prisma) return NextResponse.json({ error: "Sign-ups are unavailable right now." }, { status: 503 });
   try {
-    await prisma.subscriber.upsert({ where: { email }, update: {}, create: { email, source } });
-    return NextResponse.json({ ok: true, message: "You're subscribed. Thank you." });
+    let isNew = true;
+    try {
+      await withDb((db) => db.subscriber.create({ data: { email, source } }));
+    } catch (err) {
+      if (err?.code === "P2002") isNew = false; // already on the list
+      else throw err;
+    }
+    const mail = isNew ? await sendWelcomeEmail(email, source) : { sent: false };
+    if (isNew && !mail.sent) console.warn("welcome email not sent:", mail.error);
+    return NextResponse.json({
+      ok: true,
+      message: mail.sent ? "You're subscribed. Check your inbox for a welcome email." : "You're subscribed. Thank you.",
+    });
   } catch (err) {
     console.error("subscribe failed", err);
     return NextResponse.json({ error: "Couldn't subscribe right now. Please try again." }, { status: 500 });

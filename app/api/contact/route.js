@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { getPrisma } from "@/lib/prisma";
+import { getPrisma, withDb } from "@/lib/prisma";
+import { sendEnquiryNotification } from "@/lib/email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -57,7 +58,7 @@ export async function POST(req) {
   }
 
   try {
-    await prisma.contactMessage.create({
+    const saved = await withDb((db) => db.contactMessage.create({
       data: {
         name,
         email,
@@ -70,7 +71,9 @@ export async function POST(req) {
         message,
         userAgent: clean(req.headers.get("user-agent") || "", 400) || null,
       },
-    });
+    }));
+    const note = await sendEnquiryNotification(saved);
+    if (!note.sent) console.warn("enquiry email not sent:", note.error);
     return NextResponse.json({ ok: true, message: "Request received. We'll reply within one working day." }, { status: 201 });
   } catch (err) {
     console.error("contact: failed to save message", err);
