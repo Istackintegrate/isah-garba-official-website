@@ -659,3 +659,9 @@ html { scroll-behavior: smooth; }
 @keyframes cta-pulse { 0% { box-shadow: 0 10px 24px -12px rgba(14, 94, 140, 0.6), 0 0 0 0 rgba(24, 181, 201, 0.5); } 70%, 100% { box-shadow: 0 10px 24px -12px rgba(14, 94, 140, 0.6), 0 0 0 16px rgba(24, 181, 201, 0); } }
 .hero .btn-primary { animation: cta-pulse 2.6s 1.6s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .hero::before, .hero::after, .g-hero::before, .g-hero::after, .me-hero::before, .me-hero::after { animation: none; } }
+
+/* animated network background in hero areas */
+.hero, .g-hero, .me-hero { position: relative; overflow: hidden; isolation: isolate; }
+.net-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; display: block;
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+          mask-image: linear-gradient(180deg, #000 70%, transparent); }

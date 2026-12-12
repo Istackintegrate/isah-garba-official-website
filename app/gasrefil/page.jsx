@@ -3,6 +3,7 @@ import GasNav from "./GasNav";
 import { GasMark } from "./GasLogo";
 import NewsletterForm from "../components/NewsletterForm";
 import { FlowMark } from "../components/Logo";
+import NetworkBg from "../components/NetworkBg";
 import { person } from "@/lib/content";
 import { founder, coreServices } from "@/lib/istack";
 
@@ -67,6 +68,7 @@ export default function GasRefilSite() {
       <main id="top">
         {/* HERO */}
         <section className="g-hero">
+          <NetworkBg dot="5,150,105" line="16,185,129" dotAlpha={0.55} lineAlpha={0.25} />
           <div className="container g-hero-grid">
             <div>
               <p className="g-pill"><span className="g-dot" /> Smart gas delivery for Nigeria</p>

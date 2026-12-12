@@ -3,6 +3,7 @@ import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Label from "./components/Label";
 import Reveal from "./components/Reveal";
+import NetworkBg from "./components/NetworkBg";
 import NewsletterForm from "./components/NewsletterForm";
 import { FlowMark } from "./components/Logo";
 import { company, badges, coreServices, stats, network, products, founder } from "@/lib/istack";
@@ -43,6 +44,7 @@ export default async function Home() {
       <main>
         {/* ───────── HERO ───────── */}
         <section className="hero">
+          <NetworkBg />
           <div className="container hero-grid">
             <div className="hero-copy">
               <p className="pill">
