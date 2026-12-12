@@ -589,8 +589,6 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
   .g-wait { padding: 30px 22px; border-radius: 24px; }
   .g-phone { width: 260px; }
 }
-.partner-chip img[src*="umyu"] { height: 84px; }
-.partner-tile img[src*="umyu"] { height: 110px; }
 
 .product-wide { grid-column: 1 / -1; }
 .product-wide .ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
