@@ -1,10 +1,10 @@
-// Animated illustration for a blog post. Pure SVG + CSS (no image files, no libraries), in the Istack palette.
-// The scene is chosen from the post's title and tags, so every post, including future ones, gets artwork
-// that matches what it is about.
+// Animated "tech" illustration for a blog post: dark navy panel, glowing cyan lines, glass cards, moving grid.
+// Pure SVG + CSS (no image files, no libraries), in the Istack palette. The scene is chosen from the post's
+// title and tags, so every post, including future ones, gets artwork that matches what it is about.
 
 const SCENES = [
   ["web", /website|web site|web app|online|domain|landing|seo|google|hosting/i],
-  ["data", /survey|kobo|data|report|excel|sheet|spreadsheet|form|collect|dashboard/i],
+  ["data", /survey|kobo|data|report|excel|sheet|spreadsheet|form|collect|dashboard|backup/i],
   ["school", /school|student|fee|class|teacher|education|management system|result/i],
   ["business", /business|shop|trade|customer|sale|money|payment|market|grow|local|store/i],
   ["code", /code|developer|coding|python|training|learn|programming|software|api|app/i],
@@ -17,44 +17,62 @@ export function pickScene(post) {
 }
 
 const d = (n) => ({ "--d": `${n}s` });
+const GLASS = "rgba(255,255,255,0.07)";
+const EDGE = "rgba(24,181,201,0.6)";
+const LINE = "rgba(168,214,230,0.38)";
+const CY = "#18b5c9";
+const ICE = "#7fdce8";
+
+function Check({ x, y, delay }) {
+  return <path className="ba-draw ba-glow" style={d(delay)} pathLength="1" d={`M${x} ${y}l5 5 9-11`} fill="none" stroke={ICE} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />;
+}
 
 function Web() {
   return (
     <>
-      <rect x="110" y="40" width="380" height="220" rx="16" fill="#fff" stroke="#dde8ef" />
-      <path d="M110 70h380" stroke="#dde8ef" />
-      <circle cx="132" cy="55" r="5" fill="#18b5c9" /><circle cx="150" cy="55" r="5" fill="#0e5e8c" /><circle cx="168" cy="55" r="5" fill="#062a4a" />
-      <rect x="200" y="47" width="250" height="16" rx="8" fill="#f1f7fa" />
-      <rect className="ba-type" style={d(0.2)} x="130" y="92" width="170" height="14" rx="7" fill="#062a4a" />
-      <rect className="ba-type" style={d(0.5)} x="130" y="116" width="230" height="8" rx="4" fill="#9db4c4" />
-      <rect className="ba-type" style={d(0.7)} x="130" y="132" width="200" height="8" rx="4" fill="#9db4c4" />
-      <rect className="ba-pop" style={d(1.1)} x="130" y="158" width="96" height="30" rx="15" fill="#18b5c9" />
-      <rect className="ba-pop" style={d(1.3)} x="350" y="90" width="120" height="100" rx="12" fill="#e3f6f9" />
-      <path className="ba-draw" style={d(1.5)} pathLength="1" d="M362 170l26-30 22 18 24-40" fill="none" stroke="#0e5e8c" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <rect className="ba-type" style={d(1.6)} x="130" y="210" width="340" height="30" rx="8" fill="#f1f7fa" />
-      <g className="ba-cursor"><path d="M0 0l0 20 5-5 4 9 3-1-4-9 7 0z" fill="#062a4a" stroke="#fff" strokeWidth="1.5" /></g>
+      <rect x="86" y="38" width="330" height="224" rx="16" fill={GLASS} stroke={EDGE} />
+      <path d="M86 70h330" stroke={EDGE} opacity=".5" />
+      <circle cx="108" cy="54" r="5" fill={CY} /><circle cx="126" cy="54" r="5" fill="#0e5e8c" /><circle cx="144" cy="54" r="5" fill={ICE} />
+      <rect x="170" y="46" width="226" height="16" rx="8" fill="rgba(255,255,255,0.08)" />
+      <rect className="ba-type" style={d(0.1)} x="186" y="51" width="130" height="6" rx="3" fill={ICE} />
+      <rect className="ba-type" style={d(0.5)} x="108" y="92" width="170" height="14" rx="7" fill="#fff" opacity=".9" />
+      <rect className="ba-type" style={d(0.8)} x="108" y="118" width="230" height="8" rx="4" fill={LINE} />
+      <rect className="ba-type" style={d(1.0)} x="108" y="134" width="190" height="8" rx="4" fill={LINE} />
+      <rect className="ba-pop ba-glow" style={d(1.3)} x="108" y="160" width="100" height="30" rx="15" fill={CY} />
+      <rect className="ba-type" style={d(1.5)} x="108" y="208" width="290" height="32" rx="8" fill="rgba(255,255,255,0.06)" />
+      <rect x="440" y="60" width="104" height="190" rx="18" fill={GLASS} stroke={EDGE} className="ba-floatslow" />
+      <g className="ba-floatslow">
+        <rect x="454" y="84" width="76" height="12" rx="6" fill="#fff" opacity=".85" />
+        <rect x="454" y="104" width="60" height="6" rx="3" fill={LINE} />
+        <path className="ba-draw ba-glow" style={d(1.8)} pathLength="1" d="M454 180l18-22 14 10 16-30 14-8" fill="none" stroke={CY} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="454" y="206" width="76" height="22" rx="11" fill={CY} opacity=".9" />
+      </g>
+      <g className="ba-cursor"><path d="M0 0l0 20 5-5 4 9 3-1-4-9 7 0z" fill="#fff" stroke="#062a4a" strokeWidth="1.5" /></g>
     </>
   );
 }
 
 function Data() {
-  const rows = [78, 112, 146, 180];
+  const bars = [70, 112, 88, 150];
   return (
     <>
-      <rect x="90" y="36" width="230" height="228" rx="16" fill="#fff" stroke="#dde8ef" />
-      <rect x="140" y="26" width="130" height="22" rx="8" fill="#062a4a" />
-      {rows.map((y, i) => (
+      <rect x="70" y="36" width="220" height="228" rx="16" fill={GLASS} stroke={EDGE} />
+      <rect x="120" y="26" width="120" height="22" rx="8" fill={CY} className="ba-glow" />
+      {[78, 112, 146, 180, 214].map((y, i) => (
         <g key={y}>
-          <rect x="112" y={y} width="20" height="20" rx="6" fill="#e3f6f9" stroke="#18b5c9" />
-          <path className="ba-draw" style={d(0.5 + i * 0.5)} pathLength="1" d="M117 88l5 5 9-11" transform={`translate(0 ${y - 78})`} fill="none" stroke="#0e5e8c" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-          <rect className="ba-type" style={d(0.4 + i * 0.5)} x="148" y={y + 3} width={130 - i * 14} height="9" rx="4.5" fill="#9db4c4" />
+          <rect x="92" y={y} width="20" height="20" rx="6" fill="rgba(24,181,201,0.12)" stroke={EDGE} />
+          <Check x={97} y={y + 10} delay={0.5 + i * 0.5} />
+          <rect className="ba-type" style={d(0.4 + i * 0.5)} x="128" y={y + 5} width={130 - i * 14} height="9" rx="4.5" fill={LINE} />
         </g>
       ))}
-      <rect x="350" y="60" width="170" height="190" rx="16" fill="#e3f6f9" />
-      {[0, 1, 2, 3].map((i) => (
-        <rect key={i} className="ba-grow" style={d(1 + i * 0.25)} x={372 + i * 38} y={230 - [70, 110, 90, 150][i]} width="24" height={[70, 110, 90, 150][i]} rx="6" fill={i === 3 ? "#18b5c9" : "#0e5e8c"} />
+      <rect x="318" y="44" width="250" height="216" rx="16" fill={GLASS} stroke={EDGE} />
+      <circle cx="372" cy="104" r="30" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="9" />
+      <circle className="ba-ring ba-glow" cx="372" cy="104" r="30" fill="none" stroke={CY} strokeWidth="9" strokeLinecap="round" pathLength="1" transform="rotate(-90 372 104)" />
+      <rect x="424" y="84" width="110" height="9" rx="4.5" fill="#fff" opacity=".85" /><rect x="424" y="104" width="76" height="7" rx="3.5" fill={LINE} />
+      {bars.map((h, i) => (
+        <rect key={i} className="ba-grow ba-glow" style={d(1 + i * 0.25)} x={346 + i * 52} y={246 - h * 0.78} width="30" height={h * 0.78} rx="7" fill={i === 3 ? CY : "#0e7aa8"} />
       ))}
-      <path d="M340 150h-14" stroke="#18b5c9" strokeWidth="3" strokeLinecap="round" strokeDasharray="2 7" className="ba-flow" />
+      <path d="M346 168h196" stroke="rgba(255,255,255,0.12)" strokeDasharray="3 6" />
     </>
   );
 }
@@ -62,22 +80,22 @@ function Data() {
 function School() {
   return (
     <>
-      <rect x="120" y="70" width="360" height="190" rx="16" fill="#fff" stroke="#dde8ef" />
-      <rect x="120" y="70" width="360" height="38" rx="16" fill="#062a4a" />
-      <rect x="140" y="84" width="100" height="9" rx="4.5" fill="#7fdce8" />
-      {[128, 164, 200].map((y, i) => (
+      <rect x="110" y="76" width="380" height="188" rx="16" fill={GLASS} stroke={EDGE} />
+      <rect x="110" y="76" width="380" height="38" rx="16" fill="rgba(24,181,201,0.18)" />
+      <rect x="132" y="91" width="110" height="9" rx="4.5" fill={ICE} />
+      <circle cx="462" cy="95" r="6" fill={CY} className="ba-pulse" />
+      {[132, 168, 204].map((y, i) => (
         <g key={y}>
-          <circle cx="152" cy={y + 8} r="11" fill="#e3f6f9" />
-          <rect className="ba-type" style={d(0.3 + i * 0.5)} x="176" y={y + 3} width={150 - i * 12} height="10" rx="5" fill="#9db4c4" />
-          <rect x="400" y={y - 2} width="54" height="22" rx="11" fill="#f1f7fa" />
-          <path className="ba-draw" style={d(0.8 + i * 0.5)} pathLength="1" d={`M416 ${y + 9}l7 7 14-14`} fill="none" stroke="#0e5e8c" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="146" cy={y + 9} r="11" fill="rgba(127,220,232,0.2)" stroke={EDGE} />
+          <rect className="ba-type" style={d(0.3 + i * 0.5)} x="170" y={y + 4} width={160 - i * 14} height="10" rx="5" fill={LINE} />
+          <rect x="404" y={y - 1} width="58" height="24" rx="12" fill="rgba(24,181,201,0.14)" stroke={EDGE} />
+          <Check x={420} y={y + 11} delay={0.8 + i * 0.5} />
         </g>
       ))}
-      <g className="ba-float" style={d(0)}>
-        <path d="M300 18l-70 26 70 26 70-26z" fill="#18b5c9" />
-        <path d="M262 58v18c0 8 17 14 38 14s38-6 38-14V58l-38 14z" fill="#0e5e8c" />
-        <path d="M368 46v28" stroke="#062a4a" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="368" cy="78" r="5" fill="#062a4a" />
+      <g className="ba-float ba-glow">
+        <path d="M300 14l-74 28 74 28 74-28z" fill={CY} />
+        <path d="M260 56v20c0 9 18 15 40 15s40-6 40-15V56l-40 14z" fill="#0e7aa8" />
+        <path d="M372 42v30" stroke={ICE} strokeWidth="3" strokeLinecap="round" /><circle cx="372" cy="76" r="5" fill={ICE} />
       </g>
     </>
   );
@@ -86,21 +104,22 @@ function School() {
 function Business() {
   return (
     <>
-      <path d="M80 130h200v120H80z" fill="#fff" stroke="#dde8ef" />
-      <path d="M70 130l14-48h192l14 48z" fill="#062a4a" />
-      {[0, 1, 2, 3, 4].map((i) => (
-        <path key={i} d={`M${72 + i * 42} 130l${i % 2 ? 4 : 0}-0c0 14 42 14 42 0z`} fill={i % 2 ? "#18b5c9" : "#fff"} opacity="0.9" />
-      ))}
-      <rect x="104" y="164" width="52" height="86" rx="6" fill="#e3f6f9" />
-      <rect x="180" y="164" width="76" height="46" rx="6" fill="#e3f6f9" />
-      <circle className="ba-blink" cx="218" cy="187" r="5" fill="#18b5c9" />
-      <rect x="320" y="50" width="220" height="190" rx="16" fill="#fff" stroke="#dde8ef" />
-      <path d="M340 215h180M340 175h180M340 135h180" stroke="#eef4f8" />
-      <path className="ba-draw" style={d(0.4)} pathLength="1" d="M344 205l38-32 34 14 40-52 50-34" fill="none" stroke="#0e5e8c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      <circle className="ba-pulse" style={d(1.7)} cx="506" cy="101" r="8" fill="#18b5c9" />
+      <path d="M70 134h214v120H70z" fill={GLASS} stroke={EDGE} />
+      <path d="M58 134l16-52h206l16 52z" fill="rgba(24,181,201,0.22)" stroke={EDGE} className="ba-glow" />
+      {[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${60 + i * 44} 134c0 16 44 16 44 0`} fill={i % 2 ? CY : "rgba(255,255,255,0.8)"} opacity=".9" />)}
+      <rect x="94" y="170" width="54" height="84" rx="6" fill="rgba(127,220,232,0.14)" stroke={EDGE} />
+      <rect x="172" y="170" width="86" height="48" rx="6" fill="rgba(127,220,232,0.14)" stroke={EDGE} />
+      <circle className="ba-blink ba-glow" cx="215" cy="194" r="5" fill={CY} />
+      <circle className="ba-ripple" cx="158" cy="58" r="14" fill="none" stroke={CY} strokeWidth="2" />
+      <circle className="ba-ripple" style={d(0.8)} cx="158" cy="58" r="14" fill="none" stroke={CY} strokeWidth="2" />
+      <circle cx="158" cy="58" r="8" fill={CY} className="ba-glow" />
+      <rect x="318" y="48" width="250" height="200" rx="16" fill={GLASS} stroke={EDGE} />
+      <path d="M338 214h210M338 174h210M338 134h210M338 94h210" stroke="rgba(255,255,255,0.08)" />
+      <path className="ba-draw ba-glow" style={d(0.4)} pathLength="1" d="M342 206l40-34 36 14 42-56 56-36 30-20" fill="none" stroke={CY} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <circle className="ba-pulse ba-glow" style={d(1.7)} cx="546" cy="64" r="8" fill={ICE} />
       {[0, 1, 2].map((i) => (
         <g key={i} className="ba-coin" style={d(1.2 + i * 0.7)}>
-          <circle cx={296 + i * 16} cy="120" r="11" fill="#18b5c9" /><circle cx={296 + i * 16} cy="120" r="6" fill="none" stroke="#fff" strokeWidth="2" />
+          <circle cx={290 + i * 14} cy="150" r="11" fill={CY} /><circle cx={290 + i * 14} cy="150" r="6" fill="none" stroke="#062a4a" strokeWidth="2" />
         </g>
       ))}
     </>
@@ -108,30 +127,41 @@ function Business() {
 }
 
 function Code() {
-  const lines = [[40, 150], [70, 110], [70, 190], [40, 120], [70, 170], [40, 90]];
+  const lines = [[0, 150, CY], [28, 110, ICE], [28, 190, "#7aa6c4"], [0, 120, CY], [28, 170, ICE], [0, 90, CY], [28, 140, "#7aa6c4"]];
   return (
     <>
-      <rect x="110" y="36" width="380" height="228" rx="16" fill="#062a4a" />
-      <circle cx="134" cy="56" r="5" fill="#18b5c9" /><circle cx="152" cy="56" r="5" fill="#0e5e8c" /><circle cx="170" cy="56" r="5" fill="#7fdce8" />
-      {lines.map(([x, w], i) => (
-        <rect key={i} className="ba-type" style={d(0.3 + i * 0.45)} x={130 + x} y={86 + i * 26} width={w} height="10" rx="5" fill={i % 3 === 0 ? "#18b5c9" : i % 3 === 1 ? "#7fdce8" : "#5b86a6"} />
+      <rect x="96" y="34" width="400" height="232" rx="16" fill="rgba(2,16,30,0.6)" stroke={EDGE} />
+      <path d="M96 64h400" stroke={EDGE} opacity=".5" />
+      <circle cx="118" cy="49" r="5" fill={CY} /><circle cx="136" cy="49" r="5" fill="#0e7aa8" /><circle cx="154" cy="49" r="5" fill={ICE} />
+      {lines.map(([x, w, c], i) => (
+        <g key={i}>
+          <text x="112" y={96 + i * 24} fontSize="10" fill="rgba(168,214,230,0.4)" fontFamily="monospace">{i + 1}</text>
+          <rect className="ba-type ba-glow" style={d(0.3 + i * 0.45)} x={140 + x} y={87 + i * 24} width={w} height="9" rx="4.5" fill={c} />
+        </g>
       ))}
-      <rect className="ba-blink" x="330" y="216" width="10" height="16" fill="#fff" />
-      <g className="ba-float" style={d(0.3)}><text x="470" y="80" fontSize="38" fontWeight="700" fill="#18b5c9" fontFamily="monospace">{"</>"}</text></g>
+      <rect className="ba-blink" x="330" y="231" width="9" height="15" fill="#fff" />
+      <g className="ba-float"><text x="506" y="92" fontSize="40" fontWeight="700" fill={CY} fontFamily="monospace" className="ba-glow">{"</>"}</text></g>
+      <g className="ba-float" style={d(1)}><text x="62" y="236" fontSize="34" fontWeight="700" fill={ICE} fontFamily="monospace" opacity=".8">{"{ }"}</text></g>
     </>
   );
 }
 
 function Network() {
-  const pts = [[300, 150], [170, 90], [430, 80], [150, 210], [460, 215], [300, 40], [300, 262]];
+  const pts = [[170, 90], [430, 80], [150, 210], [460, 215], [300, 36], [300, 266]];
   return (
     <>
-      {pts.slice(1).map(([x, y], i) => (
-        <line key={i} className="ba-flow" x1="300" y1="150" x2={x} y2={y} stroke="#18b5c9" strokeWidth="2" strokeDasharray="3 7" strokeLinecap="round" />
+      {pts.map(([x, y], i) => (
+        <g key={i}>
+          <line x1="300" y1="150" x2={x} y2={y} stroke={EDGE} strokeWidth="1.5" />
+          <line className="ba-flow" x1="300" y1="150" x2={x} y2={y} stroke={ICE} strokeWidth="2.5" strokeDasharray="4 14" strokeLinecap="round" style={d(i * 0.2)} />
+        </g>
       ))}
       {pts.map(([x, y], i) => (
-        <circle key={i} className={i ? "ba-pulse" : ""} style={d(i * 0.3)} cx={x} cy={y} r={i ? 14 : 28} fill={i ? "#0e5e8c" : "#062a4a"} />
+        <g key={i}><circle className="ba-ripple" style={d(i * 0.4)} cx={x} cy={y} r="14" fill="none" stroke={CY} strokeWidth="1.5" /><circle className="ba-pulse ba-glow" style={d(i * 0.3)} cx={x} cy={y} r="13" fill="#0e7aa8" stroke={ICE} strokeWidth="2" /></g>
       ))}
+      <circle cx="300" cy="150" r="34" fill="rgba(24,181,201,0.15)" stroke={CY} strokeWidth="2" className="ba-glow" />
+      <circle className="ba-spin" cx="300" cy="150" r="46" fill="none" stroke={ICE} strokeWidth="2" strokeDasharray="6 12" />
+      <circle cx="300" cy="150" r="16" fill={CY} className="ba-pulse ba-glow" />
     </>
   );
 }
@@ -141,10 +171,22 @@ const MAP = { web: Web, data: Data, school: School, business: Business, code: Co
 export default function BlogArt({ post, className = "" }) {
   const scene = pickScene(post);
   const Scene = MAP[scene];
+  const dots = [[40, 0.0], [95, 1.2], [150, 2.1], [210, 0.6], [270, 1.8], [330, 2.7], [390, 0.9], [450, 2.4], [510, 1.5], [565, 3.1]];
   return (
     <div className={`blog-art ${className}`} data-scene={scene} role="img" aria-label={`Illustration for: ${post.title}`}>
-      <span className="ba-blob ba-b1" /><span className="ba-blob ba-b2" />
-      <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><Scene /></svg>
+      <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="ba-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgba(127,220,232,0.12)" strokeWidth="1" /></pattern>
+          <radialGradient id="ba-halo" cx="50%" cy="50%" r="60%"><stop offset="0" stopColor="rgba(24,181,201,0.35)" /><stop offset="1" stopColor="rgba(24,181,201,0)" /></radialGradient>
+          <linearGradient id="ba-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="rgba(127,220,232,0)" /><stop offset=".5" stopColor="rgba(127,220,232,0.16)" /><stop offset="1" stopColor="rgba(127,220,232,0)" /></linearGradient>
+        </defs>
+        <rect width="600" height="300" fill="url(#ba-halo)" />
+        <rect className="ba-gridmove" x="-30" y="-30" width="660" height="360" fill="url(#ba-grid)" />
+        {dots.map(([x, delay], i) => <circle key={i} className="ba-rise" style={d(delay)} cx={x} cy="300" r={1.6 + (i % 3) * 0.7} fill="#7fdce8" />)}
+        <g className="ba-scene"><Scene /></g>
+        <rect className="ba-scanline" x="0" y="-60" width="600" height="60" fill="url(#ba-scan)" />
+        <path d="M14 34V14h20M566 14h20v20M586 266v20h-20M34 286H14v-20" fill="none" stroke="rgba(24,181,201,0.7)" strokeWidth="2" strokeLinecap="round" />
+      </svg>
     </div>
   );
 }

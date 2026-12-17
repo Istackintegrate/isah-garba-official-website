@@ -721,3 +721,26 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
   .ba-type, .ba-grow, .ba-draw, .ba-pop, .ba-pulse, .ba-float, .ba-blink, .ba-flow, .ba-coin, .ba-cursor, .ba-blob { animation: none; }
   .ba-draw { stroke-dashoffset: 0; } .ba-coin { opacity: 1; }
 }
+
+/* ───── blog artwork, tech edition: dark panel, neon glow, moving grid ───── */
+.blog-art { background: radial-gradient(120% 120% at 20% 0%, #0b3d63, #062a4a 55%, #04182b); border: 1px solid rgba(24, 181, 201, 0.35); box-shadow: 0 30px 60px -34px rgba(6, 42, 74, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.03); }
+.blog-art svg { position: absolute; inset: 0; }
+.ba-glow { filter: drop-shadow(0 0 6px rgba(24, 181, 201, 0.8)); }
+.ba-gridmove { animation: ba-gridmove 6s linear infinite; }
+.ba-rise { animation: ba-rise 5s ease-in infinite; animation-delay: var(--d, 0s); opacity: 0; }
+.ba-scanline { animation: ba-scan 6.5s ease-in-out infinite; }
+.ba-ripple { transform-origin: center; animation: ba-ripple 2.4s ease-out infinite; animation-delay: var(--d, 0s); }
+.ba-spin { transform-origin: center; animation: orbit-spin 14s linear infinite; }
+.ba-ring { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ba-draw-ring 6s ease-in-out infinite; }
+.ba-floatslow { animation: float-y 5.5s ease-in-out infinite; }
+.ba-flow { animation: ba-flow2 2.2s linear infinite; animation-delay: var(--d, 0s); }
+@keyframes ba-gridmove { to { transform: translate(30px, 30px); } }
+@keyframes ba-rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translateY(-310px); opacity: 0; } }
+@keyframes ba-scan { 0% { transform: translateY(0); } 100% { transform: translateY(380px); } }
+@keyframes ba-ripple { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes ba-draw-ring { 0% { stroke-dashoffset: 1; } 30%, 88% { stroke-dashoffset: 0.28; } 100% { stroke-dashoffset: 1; } }
+@keyframes ba-flow2 { to { stroke-dashoffset: -36; } }
+@media (prefers-reduced-motion: reduce) {
+  .ba-gridmove, .ba-rise, .ba-scanline, .ba-ripple, .ba-spin, .ba-ring, .ba-floatslow, .ba-flow { animation: none; }
+  .ba-ring { stroke-dashoffset: 0.28; } .ba-scanline, .ba-rise { display: none; }
+}
