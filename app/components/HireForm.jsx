@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { celebrate } from "@/lib/confetti";
 
 function summary(d) {
   return [
@@ -36,6 +37,7 @@ export default function HireForm({ options, email, whatsapp }) {
       });
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
+        celebrate(form.querySelector("button[type=submit]"));
         form.reset();
         setState({ status: "ok", msg: json.message || "Request received. We'll reply within one working day." });
       } else if (res.status === 503) {

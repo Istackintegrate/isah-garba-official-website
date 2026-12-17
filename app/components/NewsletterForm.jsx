@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { celebrate } from "@/lib/confetti";
 
 export default function NewsletterForm({ source = "istack", button = "Subscribe", placeholder = "Your email address" }) {
   const [state, setState] = useState({ status: "idle", msg: "" });
@@ -18,6 +19,7 @@ export default function NewsletterForm({ source = "istack", button = "Subscribe"
       });
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
+        celebrate(form.querySelector("button"));
         form.reset();
         setState({ status: "ok", msg: json.message || "You're subscribed." });
       } else {

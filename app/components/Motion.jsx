@@ -54,6 +54,17 @@ export default function Motion() {
       counters.push(co);
     });
 
+    // Soft cyan spotlight that follows the pointer across cards.
+    const SPOT = ".svc, .svc-row, .product-card, .post-card, .me-card, .partner-tile, .g-feature, .g-step";
+    const onPointer = (e) => {
+      const card = e.target.closest && e.target.closest(SPOT);
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    if (!reduce) document.addEventListener("pointermove", onPointer, { passive: true });
+
     let io;
     if (!reduce && "IntersectionObserver" in window) {
       io = new IntersectionObserver(
@@ -83,6 +94,7 @@ export default function Motion() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
+      document.removeEventListener("pointermove", onPointer);
       if (io) io.disconnect();
       counters.forEach((c) => c.disconnect());
       bar.remove();

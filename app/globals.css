@@ -665,3 +665,25 @@ html { scroll-behavior: smooth; }
 .net-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; display: block;
   -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
           mask-image: linear-gradient(180deg, #000 70%, transparent); }
+
+/* ───── extra life: orbit around the hero card, card spotlight ───── */
+.hero-visual { position: relative; }
+.orbit { position: absolute; inset: -34px; border: 1px dashed rgba(14, 94, 140, 0.28); border-radius: 44px; animation: orbit-spin 46s linear infinite; pointer-events: none; }
+.orbit::after { content: ""; position: absolute; inset: 26px; border: 1px dashed rgba(24, 181, 201, 0.22); border-radius: 36px; }
+.orbit-chip { position: absolute; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--ocean); border: 1px solid var(--line); box-shadow: 0 14px 30px -14px rgba(6, 42, 74, 0.5); animation: orbit-counter 46s linear infinite; }
+.oc-1 { top: -21px; left: 18%; }
+.oc-2 { right: -21px; top: 52%; color: var(--cyan); }
+.oc-3 { bottom: -21px; left: 38%; color: var(--navy); }
+.hero-visual .hero-card { position: relative; z-index: 1; }
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-counter { to { transform: rotate(-360deg); } }
+@media (max-width: 760px) { .orbit { display: none; } }
+
+.svc, .svc-row, .product-card, .post-card, .me-card, .partner-tile, .g-feature, .g-step { position: relative; }
+.svc::after, .svc-row::after, .product-card::after, .post-card::after, .me-card::after, .partner-tile::after, .g-feature::after, .g-step::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(24, 181, 201, 0.13), transparent 70%);
+}
+.svc:hover::after, .svc-row:hover::after, .product-card:hover::after, .post-card:hover::after, .me-card:hover::after, .partner-tile:hover::after, .g-feature:hover::after, .g-step:hover::after { opacity: 1; }
+body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-hero) .g-step::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.14), transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .orbit, .orbit-chip { animation: none; } }
