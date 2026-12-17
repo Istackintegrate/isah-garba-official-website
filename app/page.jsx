@@ -4,6 +4,7 @@ import Footer from "./components/Footer";
 import Label from "./components/Label";
 import Reveal from "./components/Reveal";
 import NetworkBg from "./components/NetworkBg";
+import BlogArt from "./components/BlogArt";
 import NewsletterForm from "./components/NewsletterForm";
 import { FlowMark } from "./components/Logo";
 import { company, badges, coreServices, stats, network, products, founder } from "@/lib/istack";
@@ -281,6 +282,7 @@ export default async function Home() {
               <div className="posts">
                 {posts.map((p) => (
                   <a key={p.slug} href={`/blog/${p.slug}`} className="post-card reveal">
+                    <BlogArt post={p} />
                     <span className="post-date">{fmt(p.publishedAt)}</span>
                     <h3>{p.title}</h3>
                     <p>{p.excerpt}</p>

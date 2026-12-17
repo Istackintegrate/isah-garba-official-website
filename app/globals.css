@@ -687,3 +687,37 @@ html { scroll-behavior: smooth; }
 .svc:hover::after, .svc-row:hover::after, .product-card:hover::after, .post-card:hover::after, .me-card:hover::after, .partner-tile:hover::after, .g-feature:hover::after, .g-step:hover::after { opacity: 1; }
 body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-hero) .g-step::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(16, 185, 129, 0.14), transparent 70%); }
 @media (prefers-reduced-motion: reduce) { .orbit, .orbit-chip { animation: none; } }
+
+/* ───── blog artwork: animated illustration chosen from the post's topic ───── */
+.blog-art { position: relative; overflow: hidden; border-radius: 22px; background: linear-gradient(135deg, #f1f7fa, #e3f6f9); border: 1px solid var(--line); aspect-ratio: 2 / 1; display: grid; place-items: center; isolation: isolate; }
+.blog-art svg { width: 100%; height: 100%; display: block; position: relative; z-index: 1; }
+.blog-art svg * { transform-box: fill-box; }
+.ba-blob { position: absolute; border-radius: 50%; filter: blur(30px); opacity: 0.55; z-index: 0; animation: drift-a 14s ease-in-out infinite alternate; }
+.ba-b1 { width: 55%; height: 70%; left: -10%; top: -20%; background: rgba(24, 181, 201, 0.35); }
+.ba-b2 { width: 50%; height: 60%; right: -8%; bottom: -25%; background: rgba(14, 94, 140, 0.25); animation-name: drift-b; }
+.article .blog-art { margin: 0 0 30px; }
+.post-card .blog-art { aspect-ratio: 2.3 / 1; border-radius: 14px; margin-bottom: 6px; }
+.lead-post .blog-art { margin-bottom: 20px; }
+.ba-type { transform-origin: left center; animation: ba-type 5.5s ease-in-out infinite both; animation-delay: var(--d, 0s); }
+.ba-grow { transform-origin: bottom center; animation: ba-grow 5.5s ease-in-out infinite both; animation-delay: var(--d, 0s); }
+.ba-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ba-draw 5.5s ease-in-out infinite both; animation-delay: var(--d, 0s); }
+.ba-pop { transform-origin: center; animation: ba-pop 5.5s ease-in-out infinite both; animation-delay: var(--d, 0s); }
+.ba-pulse { transform-origin: center; animation: ba-pulse 2.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.ba-float { animation: float-y 4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.ba-blink { animation: ba-blink 1s steps(2, start) infinite; }
+.ba-flow { animation: ba-flow 1.2s linear infinite; }
+.ba-coin { transform-origin: center; animation: ba-coin 3.4s ease-out infinite; animation-delay: var(--d, 0s); opacity: 0; }
+.ba-cursor { animation: ba-cursor 5.5s ease-in-out infinite; }
+@keyframes ba-type { 0% { transform: scaleX(0); } 14%, 88% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes ba-grow { 0% { transform: scaleY(0); } 20%, 88% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes ba-draw { 0% { stroke-dashoffset: 1; } 22%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+@keyframes ba-pop { 0% { transform: scale(0); } 12%, 88% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes ba-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+@keyframes ba-blink { to { visibility: hidden; } }
+@keyframes ba-flow { to { stroke-dashoffset: -20; } }
+@keyframes ba-coin { 0% { opacity: 0; transform: translateY(20px) scale(0.6); } 25% { opacity: 1; transform: translateY(0) scale(1); } 75% { opacity: 1; transform: translateY(-34px) scale(1); } 100% { opacity: 0; transform: translateY(-46px) scale(0.8); } }
+@keyframes ba-cursor { 0%, 8% { transform: translate(420px, 230px); } 26%, 30% { transform: translate(200px, 178px); } 36% { transform: translate(200px, 180px) scale(0.86); } 42%, 70% { transform: translate(206px, 182px) scale(1); } 100% { transform: translate(420px, 230px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ba-type, .ba-grow, .ba-draw, .ba-pop, .ba-pulse, .ba-float, .ba-blink, .ba-flow, .ba-coin, .ba-cursor, .ba-blob { animation: none; }
+  .ba-draw { stroke-dashoffset: 0; } .ba-coin { opacity: 1; }
+}

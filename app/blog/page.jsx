@@ -1,6 +1,7 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import { getPublishedPosts } from "@/lib/blog";
+import BlogArt from "../components/BlogArt";
 
 export const revalidate = 300;
 export const metadata = {
@@ -40,6 +41,7 @@ export default async function BlogIndex() {
 
           {lead && (
             <a href={`/blog/${lead.slug}`} className="lead-post">
+              <BlogArt post={lead} />
               <span className="post-date">{fmt(lead.publishedAt)}</span>
               <h2>{lead.title}</h2>
               <p>{lead.excerpt}</p>

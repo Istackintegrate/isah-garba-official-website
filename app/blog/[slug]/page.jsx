@@ -4,6 +4,7 @@ import Footer from "../../components/Footer";
 import { getPublishedPost } from "@/lib/blog";
 import { renderMarkdown } from "@/lib/markdown";
 import { person } from "@/lib/content";
+import BlogArt from "../../components/BlogArt";
 
 export const revalidate = 300;
 
@@ -42,6 +43,7 @@ export default async function BlogPost({ params }) {
           <p className="article-meta">
             Istack Integrated Solutions · {fmt(post.publishedAt)} · {post.readingMinutes} min read
           </p>
+          <BlogArt post={post} />
           <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }} />
           {post.tags?.length > 0 && (
             <div className="tags article-tags">

@@ -1,4 +1,5 @@
 import { getPrisma } from "@/lib/prisma";
+import BlogArt from "../../../components/BlogArt";
 import { renderMarkdown } from "@/lib/markdown";
 import { reviewAction } from "./actions";
 
@@ -74,6 +75,7 @@ export default async function ReviewPage({ params, searchParams }) {
         </p>
         <h1 className="article-title">{post.title}</h1>
         <p className="article-dek">{post.excerpt}</p>
+        <BlogArt post={post} />
         <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }} />
       </article>
     </main>
