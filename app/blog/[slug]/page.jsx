@@ -5,6 +5,7 @@ import { getPublishedPost } from "@/lib/blog";
 import { renderMarkdown } from "@/lib/markdown";
 import { person } from "@/lib/content";
 import BlogArt from "../../components/BlogArt";
+import PostEngage from "../../components/PostEngage";
 
 export const revalidate = 300;
 
@@ -43,8 +44,10 @@ export default async function BlogPost({ params }) {
           <p className="article-meta">
             Istack Integrated Solutions · {fmt(post.publishedAt)} · {post.readingMinutes} min read
           </p>
+          <PostEngage slug={post.slug} views={post.views} likes={post.likes} />
           <BlogArt post={post} />
           <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }} />
+          <PostEngage slug={post.slug} views={post.views} likes={post.likes} variant="card" />
           {post.tags?.length > 0 && (
             <div className="tags article-tags">
               {post.tags.map((t) => (

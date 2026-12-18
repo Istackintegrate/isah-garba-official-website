@@ -45,6 +45,7 @@ export default async function BlogIndex() {
               <span className="post-date">{fmt(lead.publishedAt)}</span>
               <h2>{lead.title}</h2>
               <p>{lead.excerpt}</p>
+              <span className="post-stats">{lead.views} views · {lead.likes} likes</span>
               <span className="read-link">Read the guide · {lead.readingMinutes} min</span>
             </a>
           )}
@@ -57,6 +58,7 @@ export default async function BlogIndex() {
                     <span className="post-date">{fmt(p.publishedAt)}</span>
                     <span className="post-title">{p.title}</span>
                     <span className="post-excerpt">{p.excerpt}</span>
+                    <span className="post-stats">{p.views} views · {p.likes} likes</span>
                   </a>
                 </li>
               ))}

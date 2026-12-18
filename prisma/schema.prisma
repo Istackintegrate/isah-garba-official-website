@@ -59,6 +59,8 @@ model BlogPost {
   createdAt      DateTime   @default(now())
   reviewedAt     DateTime?
   publishedAt    DateTime?
+  views          Int        @default(0)
+  likes          Int        @default(0)
 
   @@index([status, publishedAt])
 }

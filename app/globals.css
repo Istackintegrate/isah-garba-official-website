@@ -744,3 +744,24 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
   .ba-gridmove, .ba-rise, .ba-scanline, .ba-ripple, .ba-spin, .ba-ring, .ba-floatslow, .ba-flow { animation: none; }
   .ba-ring { stroke-dashoffset: 0.28; } .ba-scanline, .ba-rise { display: none; }
 }
+
+/* ───── views and likes on blog posts ───── */
+.pe-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 0 0 18px; color: var(--body-c); font-size: 0.95rem; }
+.pe-views { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); }
+.pe-views b { color: var(--ink); font-weight: 700; }
+.pe-like { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ocean); font: inherit; font-weight: 600; cursor: pointer; transition: transform 0.15s ease, background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s; }
+.pe-like b { font-weight: 800; color: var(--ink); min-width: 1ch; }
+.pe-like:hover { border-color: var(--cyan); box-shadow: 0 10px 24px -14px rgba(24, 181, 201, 0.7); transform: translateY(-1px); }
+.pe-like:active { transform: scale(0.96); }
+.pe-like:focus-visible { outline: 3px solid rgba(24, 181, 201, 0.5); outline-offset: 2px; }
+.pe-like.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pe-like.on b { color: var(--cyan); }
+.pe-like.on svg { color: var(--cyan); }
+.pe-like.pop svg { animation: pe-pop 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.4); }
+@keyframes pe-pop { 0% { transform: scale(1); } 40% { transform: scale(1.7); } 100% { transform: scale(1); } }
+.pe-card { margin-top: 40px; padding: 26px 28px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(135deg, var(--soft), #fff); display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
+.pe-card-title { font-weight: 800; font-size: 1.15rem; color: var(--ink); }
+.pe-card-sub { color: var(--body-c); font-size: 0.95rem; max-width: 42ch; }
+.pe-card-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.post-stats { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .pe-like.pop svg { animation: none; } .pe-like { transition: none; } }
