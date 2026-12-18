@@ -287,7 +287,7 @@ export default async function Home() {
                     <span className="post-date">{fmt(p.publishedAt)}</span>
                     <h3>{p.title}</h3>
                     <p>{p.excerpt}</p>
-                    <PostStats views={p.views} likes={p.likes} />
+                    <PostStats slug={p.slug} views={p.views} likes={p.likes} />
                     <span className="link-arrow small">
                       Read more <Arrow />
                     </span>
