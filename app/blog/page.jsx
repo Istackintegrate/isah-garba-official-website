@@ -1,9 +1,10 @@
+import PostStats from "../components/PostStats";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import { getPublishedPosts } from "@/lib/blog";
 import BlogArt from "../components/BlogArt";
 
-export const revalidate = 300;
+export const revalidate = 60;
 export const metadata = {
   title: "Blog · Istack Integrated Solutions Ltd.",
   description: "Practical guides on websites, web apps, backend systems and data from Istack Integrated Solutions in Katsina, Nigeria.",
@@ -45,7 +46,7 @@ export default async function BlogIndex() {
               <span className="post-date">{fmt(lead.publishedAt)}</span>
               <h2>{lead.title}</h2>
               <p>{lead.excerpt}</p>
-              <span className="post-stats">{lead.views} views · {lead.likes} likes</span>
+              <PostStats views={lead.views} likes={lead.likes} />
               <span className="read-link">Read the guide · {lead.readingMinutes} min</span>
             </a>
           )}
@@ -58,7 +59,7 @@ export default async function BlogIndex() {
                     <span className="post-date">{fmt(p.publishedAt)}</span>
                     <span className="post-title">{p.title}</span>
                     <span className="post-excerpt">{p.excerpt}</span>
-                    <span className="post-stats">{p.views} views · {p.likes} likes</span>
+                    <PostStats views={p.views} likes={p.likes} />
                   </a>
                 </li>
               ))}

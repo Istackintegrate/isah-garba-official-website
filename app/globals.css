@@ -763,5 +763,9 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
 .pe-card-title { font-weight: 800; font-size: 1.15rem; color: var(--ink); }
 .pe-card-sub { color: var(--body-c); font-size: 0.95rem; max-width: 42ch; }
 .pe-card-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.post-stats { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.post-stats { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; color: var(--body-c); margin: 14px 0 6px; }
+.ps-item { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); }
+.ps-item b { color: var(--ink); font-weight: 800; }
+.ps-item svg { color: var(--ocean); }
+.ps-like svg { color: var(--cyan); }
 @media (prefers-reduced-motion: reduce) { .pe-like.pop svg { animation: none; } .pe-like { transition: none; } }

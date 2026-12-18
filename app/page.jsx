@@ -1,3 +1,4 @@
+import PostStats from "./components/PostStats";
 import Image from "next/image";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
@@ -12,7 +13,7 @@ import { person } from "@/lib/content";
 import { getPublishedPosts } from "@/lib/blog";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 const fmt = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
@@ -286,7 +287,7 @@ export default async function Home() {
                     <span className="post-date">{fmt(p.publishedAt)}</span>
                     <h3>{p.title}</h3>
                     <p>{p.excerpt}</p>
-                    <span className="post-stats">{p.views} views · {p.likes} likes</span>
+                    <PostStats views={p.views} likes={p.likes} />
                     <span className="link-arrow small">
                       Read more <Arrow />
                     </span>

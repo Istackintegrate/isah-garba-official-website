@@ -7,7 +7,7 @@ import { person } from "@/lib/content";
 import BlogArt from "../../components/BlogArt";
 import PostEngage from "../../components/PostEngage";
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
