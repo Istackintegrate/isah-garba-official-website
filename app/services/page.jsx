@@ -1,9 +1,11 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+import { JsonLd, breadcrumbJsonLd, servicesJsonLd } from "@/lib/seo";
 import { coreServices } from "@/lib/istack";
 import { services } from "@/lib/content";
 
 export const metadata = {
+  alternates: { canonical: "/services" },
   title: "Services · Istack Integrated Solutions Ltd.",
   description: "Websites, custom software, school and organisation systems, data collection, ICT training and tech consulting from Istack in Katsina, Nigeria.",
 };
@@ -13,6 +15,8 @@ export default function Services() {
     <>
       <Nav />
       <main className="page">
+        <JsonLd data={servicesJsonLd(coreServices)} />
+        <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])} />
         <section className="page-hero">
           <div className="container">
             <p className="crumb">

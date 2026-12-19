@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import Label from "../components/Label";
 import { company, founder, socials } from "@/lib/istack";
 import { person } from "@/lib/content";
 
 export const metadata = {
+  alternates: { canonical: "/about" },
   title: "About us · Istack Integrated Solutions Ltd.",
   description: "Istack Integrated Solutions is a Nigerian technology company in Katsina building websites, software, data systems and digital products.",
 };
@@ -15,6 +17,7 @@ export default function About() {
     <>
       <Nav />
       <main className="page">
+        <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
         <section className="page-hero">
           <div className="container">
             <p className="crumb">

@@ -50,6 +50,36 @@ export function organizationJsonLd() {
   };
 }
 
+export function breadcrumbJsonLd(items) {
+  const url = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${url}${it.path}` })),
+  };
+}
+
+export function servicesJsonLd(list) {
+  const url = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Istack services",
+    itemListElement: list.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        name: s.title,
+        description: s.body,
+        serviceType: s.cat,
+        areaServed: { "@type": "Country", name: "Nigeria" },
+        provider: { "@type": "Organization", "@id": `${url}/#organization`, name: "Istack Integrated Solutions Ltd." },
+      },
+    })),
+  };
+}
+
 export function JsonLd({ data }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }

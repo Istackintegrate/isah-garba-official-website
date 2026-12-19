@@ -1,11 +1,13 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import Label from "../components/Label";
 import HireForm from "../components/HireForm";
 import { network } from "@/lib/istack";
 import { person, hireOptions } from "@/lib/content";
 
 export const metadata = {
+  alternates: { canonical: "/partners" },
   title: "Partners · Istack Integrated Solutions Ltd.",
   description: "Partner with Istack Integrated Solutions on websites, software, data and digital projects across Nigeria.",
 };
@@ -20,6 +22,7 @@ export default function Partners() {
     <>
       <Nav />
       <main className="page">
+        <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Partners", path: "/partners" }])} />
         <section className="page-hero">
           <div className="container">
             <p className="crumb">
