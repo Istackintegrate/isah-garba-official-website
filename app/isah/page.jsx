@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FlowMark } from "../components/Logo";
 import NetworkBg from "../components/NetworkBg";
+import TechBg from "../components/TechBg";
 import { person, experience, stack } from "@/lib/content";
 import { products, company, socials } from "@/lib/istack";
 import { JsonLd, personJsonLd } from "@/lib/seo";
@@ -50,6 +51,7 @@ export default function IsahSite() {
       <main>
         <section className="me-hero">
           <NetworkBg dot="255,255,255" line="24,181,201" dotAlpha={0.5} lineAlpha={0.35} />
+          <TechBg ink="127,220,232" bars={["24,181,201","127,220,232","255,255,255"]} glyphAlpha={0.28} barAlpha={0.12} />
           <div className="container me-hero-grid">
             <div>
               <p className="me-hello">Hello, I&apos;m</p>

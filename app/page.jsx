@@ -5,6 +5,8 @@ import Footer from "./components/Footer";
 import Label from "./components/Label";
 import Reveal from "./components/Reveal";
 import NetworkBg from "./components/NetworkBg";
+import TechBg from "./components/TechBg";
+import StackBuild from "./components/StackBuild";
 import BlogArt from "./components/BlogArt";
 import NewsletterForm from "./components/NewsletterForm";
 import { FlowMark } from "./components/Logo";
@@ -47,6 +49,7 @@ export default async function Home() {
         {/* ───────── HERO ───────── */}
         <section className="hero">
           <NetworkBg />
+          <TechBg />
           <div className="container hero-grid">
             <div className="hero-copy">
               <p className="pill">
@@ -69,7 +72,10 @@ export default async function Home() {
                 <span className="orbit-chip oc-1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></span>
                 <span className="orbit-chip oc-2"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
                 <span className="orbit-chip oc-3"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m2 9 10-5 10 5-10 5zM6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg></span>
+                <span className="orbit-chip oc-4"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.700.600 1 1.300 1 2.100h5c0-.800.300-1.500 1-2.100A6 6 0 0 0 12 3z"/></svg></span>
+                <span className="orbit-chip oc-5"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.500 16.500c-1.500 1.300-2 5-2 5s3.700-.500 5-2c.700-.800.700-2.100-.100-2.900a2.100 2.100 0 0 0-2.900-.100zM12 15l-3-3a22 22 0 0 1 2-3.900A12.900 12.900 0 0 1 22 2c0 2.700-.800 7.500-6 11a22 22 0 0 1-4 2zM9 12H4s.600-3 2-4c1.600-1.100 5 0 5 0M12 15v5s3-.600 4-2c1.100-1.600 0-5 0-5"/></svg></span>
               </div>
+              <StackBuild />
             <div className="hero-card">
               <div className="hero-card-top">
                 <FlowMark size={54} />

@@ -3,7 +3,8 @@ import GasNav from "./GasNav";
 import { GasMark } from "./GasLogo";
 import NewsletterForm from "../components/NewsletterForm";
 import { FlowMark } from "../components/Logo";
-import NetworkBg from "../components/NetworkBg";
+import GasBg from "../components/GasBg";
+import GasScene from "../components/GasScene";
 import { person } from "@/lib/content";
 import { founder, coreServices } from "@/lib/istack";
 
@@ -68,7 +69,7 @@ export default function GasRefilSite() {
       <main id="top">
         {/* HERO */}
         <section className="g-hero">
-          <NetworkBg dot="5,150,105" line="16,185,129" dotAlpha={0.55} lineAlpha={0.25} />
+          <GasBg />
           <div className="container g-hero-grid">
             <div>
               <p className="g-pill"><span className="g-dot" /> Smart gas delivery for Nigeria</p>
@@ -89,6 +90,10 @@ export default function GasRefilSite() {
               </p>
             </div>
             <div className="g-visual" aria-hidden="true">
+              <span className="g-chip gc-1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-5 .5 1.500 1.500 2.500 2.500 3C11 9.500 11 6 12 3z"/></svg></span>
+              <span className="g-chip gc-2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="7" y="7" width="10" height="14" rx="4"/><path d="M10 7V4h4v3"/></svg></span>
+              <span className="g-chip gc-3"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 17V6h11v11M14 9h4l3 4v4h-7M3 17h2m10 0h2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+              <span className="g-chip gc-4"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M8 8h4M15 10h2a2 2 0 0 1 2 2v5a1.500 1.500 0 0 0 3 0V9l-3-3"/></svg></span>
               <div className="g-phone">
                 <div className="g-phone-top">
                   <GasMark size={28} />
@@ -116,6 +121,7 @@ export default function GasRefilSite() {
               </div>
             </div>
           </div>
+          <GasScene />
         </section>
 
         {/* PROBLEM */}
