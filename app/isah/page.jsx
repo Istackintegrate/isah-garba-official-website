@@ -24,6 +24,7 @@ const work = [
   { ...products.codelab, role: "Full-stack build" },
   { ...products.qrvault, role: "Full-stack build" },
   { ...products.climasense, role: "Full-stack build" },
+  { ...products.hydrocore, role: "Full-stack build" },
   { name: "Istack company website", text: "Istack's company website, with a database-backed enquiry inbox, an AI-assisted blog with email approval, and a Claude connector.", role: "Design and full-stack build" },
 ];
 

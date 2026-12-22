@@ -39,7 +39,7 @@ function Check() {
 
 export default async function Home() {
   const posts = await getPublishedPosts(3);
-  const { gasrefil, codelab, qrvault, climasense } = products;
+  const { gasrefil, codelab, qrvault, climasense, hydrocore } = products;
   const approved = await listPublicPartners().catch(() => []);
   // Partners you have switched on in the admin appear beside the fixed network logos.
   const items = [
@@ -252,7 +252,7 @@ export default async function Home() {
                 Visit {qrvault.name} <Arrow />
               </a>
             </article>
-            <article className="product-card product-wide reveal">
+            <article className="product-card reveal">
               <p className="live-badge">
                 {climasense.badge} <span className="live">Live</span>
               </p>
@@ -265,6 +265,21 @@ export default async function Home() {
               </ul>
               <a href={climasense.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
                 Visit {climasense.name} <Arrow />
+              </a>
+            </article>
+            <article className="product-card reveal">
+              <p className="live-badge">
+                {hydrocore.badge} <span className="live">Live</span>
+              </p>
+              <h3>{hydrocore.name}</h3>
+              <p>{hydrocore.text}</p>
+              <ul className="ticks">
+                {hydrocore.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <a href={hydrocore.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                Visit {hydrocore.name} <Arrow />
               </a>
             </article>
           </div>
