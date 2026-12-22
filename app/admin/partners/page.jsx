@@ -40,19 +40,37 @@ export default async function AdminPartners({ searchParams }) {
               {r.timeline && <span>timeline: {r.timeline}</span>}
             </div>
             <p className="admin-body">{r.message}</p>
-            <div className="admin-actions">
-              {r.status === "APPROVED" && (
-                <form action={setListing}>
-                  <input type="hidden" name="id" value={r.id} />
-                  <input type="hidden" name="show" value={r.showPublic ? "0" : "1"} />
-                  <button className={`btn btn-sm ${r.showPublic ? "btn-danger" : "btn-cyan"}`}>
-                    {r.showPublic ? "Hide from Partners page" : "Show on Partners page"}
-                  </button>
-                </form>
-              )}
-              {r.status === "APPROVED" && <span className="muted">{r.showPublic ? "Listed publicly" : "Not listed"}{r.logoType ? " · logo received" : ""}</span>}
-              <DeleteButton id={r.id} name={r.organisation} action={deletePartner} />
-              <a className="btn btn-sm btn-dark" href={`/partners/review/${r.reviewToken}`}>{r.status === "PENDING" ? "review and decide" : "open"}</a>
+            <div className="pa-foot">
+              <div className="pa-status">
+                {r.status === "APPROVED" && (
+                  <span className={`pa-chip ${r.showPublic ? "is-live" : "is-off"}`}>
+                    <i aria-hidden="true" />
+                    {r.showPublic ? "Showing on Partners page" : "Not on Partners page"}
+                  </span>
+                )}
+                {r.logoType && (
+                  <span className="pa-logo">
+                    <img src={`/admin/partners/logo/${r.id}`} alt={`${r.publicName || r.organisation} logo`} />
+                    <span>
+                      <b>Logo received</b>
+                      {r.publicName && <small>Shown as {r.publicName}</small>}
+                    </span>
+                  </span>
+                )}
+              </div>
+              <div className="admin-actions">
+                {r.status === "APPROVED" && (
+                  <form action={setListing}>
+                    <input type="hidden" name="id" value={r.id} />
+                    <input type="hidden" name="show" value={r.showPublic ? "0" : "1"} />
+                    <button className={`btn btn-sm ${r.showPublic ? "btn-outline" : "btn-cyan"}`}>
+                      {r.showPublic ? "Hide from Partners page" : "Show on Partners page"}
+                    </button>
+                  </form>
+                )}
+                <a className="btn btn-sm btn-dark" href={`/partners/review/${r.reviewToken}`}>{r.status === "PENDING" ? "Review and decide" : "Open"}</a>
+                <DeleteButton id={r.id} name={r.organisation} action={deletePartner} />
+              </div>
             </div>
           </article>
         ))}

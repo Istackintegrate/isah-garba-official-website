@@ -1009,3 +1009,16 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
 .pdel { flex-basis: 100%; background: #fdeceb; border: 1px solid #f0c4bf; border-radius: 12px; padding: 14px 16px; }
 .pdel p { margin: 0 0 10px; color: #7a2218; font-size: 0.92rem; }
 .pdel div { display: flex; gap: 8px; flex-wrap: wrap; }
+.pa-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.pa-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.pa-chip { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 7px 14px; font-size: 0.84rem; font-weight: 700; }
+.pa-chip i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.pa-chip.is-live { background: #e5f6ec; color: #0d7a3c; }
+.pa-chip.is-live i { box-shadow: 0 0 0 4px rgba(18, 161, 80, 0.2); }
+.pa-chip.is-off { background: var(--soft-2); color: var(--muted); }
+.pa-logo { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px 6px 6px; }
+.pa-logo img { width: 44px; height: 44px; object-fit: contain; background: var(--soft); border-radius: 8px; padding: 4px; }
+.pa-logo b { display: block; font-size: 0.84rem; color: var(--navy); }
+.pa-logo small { display: block; font-size: 0.76rem; color: var(--muted); }
+.pa-foot .admin-actions { margin-top: 0; align-items: center; }
+.pa-foot .admin-actions form { margin: 0; }
