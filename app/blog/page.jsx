@@ -7,7 +7,7 @@ import BlogArt from "../components/BlogArt";
 export const revalidate = 60;
 export const metadata = {
   title: "Blog · Istack Integrated Solutions Ltd.",
-  description: "Practical guides on websites, web apps, backend systems and data from Istack Integrated Solutions in Katsina, Nigeria.",
+  description: "Practical, plain-language writing on business, money, security, psychology, discipline, technology and more, from Istack Integrated Solutions in Katsina, Nigeria.",
 };
 
 const fmt = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -24,10 +24,10 @@ export default async function BlogIndex() {
           <p className="eyebrow">
             <span className="eb-a">From</span> <span className="eb-b">the blog</span>
           </p>
-          <h1 className="display">Guides for building and running digital products</h1>
+          <h1 className="display">Ideas for building a better business and a better life</h1>
           <p className="blog-intro">
-            Plain-language notes on websites, web apps, databases and data collection, written for businesses, schools
-            and developers in Northern Nigeria.
+            Plain-language notes on business, money, security, psychology, discipline and technology, written for
+            business owners, schools and young professionals in Northern Nigeria.
           </p>
         </header>
 

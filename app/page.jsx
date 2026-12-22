@@ -303,7 +303,7 @@ export default async function Home() {
             ) : (
               <div className="posts-empty">
                 <h3>Our first articles are on the way</h3>
-                <p>Practical guides on websites, software and data for organisations in Nigeria. Subscribe below to get them first.</p>
+                <p>Practical writing on business, money, security, psychology, discipline and technology for people and organisations in Nigeria. Subscribe below to get it first.</p>
               </div>
             )}
           </div>

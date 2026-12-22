@@ -3,6 +3,10 @@
 // title and tags, so every post, including future ones, gets artwork that matches what it is about.
 
 const SCENES = [
+  ["security", /security|secure|safety|safe\b|fraud|scam|password|protect|hack|phish|theft|privacy|crime|guard|danger/i],
+  ["money", /money|saving|savings|budget|invest|income|profit|cash|debt|naira|financ|wealth|pricing|earn/i],
+  ["discipline", /disciplin|routine|consisten|goal|productiv|procrastinat|work ethic|commitment|self-control|schedule/i],
+  ["mind", /psycholog|mindset|\bmind\b|habit|stress|motivation|behaviou?r|emotion|confidence|focus|mental|thinking|leadership|resilien/i],
   ["web", /website|web site|web app|online|domain|landing|seo|google|hosting/i],
   ["data", /survey|kobo|data|report|excel|sheet|spreadsheet|form|collect|dashboard|backup/i],
   ["school", /school|student|fee|class|teacher|education|management system|result/i],
@@ -166,7 +170,92 @@ function Network() {
   );
 }
 
-const MAP = { web: Web, data: Data, school: School, business: Business, code: Code, network: Network };
+function Security() {
+  return (
+    <>
+      <rect x="52" y="104" width="150" height="92" rx="14" fill={GLASS} stroke={EDGE} />
+      {[0, 1, 2, 3, 4].map((i) => <circle key={i} className="ba-pop" style={d(0.3 + i * 0.35)} cx={80 + i * 28} cy="150" r="7" fill={ICE} />)}
+      <rect x="70" y="118" width="60" height="6" rx="3" fill={LINE} />
+      <circle className="ba-ripple" cx="300" cy="148" r="44" fill="none" stroke={CY} strokeWidth="2" />
+      <circle className="ba-ripple" style={d(1)} cx="300" cy="148" r="44" fill="none" stroke={CY} strokeWidth="2" />
+      <path className="ba-glow" d="M300 38l84 30v68c0 52-35 88-84 108-49-20-84-56-84-108V68z" fill="rgba(24,181,201,0.14)" stroke={EDGE} strokeWidth="2.5" />
+      <path d="M284 146v-14a16 16 0 0 1 32 0v14" fill="none" stroke={ICE} strokeWidth="6" strokeLinecap="round" />
+      <rect x="272" y="144" width="56" height="44" rx="9" fill={CY} className="ba-glow" />
+      <circle cx="300" cy="162" r="6" fill="#062a4a" /><rect x="297.500" y="164" width="5" height="14" rx="2" fill="#062a4a" />
+      <rect x="398" y="104" width="150" height="92" rx="14" fill={GLASS} stroke={EDGE} />
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <Check x={418} y={126 + i * 24} delay={0.5 + i * 0.7} />
+          <rect x="444" y={124 + i * 24} width={70 - i * 10} height="7" rx="3.500" fill={LINE} />
+        </g>
+      ))}
+    </>
+  );
+}
+
+function Money() {
+  return (
+    <>
+      <rect x="60" y="52" width="270" height="200" rx="16" fill={GLASS} stroke={EDGE} />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect key={i} className="ba-grow" style={d(0.2 + i * 0.3)} x={86 + i * 48} y={226 - (40 + i * 28)} width="30" height={40 + i * 28} rx="6" fill={i === 4 ? CY : "rgba(24,181,201,0.45)"} />
+      ))}
+      <path className="ba-draw ba-glow" style={d(1.4)} pathLength="1" d="M92 190l48-24 48 8 48-48 48-30" fill="none" stroke={ICE} strokeWidth="3.500" strokeLinecap="round" strokeLinejoin="round" />
+      <g className="ba-floatslow">
+        {[0, 1, 2, 3].map((i) => <ellipse key={i} cx="450" cy={228 - i * 18} rx="52" ry="14" fill="#0e5e8c" stroke={EDGE} strokeWidth="2" />)}
+        <ellipse cx="450" cy="156" rx="52" ry="14" fill={CY} className="ba-glow" />
+        <text x="450" y="162" textAnchor="middle" fontSize="18" fontWeight="800" fill="#062a4a">₦</text>
+      </g>
+      {[0, 1, 2].map((i) => (
+        <g key={i} className="ba-coin" style={d(i * 0.8)}>
+          <circle cx={392 + i * 40} cy="96" r="11" fill={CY} /><circle cx={392 + i * 40} cy="96" r="6" fill="none" stroke="#062a4a" strokeWidth="2" />
+        </g>
+      ))}
+    </>
+  );
+}
+
+function Discipline() {
+  const cells = [];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 7; c++) cells.push([r, c]);
+  return (
+    <>
+      <rect x="60" y="52" width="372" height="196" rx="16" fill={GLASS} stroke={EDGE} />
+      <rect x="82" y="68" width="120" height="10" rx="5" fill={LINE} />
+      {cells.map(([r, c], i) => (
+        <g key={i}>
+          <rect x={84 + c * 48} y={96 + r * 48} width="38" height="38" rx="9" fill="rgba(127,220,232,0.12)" stroke={EDGE} strokeWidth="1" />
+          {i < 15 && <Check x={92 + c * 48} y={108 + r * 48} delay={0.2 + i * 0.28} />}
+        </g>
+      ))}
+      <g className="ba-floatslow">
+        <path className="ba-glow" d="M510 56c18 24 40 44 40 82a40 40 0 0 1-80 0c0-18 8-28 16-40 4 12 10 16 16 18-2-26-2-44 8-60z" fill={CY} />
+        <path d="M510 112c10 14 16 22 16 34a16 16 0 0 1-32 0c0-8 4-12 8-18 2 6 5 8 8 8-1-8-1-16 0-24z" fill="#d7f5f9" />
+      </g>
+      <circle cx="510" cy="224" r="26" fill={GLASS} stroke={EDGE} strokeWidth="2" />
+      <path d="M510 208v16l11 7" fill="none" stroke={ICE} strokeWidth="3" strokeLinecap="round" />
+      <circle className="ba-ring" cx="510" cy="224" r="26" fill="none" stroke={CY} strokeWidth="2" />
+    </>
+  );
+}
+
+function Mind() {
+  const nodes = [[260, 100], [320, 84], [372, 120], [300, 150], [356, 180], [250, 168], [404, 160]];
+  const links = [[0, 1], [1, 2], [0, 3], [3, 2], [3, 4], [3, 5], [2, 6], [4, 6]];
+  return (
+    <>
+      <path className="ba-glow" d="M230 262v-36c-30-14-46-42-42-76 5-46 42-76 90-76 50 0 88 32 88 80 0 24-8 40-22 54v54z" fill="rgba(24,181,201,0.1)" stroke={EDGE} strokeWidth="2.500" />
+      {links.map(([a, b], i) => <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke={LINE} strokeWidth="1.500" />)}
+      {nodes.map(([x, y], i) => <circle key={i} className="ba-pulse ba-glow" style={d(i * 0.35)} cx={x} cy={y} r="7" fill={i % 2 ? ICE : CY} />)}
+      {[[450, 90, 16], [488, 58, 11], [516, 36, 7]].map(([x, y, r], i) => <circle key={i} className="ba-rise" style={d(i * 0.8)} cx={x} cy={y + 160} r={r} fill="none" stroke={CY} strokeWidth="2" />)}
+      <rect x="440" y="120" width="120" height="70" rx="16" fill={GLASS} stroke={EDGE} />
+      <circle className="ba-blink" cx="470" cy="155" r="6" fill={ICE} /><circle className="ba-blink" style={d(0.3)} cx="500" cy="155" r="6" fill={ICE} /><circle className="ba-blink" style={d(0.6)} cx="530" cy="155" r="6" fill={ICE} />
+      <path d="M452 190l-12 20 28-12z" fill={GLASS} stroke={EDGE} />
+    </>
+  );
+}
+
+const MAP = { security: Security, money: Money, discipline: Discipline, mind: Mind, web: Web, data: Data, school: School, business: Business, code: Code, network: Network };
 
 export default function BlogArt({ post, className = "" }) {
   const scene = pickScene(post);
