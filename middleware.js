@@ -6,6 +6,16 @@ export function middleware(req) {
   const { pathname } = req.nextUrl;
   const host = (req.headers.get("host") || "").toLowerCase().split(":")[0];
 
+  // The old vercel.app address sends visitors (and Google) to the main domain.
+  // API and admin paths are left alone so the blog connector and email links keep working.
+  if (host === "isah-garba.vercel.app" && !pathname.startsWith("/api") && !pathname.startsWith("/admin") && !pathname.startsWith("/blog/review")) {
+    const url = req.nextUrl.clone();
+    url.protocol = "https:";
+    url.host = "istackintegrated.com";
+    url.port = "";
+    return NextResponse.redirect(url, 308);
+  }
+
   // gasrefil.ng shows the GasRefil site at its root.
   if (GASREFIL_HOSTS.has(host) && pathname === "/") {
     const url = req.nextUrl.clone();
@@ -33,4 +43,4 @@ export function middleware(req) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/", "/admin/:path*"] };
+export const config = { matcher: ["/((?!_next/|favicon|.*\\..*).*)"] };
