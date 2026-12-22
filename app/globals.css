@@ -1022,3 +1022,6 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
 .pa-logo small { display: block; font-size: 0.76rem; color: var(--muted); }
 .pa-foot .admin-actions { margin-top: 0; align-items: center; }
 .pa-foot .admin-actions form { margin: 0; }
+.partner-chip { gap: 14px; }
+.partner-chip-name { font-weight: 700; color: var(--navy); white-space: nowrap; }
+.partner-chip .partner-initials { width: 52px; height: 52px; font-size: 1.05rem; flex: none; }

@@ -10,6 +10,7 @@ import StackBuild from "./components/StackBuild";
 import BlogArt from "./components/BlogArt";
 import NewsletterForm from "./components/NewsletterForm";
 import { FlowMark } from "./components/Logo";
+import { listPublicPartners } from "@/lib/partner";
 import { company, badges, coreServices, stats, network, products, founder } from "@/lib/istack";
 import { person } from "@/lib/content";
 import { getPublishedPosts } from "@/lib/blog";
@@ -39,6 +40,12 @@ function Check() {
 export default async function Home() {
   const posts = await getPublishedPosts(3);
   const { gasrefil, codelab, qrvault, climasense } = products;
+  const approved = await listPublicPartners().catch(() => []);
+  // Partners you have switched on in the admin appear beside the fixed network logos.
+  const items = [
+    ...network.map((n) => ({ name: n.name, logo: n.logo, w: n.w, h: n.h })),
+    ...approved.map((a) => ({ name: a.publicName || a.organisation, logo: a.logoType ? `/api/partner/logo/${a.id}` : null })),
+  ];
 
   return (
     <>
@@ -166,9 +173,14 @@ export default async function Home() {
           </div>
           <div className="marquee" aria-label="Organisations in our network">
             <div className="marquee-track">
-              {[...network, ...network, ...network, ...network].map((n, i) => (
-                <span key={i} className="partner-chip" aria-hidden={i >= network.length}>
-                  <img src={n.logo} alt={i < network.length ? `${n.name} logo` : ""} width={n.w} height={n.h} loading="lazy" />
+              {[...items, ...items, ...items, ...items].map((n, i) => (
+                <span key={i} className="partner-chip" aria-hidden={i >= items.length}>
+                  {n.logo ? (
+                    <img src={n.logo} alt={i < items.length ? `${n.name} logo` : ""} width={n.w} height={n.h} loading="lazy" />
+                  ) : (
+                    <b className="partner-initials" aria-hidden="true">{n.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()}</b>
+                  )}
+                  {!n.logo && <span className="partner-chip-name">{n.name}</span>}
                   <span className="sr-only">{n.name}</span>
                 </span>
               ))}
