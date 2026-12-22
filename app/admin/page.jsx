@@ -32,6 +32,7 @@ export default async function AdminPage({ searchParams }) {
           <span className="accent mono">~/</span>inbox
         </h1>
         <nav className="admin-tabs mono">
+          <a href="/admin/partners">partner requests →</a>
           <a href="/admin/blog">blog writer →</a>
           <a href="/admin" className={!filter ? "active" : ""}>all</a>
           <a href="/admin?status=NEW" className={filter === "NEW" ? "active" : ""}>new ({count("NEW")})</a>

@@ -2,19 +2,14 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import Label from "../components/Label";
-import HireForm from "../components/HireForm";
+import PartnerWizard from "../components/PartnerWizard";
 import { network } from "@/lib/istack";
-import { person, hireOptions } from "@/lib/content";
+import { person } from "@/lib/content";
 
 export const metadata = {
   alternates: { canonical: "/partners" },
   title: "Partners · Istack Integrated Solutions Ltd.",
   description: "Partner with Istack Integrated Solutions on websites, software, data and digital projects across Nigeria.",
-};
-
-const partnerOptions = {
-  ...hireOptions,
-  services: ["Partnership", ...hireOptions.services],
 };
 
 export default function Partners() {
@@ -46,25 +41,18 @@ export default function Partners() {
           </div>
         </section>
         <section id="request" className="section section-soft">
-          <div className="container request-grid">
-            <div>
+          <div className="container">
+            <div className="pw-intro">
               <Label>Become a partner</Label>
               <h2>Request a partnership</h2>
               <p className="lead">
-                Tell us about your organisation and what you have in mind. We reply within one working day.
+                Four short steps, about two minutes. Isah reads every request himself and approves it personally. You get a reference code and a private page to follow your request, and no WhatsApp message is needed.
               </p>
-              <div className="contact-lines">
-                <a href={person.whatsapp} target="_blank" rel="noopener noreferrer">
-                  <span>WhatsApp</span>
-                  {person.phone}
-                </a>
-                <a href={`mailto:${person.email}`}>
-                  <span>Email</span>
-                  {person.email}
-                </a>
-              </div>
             </div>
-            <HireForm options={partnerOptions} email={person.email} whatsapp={person.whatsappNumber} />
+            <PartnerWizard email={person.email} whatsapp={person.whatsappNumber} />
+            <p className="pw-alt">
+              Prefer to talk first? <a href={person.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {person.phone}</a> or <a href={`mailto:${person.email}`}>{person.email}</a>.
+            </p>
           </div>
         </section>
       </main>

@@ -72,3 +72,38 @@ model Subscriber {
   source    String   @default("istack") @db.VarChar(40)
   createdAt DateTime @default(now())
 }
+
+enum PartnerStatus {
+  PENDING
+  APPROVED
+  DECLINED
+}
+
+// Partnership requests from the Partners page. The applicant gets a reference
+// code and a private status link; Isah approves or declines from the email link.
+model PartnerRequest {
+  id           String        @id @default(cuid())
+  ref          String        @unique @db.VarChar(16)
+  reviewToken  String        @unique @db.VarChar(64)
+  statusToken  String        @unique @db.VarChar(64)
+  fullName     String        @db.VarChar(120)
+  email        String        @db.VarChar(200)
+  phone        String        @db.VarChar(40)
+  role         String?       @db.VarChar(100)
+  organisation String        @db.VarChar(160)
+  orgType      String        @db.VarChar(60)
+  website      String?       @db.VarChar(200)
+  location     String?       @db.VarChar(120)
+  interests    String[]
+  budget       String?       @db.VarChar(40)
+  timeline     String?       @db.VarChar(40)
+  heardFrom    String?       @db.VarChar(60)
+  message      String        @db.Text
+  status       PartnerStatus @default(PENDING)
+  ownerNote    String?       @db.VarChar(1000)
+  decidedAt    DateTime?
+  userAgent    String?       @db.VarChar(400)
+  createdAt    DateTime      @default(now())
+
+  @@index([status, createdAt])
+}
