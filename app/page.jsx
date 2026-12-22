@@ -192,6 +192,9 @@ export default async function Home() {
               </ul>
               <a href="/gasrefil" className="btn btn-cyan">
                 Learn about GasRefil <Arrow />
+              </a>{" "}
+              <a href={gasrefil.url} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+                Open the app <Arrow />
               </a>
             </div>
             <div className="product-visual" aria-hidden="true">
@@ -229,6 +232,9 @@ export default async function Home() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
+              <a href={codelab.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                Visit {codelab.name} <Arrow />
+              </a>
             </article>
             <article className="product-card reveal">
               <p className="live-badge">
@@ -236,9 +242,19 @@ export default async function Home() {
               </p>
               <h3>{qrvault.name}</h3>
               <p>{qrvault.text}</p>
+              <ul className="ticks">
+                {qrvault.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <a href={qrvault.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                Visit {qrvault.name} <Arrow />
+              </a>
             </article>
             <article className="product-card product-wide reveal">
-              <p className="live-badge">{climasense.badge}</p>
+              <p className="live-badge">
+                {climasense.badge} <span className="live">Live</span>
+              </p>
               <h3>{climasense.name}</h3>
               <p>{climasense.text}</p>
               <ul className="ticks">
@@ -246,6 +262,9 @@ export default async function Home() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
+              <a href={climasense.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                Visit {climasense.name} <Arrow />
+              </a>
             </article>
           </div>
         </section>

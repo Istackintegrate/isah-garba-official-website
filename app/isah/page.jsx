@@ -100,6 +100,11 @@ export default function IsahSite() {
                   <p className="me-card-role">{w.role}</p>
                   <h3>{w.name}</h3>
                   <p>{w.text}</p>
+                  {w.url && (
+                    <a className="me-card-link" href={w.url} target="_blank" rel="noopener noreferrer">
+                      Visit {w.host}
+                    </a>
+                  )}
                 </article>
               ))}
             </div>
