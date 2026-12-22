@@ -190,11 +190,8 @@ export default async function Home() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <a href="/gasrefil" className="btn btn-cyan">
+              <a href="https://gasrefil.ng" className="btn btn-cyan">
                 Learn about GasRefil <Arrow />
-              </a>{" "}
-              <a href={gasrefil.url} target="_blank" rel="noopener noreferrer" className="btn btn-light">
-                Open the app <Arrow />
               </a>
             </div>
             <div className="product-visual" aria-hidden="true">
