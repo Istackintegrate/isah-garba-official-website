@@ -996,3 +996,13 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
 .pst-logo-img { max-height: 70px; max-width: 200px; object-fit: contain; }
 .pst-ok { color: var(--live); font-weight: 700; }
 .partner-initials { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--navy); color: #fff; font-size: 1.3rem; }
+.pst-logo { box-sizing: border-box; min-width: 0; gap: 10px; }
+.pst-logo > * { min-width: 0; max-width: 100%; }
+.pst-logo input:not([type="hidden"]):not([type="file"]) { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; color: var(--ink); background: var(--soft); border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; transition: border-color 0.2s, box-shadow 0.2s; }
+.pst-logo input:not([type="hidden"]):not([type="file"]):focus { outline: none; background: #fff; border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(24, 181, 201, 0.18); }
+.pst-logo input[type="file"] { width: 100%; box-sizing: border-box; padding: 12px; border: 2px dashed var(--cyan); border-radius: 12px; background: var(--cyan-soft); color: var(--body-c); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.pst-logo input[type="file"]::file-selector-button { font: inherit; font-weight: 700; color: #fff; background: var(--navy); border: 0; border-radius: 999px; padding: 9px 18px; margin-right: 12px; cursor: pointer; }
+.pst-logo input[type="file"]::file-selector-button:hover { background: var(--ocean); }
+.pst-logo label { margin-top: 10px; }
+.pst-logo .btn { margin-top: 16px; }
+.pst-logo-img { padding: 10px; background: var(--soft); border-radius: 12px; }
