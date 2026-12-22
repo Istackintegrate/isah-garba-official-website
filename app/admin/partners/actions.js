@@ -9,7 +9,7 @@ export async function setListing(formData) {
   const id = String(formData.get("id") || "");
   const show = formData.get("show") === "1";
   if (!/^[a-z0-9]{20,32}$/.test(id) || !getPrisma()) return;
-  await withDb((db) => db.partnerRequest.updateMany({ where: { id, status: "APPROVED" }, data: { showPublic: show } }));
+  await withDb((db) => db.partnerRequest.updateMany({ where: { id, status: "APPROVED", interests: { has: "Partnership" } }, data: { showPublic: show } }));
   revalidatePath("/partners");
   revalidatePath("/admin/partners");
 }

@@ -1,5 +1,5 @@
 import { findByStatusToken } from "@/lib/partner";
-import { validToken, whatsappLink } from "@/lib/partner-rules";
+import { validToken, whatsappLink, isPartnership } from "@/lib/partner-rules";
 import { person } from "@/lib/content";
 import { logoAction } from "./actions";
 import Nav from "../../../components/Nav";
@@ -82,7 +82,7 @@ export default async function StatusPage({ params, searchParams }) {
             </div>
           )}
 
-          {r.status === "APPROVED" && (
+          {r.status === "APPROVED" && isPartnership(r.interests) && (
             <form action={logoAction} className="pst-logo" encType="multipart/form-data">
               <h2>Send us your logo and name</h2>
               <p>If Isah chooses to feature you on the Partners page, this is what will be shown. Sending it does not list you automatically.</p>

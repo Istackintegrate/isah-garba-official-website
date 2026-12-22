@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { findByStatusToken, saveLogo } from "@/lib/partner";
-import { validToken, sniffLogo, cleanPublicName, LOGO_MAX_BYTES } from "@/lib/partner-rules";
+import { validToken, isPartnership, sniffLogo, cleanPublicName, LOGO_MAX_BYTES } from "@/lib/partner-rules";
 
 export async function logoAction(formData) {
   const token = String(formData.get("token") || "");
@@ -11,7 +11,7 @@ export async function logoAction(formData) {
   const back = (q) => redirect(`/partners/status/${token}?${q}`);
 
   const r = await findByStatusToken(token);
-  if (!r || r.status !== "APPROVED") back("logo=denied");
+  if (!r || r.status !== "APPROVED" || !isPartnership(r.interests)) back("logo=denied");
 
   const publicName = cleanPublicName(formData.get("publicName"));
   const file = formData.get("logo");

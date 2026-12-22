@@ -1,5 +1,5 @@
 import { findByReviewToken } from "@/lib/partner";
-import { validToken, whatsappLink } from "@/lib/partner-rules";
+import { validToken, whatsappLink, isPartnership } from "@/lib/partner-rules";
 import { decideAction } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -75,10 +75,14 @@ export default async function ReviewRequest({ params, searchParams }) {
         <input type="hidden" name="token" value={token} />
         <label htmlFor="note">Note to {r.fullName.split(" ")[0]} (optional, included in their email)</label>
         <textarea id="note" name="note" rows={4} maxLength={1000} defaultValue={r.ownerNote || ""} placeholder={leaning === "decline" ? "A kind word or a suggestion for where else to look." : "For example: Thursday afternoon works for a call. Please send any documents you already have."} />
-        <label className="pr-public">
+        {isPartnership(r.interests) ? (
+          <label className="pr-public">
           <input type="checkbox" name="showPublic" defaultChecked={r.showPublic} />
           <span>Also show them on the public Partners page. Leave this unticked unless you want them listed. You can switch it on or off later from the partner requests list.</span>
         </label>
+        ) : (
+          <p className="tiny-note">This is a client request, not a partnership, so it can never appear on the Partners page.</p>
+        )}
         <div className="pr-buttons">
           <button className="btn btn-light" name="decision" value="decline">Decline politely</button>
           <button className="btn btn-dark" name="decision" value="approve">Approve and start the conversation</button>

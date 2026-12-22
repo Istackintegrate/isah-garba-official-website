@@ -42,11 +42,14 @@ export default async function AdminPartners({ searchParams }) {
             <p className="admin-body">{r.message}</p>
             <div className="pa-foot">
               <div className="pa-status">
-                {r.status === "APPROVED" && (
+                {r.status === "APPROVED" && r.interests.includes("Partnership") && (
                   <span className={`pa-chip ${r.showPublic ? "is-live" : "is-off"}`}>
                     <i aria-hidden="true" />
                     {r.showPublic ? "Showing on Partners page" : "Not on Partners page"}
                   </span>
+                )}
+                {r.status === "APPROVED" && !r.interests.includes("Partnership") && (
+                  <span className="pa-chip is-off">Client request, not listed publicly</span>
                 )}
                 {r.logoType && (
                   <span className="pa-logo">
@@ -59,7 +62,7 @@ export default async function AdminPartners({ searchParams }) {
                 )}
               </div>
               <div className="admin-actions">
-                {r.status === "APPROVED" && (
+                {r.status === "APPROVED" && r.interests.includes("Partnership") && (
                   <form action={setListing}>
                     <input type="hidden" name="id" value={r.id} />
                     <input type="hidden" name="show" value={r.showPublic ? "0" : "1"} />

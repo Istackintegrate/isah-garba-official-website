@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  validatePartner, normalizePhone, normalizeWebsite, makeRef, makeToken, validToken, validRef, parseDecision, makeLimiter, whatsappLink, sniffLogo, cleanPublicName,
+  validatePartner, normalizePhone, normalizeWebsite, makeRef, makeToken, validToken, validRef, parseDecision, makeLimiter, whatsappLink, sniffLogo, cleanPublicName, isPartnership,
 } from "../../lib/partner-rules.js";
 
 const good = {
@@ -99,4 +99,11 @@ test("public name is trimmed and capped", () => {
   assert.equal(cleanPublicName("  Katsina   Girls  "), "Katsina Girls");
   assert.equal(cleanPublicName("x".repeat(300)).length, 120);
   assert.equal(cleanPublicName(5), "");
+});
+
+test("only partnership requests can be listed publicly", () => {
+  assert.equal(isPartnership(["Website", "Partnership"]), true);
+  assert.equal(isPartnership(["Website", "Custom software"]), false);
+  assert.equal(isPartnership([]), false);
+  assert.equal(isPartnership(undefined), false);
 });
