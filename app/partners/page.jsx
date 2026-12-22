@@ -47,7 +47,7 @@ export default async function Partners() {
               return (
                 <div key={a.id} className="partner-tile">
                   {a.logoType ? (
-                    <img src={`/api/partner/logo/${a.id}`} alt={`${name} logo`} loading="lazy" style={{ maxHeight: 80, width: "auto", maxWidth: "100%", objectFit: "contain" }} />
+                    <img src={`/api/partner/logo/${a.id}`} alt={`${name} logo`} loading="lazy" style={{ height: 80, width: 80, borderRadius: 18, objectFit: "cover" }} />
                   ) : (
                     <b className="partner-initials" aria-hidden="true">{name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()}</b>
                   )}
