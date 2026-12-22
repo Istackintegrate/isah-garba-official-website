@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  validatePartner, normalizePhone, normalizeWebsite, makeRef, makeToken, validToken, validRef, parseDecision, makeLimiter, whatsappLink,
+  validatePartner, normalizePhone, normalizeWebsite, makeRef, makeToken, validToken, validRef, parseDecision, makeLimiter, whatsappLink, sniffLogo, cleanPublicName,
 } from "../../lib/partner-rules.js";
 
 const good = {
@@ -85,4 +85,18 @@ test("rate limiter blocks after max hits and recovers", () => {
 
 test("whatsapp link", () => {
   assert.equal(whatsappLink("+2348031234567", "Hi there"), "https://wa.me/2348031234567?text=Hi%20there");
+});
+
+test("logo sniffing trusts the bytes, not the file name", () => {
+  assert.equal(sniffLogo([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0]), "image/png");
+  assert.equal(sniffLogo([0xff, 0xd8, 0xff, 0xe0]), "image/jpeg");
+  assert.equal(sniffLogo([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0]), "image/webp");
+  assert.equal(sniffLogo(Buffer.from("<svg onload=alert(1)>")), "");
+  assert.equal(sniffLogo(null), "");
+});
+
+test("public name is trimmed and capped", () => {
+  assert.equal(cleanPublicName("  Katsina   Girls  "), "Katsina Girls");
+  assert.equal(cleanPublicName("x".repeat(300)).length, 120);
+  assert.equal(cleanPublicName(5), "");
 });

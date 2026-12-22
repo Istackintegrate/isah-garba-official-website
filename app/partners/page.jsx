@@ -5,6 +5,9 @@ import Label from "../components/Label";
 import PartnerWizard from "../components/PartnerWizard";
 import { network } from "@/lib/istack";
 import { person } from "@/lib/content";
+import { listPublicPartners } from "@/lib/partner";
+
+export const revalidate = 300;
 
 export const metadata = {
   alternates: { canonical: "/partners" },
@@ -12,7 +15,8 @@ export const metadata = {
   description: "Partner with Istack Integrated Solutions on websites, software, data and digital projects across Nigeria.",
 };
 
-export default function Partners() {
+export default async function Partners() {
+  const approved = await listPublicPartners().catch(() => []);
   return (
     <>
       <Nav />
@@ -38,6 +42,19 @@ export default function Partners() {
                 <span>{n.name}</span>
               </div>
             ))}
+            {approved.map((a) => {
+              const name = a.publicName || a.organisation;
+              return (
+                <div key={a.id} className="partner-tile">
+                  {a.logoType ? (
+                    <img src={`/api/partner/logo/${a.id}`} alt={`${name} logo`} loading="lazy" style={{ maxHeight: 80, width: "auto", maxWidth: "100%", objectFit: "contain" }} />
+                  ) : (
+                    <b className="partner-initials" aria-hidden="true">{name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase()}</b>
+                  )}
+                  <span>{name}</span>
+                </div>
+              );
+            })}
           </div>
         </section>
         <section id="request" className="section section-soft">

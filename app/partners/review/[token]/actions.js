@@ -12,12 +12,14 @@ export async function decideAction(formData) {
   const note = String(formData.get("note") || "").replace(/\r/g, "").trim().slice(0, 1000);
   if (!validToken(token) || !status) redirect("/partners");
 
-  const { request, changed } = await decide(token, status, note);
+  const showPublic = formData.get("showPublic") === "on";
+  const { request, changed } = await decide(token, status, note, showPublic);
   if (request && changed) {
     const sent = await sendPartnerDecision(request);
     if (!sent.sent) console.warn("partner decision email not sent:", sent.error);
   }
   revalidatePath(`/partners/review/${token}`);
   revalidatePath("/admin/partners");
+  revalidatePath("/partners");
   redirect(`/partners/review/${token}?done=${request ? status.toLowerCase() : "missing"}`);
 }

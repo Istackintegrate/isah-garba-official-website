@@ -1,6 +1,7 @@
 import { findByStatusToken } from "@/lib/partner";
 import { validToken, whatsappLink } from "@/lib/partner-rules";
 import { person } from "@/lib/content";
+import { logoAction } from "./actions";
 import Nav from "../../../components/Nav";
 import Footer from "../../../components/Footer";
 
@@ -9,8 +10,9 @@ export const metadata = { title: "Your partnership request · Istack", robots: {
 
 const when = (d) => new Date(d).toLocaleString("en-GB", { timeZone: "Africa/Lagos", dateStyle: "medium", timeStyle: "short" });
 
-export default async function StatusPage({ params }) {
+export default async function StatusPage({ params, searchParams }) {
   const { token } = await params;
+  const sp = await searchParams;
   const r = validToken(token) ? await findByStatusToken(token).catch(() => null) : null;
 
   if (!r) {
@@ -78,6 +80,24 @@ export default async function StatusPage({ params }) {
               <a className="btn btn-primary" href={whatsappLink(person.whatsappNumber, `Hello Isah, this is ${r.fullName}. My Istack request ${r.ref} was approved.`)} target="_blank" rel="noopener noreferrer">Message Isah on WhatsApp</a>
               <a className="btn btn-outline" href={`mailto:${person.email}?subject=${encodeURIComponent(`Request ${r.ref}`)}`}>Email Isah</a>
             </div>
+          )}
+
+          {r.status === "APPROVED" && r.showPublic && (
+            <form action={logoAction} className="pst-logo" encType="multipart/form-data">
+              <h2>Be listed as an Istack partner</h2>
+              <p>Add your logo and the name you want shown. It appears on our Partners page straight away.</p>
+              <input type="hidden" name="token" value={token} />
+              <label htmlFor="pn">Name to show</label>
+              <input id="pn" name="publicName" maxLength={120} defaultValue={r.publicName || r.organisation} />
+              <label htmlFor="lg">Logo (PNG, JPG or WebP, up to 400 KB)</label>
+              <input id="lg" name="logo" type="file" accept="image/png,image/jpeg,image/webp" />
+              {r.logoType && <img className="pst-logo-img" src={`/api/partner/logo/${r.id}`} alt="Your current logo" />}
+              {sp?.logo === "saved" && <p className="pst-ok">Saved. You are now on the Partners page.</p>}
+              {sp?.logo === "big" && <p className="pw-err">That file is too large. Please use one under 400 KB.</p>}
+              {sp?.logo === "type" && <p className="pw-err">Please upload a PNG, JPG or WebP image.</p>}
+              {sp?.logo === "empty" && <p className="pw-err">Choose a logo or enter a name first.</p>}
+              <button className="btn btn-primary" type="submit">Save to the Partners page</button>
+            </form>
           )}
 
           <div className="pst-summary">

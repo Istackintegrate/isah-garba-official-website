@@ -102,6 +102,10 @@ model PartnerRequest {
   status       PartnerStatus @default(PENDING)
   ownerNote    String?       @db.VarChar(1000)
   decidedAt    DateTime?
+  showPublic   Boolean       @default(false)
+  publicName   String?       @db.VarChar(120)
+  logo         Bytes?
+  logoType     String?       @db.VarChar(30)
   userAgent    String?       @db.VarChar(400)
   createdAt    DateTime      @default(now())
 

@@ -983,3 +983,16 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
 .product-card .btn { margin-top: 18px; }
 .me-card-link { font-weight: 700; color: var(--ocean); border-bottom: 2px solid var(--cyan); align-self: flex-start; padding-bottom: 1px; }
 .me-card-link:hover { color: var(--navy); }
+.pst { padding-top: 150px; }
+.pr-public { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 18px; font-weight: 500; font-size: 0.9rem; color: var(--body-c); cursor: pointer; }
+.pr-public input { width: 20px; height: 20px; accent-color: var(--ocean); flex: none; margin-top: 2px; }
+.pst-logo { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--cyan); border-radius: 16px; padding: 22px; margin-bottom: 26px; display: grid; gap: 8px; }
+.pst-logo h2 { margin: 0; font-size: 1.1rem; color: var(--navy); }
+.pst-logo p { margin: 0 0 6px; color: var(--body-c); font-size: 0.92rem; }
+.pst-logo label { font-weight: 700; font-size: 0.88rem; margin-top: 6px; }
+.pst-logo input[type="text"], .pst-logo input:not([type]) { font: inherit; border: 1.5px solid var(--line); background: var(--soft); border-radius: 12px; padding: 12px 14px; }
+.pst-logo input[type="file"] { font: inherit; font-size: 0.9rem; }
+.pst-logo .btn { justify-self: start; margin-top: 10px; }
+.pst-logo-img { max-height: 70px; max-width: 200px; object-fit: contain; }
+.pst-ok { color: var(--live); font-weight: 700; }
+.partner-initials { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--navy); color: #fff; font-size: 1.3rem; }
