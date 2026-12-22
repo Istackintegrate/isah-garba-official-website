@@ -13,3 +13,12 @@ export async function setListing(formData) {
   revalidatePath("/partners");
   revalidatePath("/admin/partners");
 }
+
+// Permanently removes a request. If it was listed publicly it disappears from the Partners page.
+export async function deletePartner(formData) {
+  const id = String(formData.get("id") || "");
+  if (!/^[a-z0-9]{20,32}$/.test(id) || !getPrisma()) return;
+  await withDb((db) => db.partnerRequest.deleteMany({ where: { id } }));
+  revalidatePath("/partners");
+  revalidatePath("/admin/partners");
+}

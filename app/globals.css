@@ -1006,3 +1006,6 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
 .pst-logo label { margin-top: 10px; }
 .pst-logo .btn { margin-top: 16px; }
 .pst-logo-img { padding: 10px; background: var(--soft); border-radius: 12px; }
+.pdel { flex-basis: 100%; background: #fdeceb; border: 1px solid #f0c4bf; border-radius: 12px; padding: 14px 16px; }
+.pdel p { margin: 0 0 10px; color: #7a2218; font-size: 0.92rem; }
+.pdel div { display: flex; gap: 8px; flex-wrap: wrap; }

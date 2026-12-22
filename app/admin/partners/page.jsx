@@ -1,6 +1,7 @@
 import { listPartnerRequests } from "@/lib/partner";
 import { getPrisma } from "@/lib/prisma";
-import { setListing } from "./actions";
+import { setListing, deletePartner } from "./actions";
+import DeleteButton from "./DeleteButton";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Partner requests · Istack admin", robots: { index: false, follow: false } };
@@ -50,6 +51,7 @@ export default async function AdminPartners({ searchParams }) {
                 </form>
               )}
               {r.status === "APPROVED" && <span className="muted">{r.showPublic ? "Listed publicly" : "Not listed"}{r.logoType ? " · logo received" : ""}</span>}
+              <DeleteButton id={r.id} name={r.organisation} action={deletePartner} />
               <a className="btn btn-sm btn-dark" href={`/partners/review/${r.reviewToken}`}>{r.status === "PENDING" ? "review and decide" : "open"}</a>
             </div>
           </article>
