@@ -8,7 +8,7 @@ import GasScene from "../components/GasScene";
 import { person } from "@/lib/content";
 import { founder, coreServices } from "@/lib/istack";
 
-const ISTACK = "https://isah-garba.vercel.app";
+const ISTACK = "https://istackintegrated.com";
 
 export const metadata = {
   title: "GasRefil · Never run out of cooking gas again",
