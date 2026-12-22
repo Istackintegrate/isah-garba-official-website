@@ -82,21 +82,21 @@ export default async function StatusPage({ params, searchParams }) {
             </div>
           )}
 
-          {r.status === "APPROVED" && r.showPublic && (
+          {r.status === "APPROVED" && (
             <form action={logoAction} className="pst-logo" encType="multipart/form-data">
-              <h2>Be listed as an Istack partner</h2>
-              <p>Add your logo and the name you want shown. It appears on our Partners page straight away.</p>
+              <h2>Send us your logo and name</h2>
+              <p>If Isah chooses to feature you on the Partners page, this is what will be shown. Sending it does not list you automatically.</p>
               <input type="hidden" name="token" value={token} />
               <label htmlFor="pn">Name to show</label>
               <input id="pn" name="publicName" maxLength={120} defaultValue={r.publicName || r.organisation} />
               <label htmlFor="lg">Logo (PNG, JPG or WebP, up to 400 KB)</label>
               <input id="lg" name="logo" type="file" accept="image/png,image/jpeg,image/webp" />
               {r.logoType && <img className="pst-logo-img" src={`/api/partner/logo/${r.id}`} alt="Your current logo" />}
-              {sp?.logo === "saved" && <p className="pst-ok">Saved. You are now on the Partners page.</p>}
+              {sp?.logo === "saved" && <p className="pst-ok">Saved. Thank you.</p>}
               {sp?.logo === "big" && <p className="pw-err">That file is too large. Please use one under 400 KB.</p>}
               {sp?.logo === "type" && <p className="pw-err">Please upload a PNG, JPG or WebP image.</p>}
               {sp?.logo === "empty" && <p className="pw-err">Choose a logo or enter a name first.</p>}
-              <button className="btn btn-primary" type="submit">Save to the Partners page</button>
+              <button className="btn btn-primary" type="submit">Send logo and name</button>
             </form>
           )}
 

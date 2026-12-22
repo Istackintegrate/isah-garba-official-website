@@ -1,5 +1,6 @@
 import { listPartnerRequests } from "@/lib/partner";
 import { getPrisma } from "@/lib/prisma";
+import { setListing } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Partner requests · Istack admin", robots: { index: false, follow: false } };
@@ -39,6 +40,16 @@ export default async function AdminPartners({ searchParams }) {
             </div>
             <p className="admin-body">{r.message}</p>
             <div className="admin-actions">
+              {r.status === "APPROVED" && (
+                <form action={setListing}>
+                  <input type="hidden" name="id" value={r.id} />
+                  <input type="hidden" name="show" value={r.showPublic ? "0" : "1"} />
+                  <button className={`btn btn-sm ${r.showPublic ? "btn-danger" : "btn-cyan"}`}>
+                    {r.showPublic ? "Hide from Partners page" : "Show on Partners page"}
+                  </button>
+                </form>
+              )}
+              {r.status === "APPROVED" && <span className="muted">{r.showPublic ? "Listed publicly" : "Not listed"}{r.logoType ? " · logo received" : ""}</span>}
               <a className="btn btn-sm btn-dark" href={`/partners/review/${r.reviewToken}`}>{r.status === "PENDING" ? "review and decide" : "open"}</a>
             </div>
           </article>

@@ -76,8 +76,8 @@ export default async function ReviewRequest({ params, searchParams }) {
         <label htmlFor="note">Note to {r.fullName.split(" ")[0]} (optional, included in their email)</label>
         <textarea id="note" name="note" rows={4} maxLength={1000} defaultValue={r.ownerNote || ""} placeholder={leaning === "decline" ? "A kind word or a suggestion for where else to look." : "For example: Thursday afternoon works for a call. Please send any documents you already have."} />
         <label className="pr-public">
-          <input type="checkbox" name="showPublic" defaultChecked={r.status === "PENDING" ? true : r.showPublic} />
-          <span>Add them to the public Partners page when approved. They can add their logo and display name from their status page, and it appears automatically.</span>
+          <input type="checkbox" name="showPublic" defaultChecked={r.showPublic} />
+          <span>Also show them on the public Partners page. Leave this unticked unless you want them listed. You can switch it on or off later from the partner requests list.</span>
         </label>
         <div className="pr-buttons">
           <button className="btn btn-light" name="decision" value="decline">Decline politely</button>
