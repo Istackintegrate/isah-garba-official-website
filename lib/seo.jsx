@@ -10,7 +10,7 @@ export function personJsonLd() {
     "@type": "Person",
     "@id": `${url}/isah#person`,
     name: "Isah Garba Isah",
-    alternateName: ["Isah Garba", "Isah Garba Isah Katsina"],
+    alternateName: ["Isah Garba", "Engr Isah Garba", "Engineer Isah Garba", "Engr. Isah Garba Isah", "Isah Garba Isah Katsina"],
     url: `${url}/isah`,
     image: `${url}/isah-garba.webp`,
     jobTitle: "Full-stack developer and founder",
