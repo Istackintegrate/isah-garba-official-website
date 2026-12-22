@@ -11,7 +11,7 @@ import BlogArt from "./components/BlogArt";
 import NewsletterForm from "./components/NewsletterForm";
 import { FlowMark } from "./components/Logo";
 import { listPublicPartners } from "@/lib/partner";
-import { company, badges, coreServices, stats, network, products, founder } from "@/lib/istack";
+import { company, badges, coreServices, network, products, founder } from "@/lib/istack";
 import { person } from "@/lib/content";
 import { getPublishedPosts } from "@/lib/blog";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
@@ -138,7 +138,7 @@ export default async function Home() {
 
         {/* ───────── ABOUT ───────── */}
         <section className="section section-soft">
-          <div className="container about-grid">
+          <div className="container about-grid about-solo">
             <div className="reveal">
               <Label>Who we are</Label>
               <h2>About Istack</h2>
@@ -146,14 +146,6 @@ export default async function Home() {
               <a href="/about" className="btn btn-outline">
                 Our Story
               </a>
-            </div>
-            <div className="stats reveal">
-              {stats.map((s) => (
-                <div key={s.label} className="stat">
-                  <span className="stat-value">{s.value}</span>
-                  <span className="stat-label">{s.label}</span>
-                </div>
-              ))}
             </div>
           </div>
         </section>
