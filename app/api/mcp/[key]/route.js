@@ -6,7 +6,7 @@ import { handleMessage } from "@/lib/mcp";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 function authorised(key, req) {
   const secret = process.env.MCP_SECRET || "";

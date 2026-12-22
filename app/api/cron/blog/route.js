@@ -3,7 +3,7 @@ import { createDraft } from "@/lib/blog";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 // Daily (08:00 Lagos): the AI writer drafts a post and emails it for approval.
 export async function GET(req) {

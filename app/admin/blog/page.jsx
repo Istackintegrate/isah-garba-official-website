@@ -6,7 +6,7 @@ import { generateAction, decideAction, resendAction, deleteAction } from "./acti
 import GenerateButton from "./GenerateButton";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 300;
 export const metadata = { title: "Blog writer · Istack admin", robots: { index: false, follow: false } };
 
 const when = (d) => (d ? new Date(d).toLocaleString("en-GB", { timeZone: "Africa/Lagos", dateStyle: "medium", timeStyle: "short" }) : "");
