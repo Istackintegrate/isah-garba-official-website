@@ -65,7 +65,7 @@ export default function IsahSite() {
                 technology that simply works.
               </p>
               <div className="cta-row">
-                <a href="#contact" className="btn btn-cyan">Work with me</a>
+                <a href="/partners#request" className="btn btn-cyan">Work with me</a>
                 <a href="#work" className="btn btn-ghost">See my work</a>
               </div>
             </div>
