@@ -96,18 +96,28 @@ export default function IsahSite() {
           <div className="container">
             <h2 className="me-h2">Selected work</h2>
             <div className="me-work">
-              {work.map((w) => (
-                <article key={w.name} className="me-card">
-                  <p className="me-card-role">{w.role}</p>
-                  <h3>{w.name}</h3>
-                  <p>{w.text}</p>
-                  {w.url && (
-                    <a className="me-card-link" href={w.url} target="_blank" rel="noopener noreferrer">
-                      Visit {w.host}
-                    </a>
-                  )}
-                </article>
-              ))}
+              {work.map((w) => {
+                const inner = (
+                  <>
+                    <p className="me-card-role">{w.role}</p>
+                    <h3>{w.name}</h3>
+                    <p>{w.text}</p>
+                    <span className="me-card-go" aria-hidden="true">Open project &rarr;</span>
+                  </>
+                );
+                const ext = w.url && w.url.startsWith("http");
+                return (
+                  <a
+                    key={w.name}
+                    className="me-card me-card-click"
+                    href={w.url || "/"}
+                    aria-label={`Open ${w.name}`}
+                    {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
+                    {inner}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </section>

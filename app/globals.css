@@ -1027,3 +1027,8 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
 .partner-chip .partner-initials { width: 52px; height: 52px; font-size: 1.05rem; flex: none; }
 .partner-chip img.partner-own { height: 56px; width: 56px; max-width: 56px; border-radius: 14px; object-fit: cover; flex: none; }
 .about-grid.about-solo { grid-template-columns: 1fr; max-width: 820px; }
+.me-card-click { display: block; text-decoration: none; color: inherit; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.me-card-click:hover, .me-card-click:focus-visible { transform: translateY(-3px); border-color: var(--cyan); box-shadow: 0 14px 34px rgba(6,42,74,.12); }
+.me-card-click:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.me-card-go { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 14px; color: var(--ocean); }
+.me-card-click:hover .me-card-go { color: var(--cyan); }
