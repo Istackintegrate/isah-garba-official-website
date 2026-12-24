@@ -162,6 +162,27 @@ export default function IsahSite() {
           </div>
         </section>
 
+        <section id="find-me" className="section">
+          <div className="container">
+            <h2 className="me-h2">Find me online</h2>
+            <div className="me-find">
+              <img className="me-find-photo" src="/isah-garba.webp" alt="Isah Garba Isah, full-stack developer and founder of Istack Integrated Solutions, Katsina" width="160" height="160" loading="lazy" />
+              <div>
+                <p className="me-find-name">Isah Garba Isah</p>
+                <p className="me-find-sub">Full-stack developer · Founder, Istack Integrated Solutions Ltd. · Katsina, Nigeria</p>
+                <ul className="me-find-list">
+                  <li><span>LinkedIn</span><a href={socials.linkedin} target="_blank" rel="noopener noreferrer me">linkedin.com/in/isah-garba-9a5b12324</a></li>
+                  <li><span>Instagram</span><a href={socials.instagram} target="_blank" rel="noopener noreferrer me">@istackintegrate</a></li>
+                  <li><span>X</span><a href={socials.x} target="_blank" rel="noopener noreferrer me">@istackintegrate</a></li>
+                  <li><span>TikTok</span><a href={socials.tiktok} target="_blank" rel="noopener noreferrer me">@theistack</a></li>
+                  <li><span>Facebook</span><a href={socials.facebook} target="_blank" rel="noopener noreferrer me">Isah Garba</a></li>
+                  <li><span>GitHub</span><a href={socials.github} target="_blank" rel="noopener noreferrer me">github.com/Istackintegrate</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="contact" className="me-contact">
           <div className="container">
             <h2>Let&apos;s build something useful</h2>

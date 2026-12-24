@@ -1032,3 +1032,13 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
 .me-card-click:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .me-card-go { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 14px; color: var(--ocean); }
 .me-card-click:hover .me-card-go { color: var(--cyan); }
+.me-find { display: flex; gap: 28px; align-items: center; background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.me-find-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; flex: none; border: 4px solid #fff; box-shadow: 0 10px 28px rgba(6,42,74,.14); }
+.me-find-name { font-size: 24px; font-weight: 800; color: var(--ink); margin: 0 0 4px; }
+.me-find-sub { color: var(--muted); margin: 0 0 14px; }
+.me-find-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.me-find-list li { display: flex; gap: 12px; flex-wrap: wrap; }
+.me-find-list span { min-width: 84px; font-weight: 700; color: var(--ocean); }
+.me-find-list a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); word-break: break-all; }
+.me-find-list a:hover { color: var(--ocean); border-color: var(--cyan); }
+@media (max-width: 640px) { .me-find { flex-direction: column; text-align: center; } .me-find-list li { justify-content: center; } }

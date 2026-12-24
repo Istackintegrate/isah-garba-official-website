@@ -10,7 +10,7 @@ export function personJsonLd() {
     "@type": "Person",
     "@id": `${url}/isah#person`,
     name: "Isah Garba Isah",
-    alternateName: ["Isah Garba", "Engr Isah Garba", "Engineer Isah Garba", "Engr. Isah Garba Isah", "Isah Garba Isah Katsina"],
+    alternateName: ["Isah Garba", "Engr Isah Garba", "Engineer Isah Garba", "Engr. Isah Garba Isah", "Isah Garba Isah Katsina", "@istackintegrate"],
     url: `${url}/isah`,
     image: `${url}/isah-garba.webp`,
     jobTitle: "Full-stack developer and founder",
@@ -26,7 +26,7 @@ export function personJsonLd() {
       { "@type": "Organization", name: "Katsina Digital Innovation Hub" },
     ],
     knowsAbout: ["Full-stack web development", "React", "Next.js", "Node.js", "PostgreSQL", "Prisma", "UI/UX design", "Data collection and validation", "ICT training"],
-    sameAs: [socials.linkedin, socials.facebook, socials.x, socials.instagram, socials.github, "https://gasrefil.ng"],
+    sameAs: [socials.linkedin, socials.facebook, socials.x, socials.instagram, socials.tiktok, socials.github, "https://gasrefil.ng"].filter(Boolean),
   };
 }
 
