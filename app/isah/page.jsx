@@ -43,7 +43,6 @@ export default function IsahSite() {
             <a href="#about">About</a>
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
-            <a href="#contact">Contact</a>
             <a href="/" className="me-istack">
               <FlowMark size={18} light /> Istack ↗
             </a>
@@ -195,22 +194,6 @@ export default function IsahSite() {
                   <li><span>GitHub</span><a href={socials.github} target="_blank" rel="noopener noreferrer me">github.com/Istackintegrate</a></li>
                 </ul>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="me-contact">
-          <div className="container">
-            <h2>Let&apos;s build something useful</h2>
-            <p>For projects, collaborations or speaking, reach me directly. For company work, you can also go through Istack.</p>
-            <div className="me-contact-links">
-              <a href={`mailto:${person.email}`}>{person.email}</a>
-              <a href={person.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp {person.phone}</a>
-              <a href={socials.linkedin} target="_blank" rel="noopener noreferrer me">LinkedIn</a>
-              <a href={socials.facebook} target="_blank" rel="noopener noreferrer me">Facebook</a>
-              <a href={socials.x} target="_blank" rel="noopener noreferrer">X (Twitter)</a>
-              <a href={socials.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
-              <a href="/partners#request">Request a project via Istack</a>
             </div>
           </div>
         </section>
