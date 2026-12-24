@@ -4,7 +4,7 @@ import NetworkBg from "../components/NetworkBg";
 import TechBg from "../components/TechBg";
 import { person, experience, stack } from "@/lib/content";
 import { products, company, socials } from "@/lib/istack";
-import { JsonLd, personJsonLd } from "@/lib/seo";
+import { JsonLd, personJsonLd, profilePageJsonLd, faqJsonLd, isahFaq } from "@/lib/seo";
 
 export const metadata = {
   title: "Isah Garba Isah (Isah Garba) · Full-stack developer, founder of Istack Integrated Solutions",
@@ -32,6 +32,8 @@ export default function IsahSite() {
   return (
     <div className="me">
       <JsonLd data={personJsonLd()} />
+      <JsonLd data={profilePageJsonLd()} />
+      <JsonLd data={faqJsonLd(isahFaq)} />
       <header className="me-nav">
         <div className="container me-nav-inner">
           <a href="/isah" className="me-brand">
@@ -158,6 +160,20 @@ export default function IsahSite() {
                 <h3>Education</h3>
                 <p>B.Sc. Biochemistry, Federal University Dutsin-Ma (2020 – 2024) · NYSC (2026)</p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="who" className="section section-soft">
+          <div className="container">
+            <h2 className="me-h2">Who is Isah Garba Isah?</h2>
+            <div className="me-faq">
+              {isahFaq.map((f) => (
+                <div key={f.q} className="me-faq-item">
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

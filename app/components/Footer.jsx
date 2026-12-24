@@ -30,6 +30,7 @@ export default function Footer() {
           <a href={socials.x} target="_blank" rel="noopener noreferrer">X (Twitter)</a>
           <a href={socials.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
           <a href={socials.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href={socials.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
           <a href={socials.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>

@@ -13,6 +13,8 @@ export function personJsonLd() {
     alternateName: ["Isah Garba", "Engr Isah Garba", "Engineer Isah Garba", "Engr. Isah Garba Isah", "Isah Garba Isah Katsina", "@istackintegrate"],
     url: `${url}/isah`,
     image: `${url}/isah-garba.webp`,
+    disambiguatingDescription: "Katsina-based Nigerian full-stack developer and founder of Istack Integrated Solutions Ltd.",
+    mainEntityOfPage: `${url}/isah`,
     jobTitle: "Full-stack developer and founder",
     description:
       "Isah Garba Isah is a Nigerian full-stack developer and technology entrepreneur in Katsina, founder of Istack Integrated Solutions Ltd. and GasRefil, and co-founder and COO of Gradepy Technologies Ltd.",
@@ -46,7 +48,37 @@ export function organizationJsonLd() {
     email: person.email,
     telephone: person.phone,
     founder: { "@type": "Person", "@id": `${url}/isah#person`, name: "Isah Garba Isah", alternateName: "Isah Garba", url: `${url}/isah` },
-    sameAs: [socials.x, socials.instagram, socials.github, "https://gasrefil.ng"],
+    sameAs: [socials.linkedin, socials.facebook, socials.x, socials.instagram, socials.tiktok, socials.github, "https://gasrefil.ng"].filter(Boolean),
+  };
+}
+
+export const isahFaq = [
+  { q: "Who is Isah Garba Isah?", a: "Isah Garba Isah is a Nigerian full-stack developer and technology entrepreneur based in Katsina. He is the founder and CEO of Istack Integrated Solutions Ltd. and co-founder and Chief Operating Officer of Gradepy Technologies Ltd." },
+  { q: "What does Isah Garba Isah do?", a: "He designs and builds complete web products, from the interface to the APIs, databases and deployment. He also runs digital services and ICT training, and leads Istack's own products: GasRefil, CodeLab Academy, QRVault, ClimaSense AI and HydroCore." },
+  { q: "Where is he based?", a: "Katsina, Katsina State, Nigeria. He studied Biochemistry at Federal University Dutsin-Ma and works with businesses, schools and organisations across Northern Nigeria." },
+  { q: "Is he the same person as other people called Isah Garba?", a: "No. This page is about the Katsina-based developer and founder of Istack Integrated Solutions. Other people share a similar name, including academics and public figures, and they are not connected to this site." },
+  { q: "How can I contact Isah Garba Isah?", a: "Email isahstack@gmail.com, message him on WhatsApp, or send a project request through istackintegrated.com/partners. His official accounts are listed on his Find me online section." },
+];
+
+export function profilePageJsonLd() {
+  const url = siteUrl();
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${url}/isah#profile`,
+    url: `${url}/isah`,
+    name: "Isah Garba Isah · Full-stack developer and founder",
+    inLanguage: "en-NG",
+    isPartOf: { "@id": `${url}/#organization` },
+    mainEntity: { "@id": `${url}/isah#person` },
+  };
+}
+
+export function faqJsonLd(list) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: list.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 }
 
