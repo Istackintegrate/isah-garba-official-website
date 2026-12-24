@@ -1,14 +1,16 @@
 import { notFound } from "next/navigation";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
-import { getPublishedPost } from "@/lib/blog";
+import { getPublishedPost, ensureHausa } from "@/lib/blog";
 import { renderMarkdown } from "@/lib/markdown";
 import { person } from "@/lib/content";
 import BlogArt from "../../components/BlogArt";
 import PostEngage from "../../components/PostEngage";
+import { after } from "next/server";
 import PostLanguage from "../../components/PostLanguage";
 
 export const revalidate = 60;
+export const maxDuration = 120;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -33,6 +35,7 @@ export default async function BlogPost({ params }) {
   const { slug } = await params;
   const post = await getPublishedPost(slug);
   if (!post) notFound();
+  if (!post.contentHa) after(() => ensureHausa(post.id));
 
   return (
     <>
