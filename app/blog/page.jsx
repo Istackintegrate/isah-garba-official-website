@@ -43,7 +43,7 @@ export default async function BlogIndex() {
           {lead && (
             <a href={`/blog/${lead.slug}`} className="lead-post">
               <BlogArt post={lead} />
-              <span className="post-date">{fmt(lead.publishedAt)}</span>
+              <span className="post-date">{fmt(lead.publishedAt)}{lead.titleHa && <span className="lang-badge">English · Hausa</span>}</span>
               <h2>{lead.title}</h2>
               <p>{lead.excerpt}</p>
               <PostStats slug={lead.slug} views={lead.views} likes={lead.likes} />
@@ -56,7 +56,7 @@ export default async function BlogIndex() {
               {rest.map((p) => (
                 <li key={p.slug}>
                   <a href={`/blog/${p.slug}`}>
-                    <span className="post-date">{fmt(p.publishedAt)}</span>
+                    <span className="post-date">{fmt(p.publishedAt)}{p.titleHa && <span className="lang-badge">English · Hausa</span>}</span>
                     <span className="post-title">{p.title}</span>
                     <span className="post-excerpt">{p.excerpt}</span>
                     <PostStats slug={p.slug} views={p.views} likes={p.likes} />

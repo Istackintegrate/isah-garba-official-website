@@ -6,6 +6,7 @@ import { renderMarkdown } from "@/lib/markdown";
 import { person } from "@/lib/content";
 import BlogArt from "../../components/BlogArt";
 import PostEngage from "../../components/PostEngage";
+import PostLanguage from "../../components/PostLanguage";
 
 export const revalidate = 60;
 
@@ -39,14 +40,30 @@ export default async function BlogPost({ params }) {
       <main className="article-wrap">
         <article className="article container">
           <a href="/blog" className="back-link">← All guides</a>
-          <h1 className="article-title">{post.title}</h1>
-          <p className="article-dek">{post.excerpt}</p>
-          <p className="article-meta">
-            Istack Integrated Solutions · {fmt(post.publishedAt)} · {post.readingMinutes} min read
-          </p>
-          <PostEngage slug={post.slug} views={post.views} likes={post.likes} />
-          <BlogArt post={post} />
-          <div className="prose" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }} />
+          <PostLanguage
+            shared={
+              <>
+                <PostEngage slug={post.slug} views={post.views} likes={post.likes} />
+                <BlogArt post={post} />
+              </>
+            }
+            en={{
+              title: post.title,
+              excerpt: post.excerpt,
+              meta: `Istack Integrated Solutions · ${fmt(post.publishedAt)} · ${post.readingMinutes} min read`,
+              html: renderMarkdown(post.content),
+            }}
+            ha={
+              post.contentHa
+                ? {
+                    title: post.titleHa || post.title,
+                    excerpt: post.excerptHa || post.excerpt,
+                    meta: `Istack Integrated Solutions · ${fmt(post.publishedAt)} · minti ${post.readingMinutes} na karatu`,
+                    html: renderMarkdown(post.contentHa),
+                  }
+                : null
+            }
+          />
           <PostEngage slug={post.slug} views={post.views} likes={post.likes} variant="card" />
           {post.tags?.length > 0 && (
             <div className="tags article-tags">

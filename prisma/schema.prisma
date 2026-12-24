@@ -49,6 +49,9 @@ model BlogPost {
   title          String     @db.VarChar(200)
   excerpt        String     @db.VarChar(400)
   content        String     @db.Text
+  titleHa        String?    @db.VarChar(300)
+  excerptHa      String?    @db.VarChar(600)
+  contentHa      String?    @db.Text
   tags           String[]
   topic          String?    @db.VarChar(300)
   readingMinutes Int        @default(4)

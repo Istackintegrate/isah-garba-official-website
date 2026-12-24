@@ -36,6 +36,12 @@ if (process.env.DATABASE_URL) {
   }
   if (!synced) {
     console.warn("WARNING: could not reach the database to sync the schema. The site will still deploy; redeploy once the database is reachable.");
+  } else {
+    try {
+      run("node scripts/seed-hausa.mjs", env);
+    } catch {
+      console.warn("Hausa seed step failed; continuing with the build.");
+    }
   }
 } else {
   console.log("No DATABASE_URL: skipping schema sync (contact form falls back to email)");
