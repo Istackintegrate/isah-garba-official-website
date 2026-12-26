@@ -19,6 +19,11 @@ export default async function AdminPage({ searchParams }) {
   }
 
   const subscribers = await prisma.subscriber.findMany({ orderBy: { createdAt: "desc" }, take: 500 }).catch(() => []);
+  const [gasTotal, istackTotal] = await Promise.all([
+    prisma.subscriber.count({ where: { source: "gasrefil" } }).catch(() => 0),
+    prisma.subscriber.count({ where: { source: { not: "gasrefil" } } }).catch(() => 0),
+  ]);
+  const gasList = subscribers.filter((x) => x.source === "gasrefil");
   const [messages, counts] = await Promise.all([
     prisma.contactMessage.findMany({ where: filter ? { status: filter } : undefined, orderBy: { createdAt: "desc" }, take: 200 }),
     prisma.contactMessage.groupBy({ by: ["status"], _count: { _all: true } }),
@@ -40,11 +45,19 @@ export default async function AdminPage({ searchParams }) {
           <a href="/admin?status=ARCHIVED" className={filter === "ARCHIVED" ? "active" : ""}>archived ({count("ARCHIVED")})</a>
         </nav>
       </div>
+      <details className="writer-card" open>
+        <summary>
+          <strong>GasRefil early access ({gasTotal})</strong>
+        </summary>
+        <p className="tiny-note">
+          {gasList.map((x) => `${x.email} (${new Date(x.createdAt).toLocaleDateString("en-GB")})`).join(", ") || "No GasRefil sign-ups yet."}
+        </p>
+      </details>
       <details className="writer-card">
         <summary>
-          <strong>Newsletter subscribers ({subscribers.length})</strong>
+          <strong>Istack newsletter subscribers ({istackTotal})</strong>
         </summary>
-        <p className="tiny-note">{subscribers.map((x) => `${x.email}${x.source === "gasrefil" ? " (GasRefil)" : ""}`).join(", ") || "No subscribers yet."}</p>
+        <p className="tiny-note">{subscribers.filter((x) => x.source !== "gasrefil").map((x) => x.email).join(", ") || "No subscribers yet."}</p>
       </details>
       {messages.length === 0 && <p className="muted">No messages here yet.</p>}
       <div className="admin-list">
