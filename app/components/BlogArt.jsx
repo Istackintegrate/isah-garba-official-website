@@ -144,8 +144,8 @@ function Code() {
         </g>
       ))}
       <rect className="ba-blink" x="330" y="231" width="9" height="15" fill="#fff" />
-      <g className="ba-float"><text x="506" y="92" fontSize="40" fontWeight="700" fill={CY} fontFamily="monospace" className="ba-glow">{"</>"}</text></g>
-      <g className="ba-float" style={d(1)}><text x="62" y="236" fontSize="34" fontWeight="700" fill={ICE} fontFamily="monospace" opacity=".8">{"{ }"}</text></g>
+      <g className="ba-float"><text x="506" y="92" fontSize="40" fontWeight="600" fill={CY} fontFamily="monospace" className="ba-glow">{"</>"}</text></g>
+      <g className="ba-float" style={d(1)}><text x="62" y="236" fontSize="34" fontWeight="600" fill={ICE} fontFamily="monospace" opacity=".8">{"{ }"}</text></g>
     </>
   );
 }
@@ -204,7 +204,7 @@ function Money() {
       <g className="ba-floatslow">
         {[0, 1, 2, 3].map((i) => <ellipse key={i} cx="450" cy={228 - i * 18} rx="52" ry="14" fill="#0e5e8c" stroke={EDGE} strokeWidth="2" />)}
         <ellipse cx="450" cy="156" rx="52" ry="14" fill={CY} className="ba-glow" />
-        <text x="450" y="162" textAnchor="middle" fontSize="18" fontWeight="800" fill="#062a4a">₦</text>
+        <text x="450" y="162" textAnchor="middle" fontSize="18" fontWeight="600" fill="#062a4a">₦</text>
       </g>
       {[0, 1, 2].map((i) => (
         <g key={i} className="ba-coin" style={d(i * 0.8)}>

@@ -22,11 +22,11 @@ export default function GasScene() {
           <rect x="0" y="34" width="190" height="12" rx="6" fill="#059669" />
           <rect x="14" y="46" width="8" height="76" fill="#065f46" opacity=".8" />
           <rect x="168" y="46" width="8" height="76" fill="#065f46" opacity=".8" />
-          <text x="95" y="44" textAnchor="middle" fontSize="9" fontWeight="800" fill="#ecfdf5" letterSpacing="1.5">GASREFIL</text>
+          <text x="95" y="44" textAnchor="middle" fontSize="9" fontWeight="600" fill="#ecfdf5" letterSpacing="1.5">GASREFIL</text>
           <g transform="translate(70 64)">
             <rect x="0" y="0" width="38" height="58" rx="7" fill="#fff" stroke="#059669" strokeWidth="2" />
             <rect x="6" y="7" width="26" height="14" rx="3" fill="#065f46" />
-            <text className="gs-digits" x="19" y="18" textAnchor="middle" fontSize="9" fontWeight="800" fill="#34d399">12.5</text>
+            <text className="gs-digits" x="19" y="18" textAnchor="middle" fontSize="9" fontWeight="600" fill="#34d399">12.5</text>
             <path d="M38 30h8c8 0 8 12 8 22" fill="none" stroke="#065f46" strokeWidth="3" strokeLinecap="round" />
             <rect x="48" y="50" width="12" height="8" rx="2" fill="#065f46" />
           </g>
@@ -55,7 +55,7 @@ export default function GasScene() {
             {[14, 38, 62, 86].map((x) => <rect key={x} x={x - 8} y="-14" width="18" height="16" rx="7" fill="#ecfdf5" stroke="#065f46" strokeWidth="2" />)}
             <path d="M110 10h28l14 16v16h-42z" fill="#065f46" />
             <path d="M118 14h16l8 12h-24z" fill="#a7f3d0" />
-            <text x="55" y="27" textAnchor="middle" fontSize="11" fontWeight="800" fill="#ecfdf5" letterSpacing="1">GASREFIL</text>
+            <text x="55" y="27" textAnchor="middle" fontSize="11" fontWeight="600" fill="#ecfdf5" letterSpacing="1">GASREFIL</text>
             <g className="gs-wheel"><circle cx="26" cy="44" r="9" fill="#0f1f1a" /><path d="M26 38v12M20 44h12" stroke="#6ee7b7" strokeWidth="2" /></g>
             <g className="gs-wheel"><circle cx="128" cy="44" r="9" fill="#0f1f1a" /><path d="M128 38v12M122 44h12" stroke="#6ee7b7" strokeWidth="2" /></g>
           </g>
