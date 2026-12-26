@@ -45,14 +45,29 @@ export default async function AdminPage({ searchParams }) {
           <a href="/admin?status=ARCHIVED" className={filter === "ARCHIVED" ? "active" : ""}>archived ({count("ARCHIVED")})</a>
         </nav>
       </div>
-      <details className="writer-card" open>
-        <summary>
-          <strong>GasRefil early access ({gasTotal})</strong>
-        </summary>
-        <p className="tiny-note">
-          {gasList.map((x) => `${x.email} (${new Date(x.createdAt).toLocaleDateString("en-GB")})`).join(", ") || "No GasRefil sign-ups yet."}
-        </p>
-      </details>
+      <section className="gas-card">
+        <div className="gas-top">
+          <div>
+            <p className="gas-label">GasRefil early access</p>
+            <p className="gas-num">{gasTotal}</p>
+            <p className="gas-sub">{gasTotal === 1 ? "person is" : "people are"} waiting for the product</p>
+          </div>
+          <span className="gas-pill">{gasList.filter((x) => Date.now() - new Date(x.createdAt).getTime() < 7 * 864e5).length} this week</span>
+        </div>
+        {gasList.length === 0 ? (
+          <p className="tiny-note">No GasRefil sign-ups yet.</p>
+        ) : (
+          <ul className="gas-list">
+            {gasList.map((x) => (
+              <li key={x.id || x.email}>
+                <span className="gas-avatar">{x.email.charAt(0).toUpperCase()}</span>
+                <span className="gas-email">{x.email}</span>
+                <span className="gas-date">{new Date(x.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
       <details className="writer-card">
         <summary>
           <strong>Istack newsletter subscribers ({istackTotal})</strong>
