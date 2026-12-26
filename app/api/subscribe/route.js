@@ -18,14 +18,19 @@ export async function POST(req) {
   const email = String(body.email || "").trim().toLowerCase().slice(0, 200);
   if (!EMAIL_RE.test(email)) return NextResponse.json({ error: "Enter a valid email address." }, { status: 422 });
   const source = ["istack", "gasrefil"].includes(body.source) ? body.source : "istack";
+  const city = String(body.city || "").replace(/\s+/g, " ").trim().slice(0, 80).replace(/\b\p{L}/gu, (c) => c.toUpperCase());
+  if (source === "gasrefil" && city.length < 2) return NextResponse.json({ error: "Enter your city." }, { status: 422 });
   const prisma = getPrisma();
   if (!prisma) return NextResponse.json({ error: "Sign-ups are unavailable right now." }, { status: 503 });
   try {
     let isNew = true;
     try {
-      await withDb((db) => db.subscriber.create({ data: { email, source } }));
+      await withDb((db) => db.subscriber.create({ data: { email, source, city: city || null } }));
     } catch (err) {
-      if (err?.code === "P2002") isNew = false; // already on the list
+      if (err?.code === "P2002") {
+        isNew = false; // already on the list
+        if (city) await withDb((db) => db.subscriber.update({ where: { email }, data: { city } })).catch(() => {});
+      }
       else throw err;
     }
     const mail = isNew ? await sendWelcomeEmail(email, source) : { sent: false };

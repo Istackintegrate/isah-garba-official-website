@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { celebrate } from "@/lib/confetti";
 
-export default function NewsletterForm({ source = "istack", button = "Subscribe", placeholder = "Your email address" }) {
+export default function NewsletterForm({ source = "istack", button = "Subscribe", placeholder = "Your email address", askCity = false }) {
   const [state, setState] = useState({ status: "idle", msg: "" });
 
   async function onSubmit(e) {
@@ -34,6 +34,12 @@ export default function NewsletterForm({ source = "istack", button = "Subscribe"
     <form className="newsletter-form" onSubmit={onSubmit}>
       <label className="sr-only" htmlFor="nl-email">Email address</label>
       <input id="nl-email" name="email" type="email" required placeholder={placeholder} autoComplete="email" />
+      {askCity && (
+        <>
+          <label className="sr-only" htmlFor="nl-city">Your city</label>
+          <input id="nl-city" name="city" type="text" required minLength={2} maxLength={80} placeholder="Your city, e.g. Katsina" autoComplete="address-level2" />
+        </>
+      )}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
       <button className="btn btn-primary" disabled={state.status === "sending"}>
         {state.status === "sending" ? "Sending…" : button}

@@ -201,8 +201,8 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
 .newsletter { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; background: var(--ocean); color: #dcecf5; border-radius: 30px; padding: 52px; }
 .newsletter h2 { color: #fff; margin-bottom: 10px; }
 .newsletter-form { display: flex; flex-wrap: wrap; gap: 12px; }
-.newsletter-form input[type="email"] { flex: 1 1 220px; font: inherit; padding: 15px 18px; border-radius: 14px; border: 0; outline: none; color: var(--ink); }
-.newsletter-form input[type="email"]:focus { box-shadow: 0 0 0 3px var(--cyan); }
+.newsletter-form input[type="email"], .newsletter-form input[name="city"] { flex: 1 1 220px; font: inherit; padding: 15px 18px; border-radius: 14px; border: 0; outline: none; color: var(--ink); }
+.newsletter-form input[type="email"]:focus, .newsletter-form input[name="city"]:focus { box-shadow: 0 0 0 3px var(--cyan); }
 .newsletter-form .btn-primary { background: var(--navy); box-shadow: none; }
 .newsletter-form .btn-primary:hover { background: var(--navy-2); }
 .nl-status { flex-basis: 100%; font-weight: 600; }
@@ -487,10 +487,9 @@ h1, h2, h3 { color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; fon
 .g .burger span { background: var(--g-ink); }
 .g .menu-links a:not(.g-btn) { color: var(--g-ink); }
 .g .menu-overlay { background: linear-gradient(180deg, #fff 55%, var(--em-soft) 100%); }
-.g .menu-links a:not(.g-btn) { align-items: center; font-size: 1.35rem; padding: 19px 4px; border-bottom: 1px solid #e0ece6; }
-.g .menu-links a:not(.g-btn)::after { content: ""; width: 9px; height: 9px; border-top: 2.5px solid var(--em-d); border-right: 2.5px solid var(--em-d); transform: rotate(45deg); margin-right: 6px; flex: none; }
+.g .menu-links a:not(.g-btn) { align-items: center; font-size: 1.2rem; font-weight: 500; padding: 19px 4px; border-bottom: 1px solid #e0ece6; }
 .g .menu-links a:not(.g-btn):active { color: var(--em-d); }
-.g .menu-links a.g-btn { margin-top: 32px; padding: 18px 24px; font-size: 1.12rem; color: #fff; justify-content: center; border-bottom: 1.5px solid var(--em-d); box-shadow: 0 14px 30px -14px rgba(5, 150, 105, 0.7); }
+.g .menu-links a.g-btn { margin-top: 32px; padding: 18px 24px; font-size: 1.05rem; font-weight: 600; color: #fff; justify-content: center; border-bottom: 1.5px solid var(--em-d); box-shadow: 0 14px 30px -14px rgba(5, 150, 105, 0.7); }
 .g-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 26px; border-radius: 14px; background: var(--em-d); color: #fff; font-weight: 700; border: 1.5px solid var(--em-d); transition: background 0.15s, transform 0.15s; }
 .g-btn:hover { background: var(--em-dd); border-color: var(--em-dd); transform: translateY(-1px); }
 .g-btn-ghost { background: #fff; color: var(--g-ink); border-color: #d6e6de; }
@@ -1068,6 +1067,7 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
 .gas-list li:last-child { border-bottom: 0; }
 .gas-avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--soft-2); color: var(--navy); font-weight: 800; display: grid; place-items: center; }
 .gas-email { flex: 1; min-width: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; font-size: .95rem; }
+.gas-city { display: block; font-weight: 500; font-size: .8rem; color: var(--muted); margin-top: 1px; }
 .gas-date { flex: none; color: var(--muted); font-size: .85rem; }
 
 /* Services: how we work + sectors */

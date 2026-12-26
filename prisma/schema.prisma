@@ -73,6 +73,7 @@ model Subscriber {
   id        String   @id @default(cuid())
   email     String   @unique @db.VarChar(200)
   source    String   @default("istack") @db.VarChar(40)
+  city      String?  @db.VarChar(80)
   createdAt DateTime @default(now())
 }
 

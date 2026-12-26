@@ -249,9 +249,9 @@ export default function GasRefilSite() {
           <div className="container g-wait">
             <div>
               <h2>Be first to try GasRefil</h2>
-              <p>Leave your email and we&apos;ll tell you when GasRefil is available in your area.</p>
+              <p>Leave your email and your city, and we&apos;ll tell you when GasRefil is available in your area.</p>
             </div>
-            <NewsletterForm source="gasrefil" button="Get early access" placeholder="Your email address" />
+            <NewsletterForm source="gasrefil" button="Get early access" placeholder="Your email address" askCity />
           </div>
         </section>
       </main>

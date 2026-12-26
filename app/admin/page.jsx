@@ -61,7 +61,7 @@ export default async function AdminPage({ searchParams }) {
             {gasList.map((x) => (
               <li key={x.id || x.email}>
                 <span className="gas-avatar">{x.email.charAt(0).toUpperCase()}</span>
-                <span className="gas-email">{x.email}</span>
+                <span className="gas-email">{x.email}{x.city ? <small className="gas-city">{x.city}</small> : null}</span>
                 <span className="gas-date">{new Date(x.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
               </li>
             ))}
