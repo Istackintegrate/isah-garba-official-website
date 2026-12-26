@@ -30,7 +30,7 @@ Next.js (App Router) front end with a Prisma + Neon Postgres backend, deployed o
 | `DATABASE_URL` | Neon connection string (added automatically by Vercel Storage → Neon) |
 | `ADMIN_PASSWORD` | Password for `/admin` and `/admin/blog` |
 | `RESEND_API_KEY` | Sends the approval emails (resend.com, free plan) |
-| `APPROVER_EMAIL` | Who approves posts (default isahstack@gmail.com) |
+| `APPROVER_EMAIL` | Who approves posts (default istackintegrated@gmail.com) |
 | `CRON_SECRET` | Protects the weekly writer job |
 | `BLOG_MODEL` | Optional AI Gateway model id |
 | `MCP_SECRET` | Secret part of the Claude connector URL |

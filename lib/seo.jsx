@@ -57,7 +57,7 @@ export const isahFaq = [
   { q: "What does Isah Garba Isah do?", a: "He designs and builds complete web products, from the interface to the APIs, databases and deployment. He also runs digital services and ICT training, and leads Istack's own products: GasRefil, CodeLab Academy, QRVault, ClimaSense AI and HydroCore." },
   { q: "Where is he based?", a: "Katsina, Katsina State, Nigeria. He studied Biochemistry at Federal University Dutsin-Ma and works with businesses, schools and organisations across Northern Nigeria." },
   { q: "Is he the same person as other people called Isah Garba?", a: "No. This page is about the Katsina-based developer and founder of Istack Integrated Solutions. Other people share a similar name, including academics and public figures, and they are not connected to this site." },
-  { q: "How can I contact Isah Garba Isah?", a: "Email isahstack@gmail.com, message him on WhatsApp, or send a project request through istackintegrated.com/partners. His official accounts are listed on his Find me online section." },
+  { q: "How can I contact Isah Garba Isah?", a: "Email istackintegrated@gmail.com, message him on WhatsApp, or send a project request through istackintegrated.com/partners. His official accounts are listed on his Find me online section." },
 ];
 
 export function profilePageJsonLd() {
