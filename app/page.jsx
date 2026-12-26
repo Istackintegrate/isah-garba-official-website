@@ -233,9 +233,6 @@ export default async function Home() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <a href={codelab.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-                Visit {codelab.name} <Arrow />
-              </a>
             </article>
             <article className="product-card reveal">
               <p className="live-badge">
@@ -248,9 +245,6 @@ export default async function Home() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <a href={qrvault.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-                Visit {qrvault.name} <Arrow />
-              </a>
             </article>
             <article className="product-card reveal">
               <p className="live-badge">
@@ -263,9 +257,6 @@ export default async function Home() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <a href={climasense.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-                Visit {climasense.name} <Arrow />
-              </a>
             </article>
             <article className="product-card reveal">
               <p className="live-badge">
@@ -278,9 +269,6 @@ export default async function Home() {
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <a href={hydrocore.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
-                Visit {hydrocore.name} <Arrow />
-              </a>
             </article>
           </div>
         </section>

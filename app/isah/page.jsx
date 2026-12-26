@@ -98,14 +98,16 @@ export default function IsahSite() {
             <h2 className="me-h2">Selected work</h2>
             <div className="me-work">
               {work.map((w) => {
+                const plain = Boolean(w.host && w.host.endsWith(".vercel.app"));
                 const inner = (
                   <>
                     <p className="me-card-role">{w.role}</p>
                     <h3>{w.name}</h3>
                     <p>{w.text}</p>
-                    <span className="me-card-go" aria-hidden="true">Open project &rarr;</span>
+                    {!plain && <span className="me-card-go" aria-hidden="true">Open project &rarr;</span>}
                   </>
                 );
+                if (plain) return <div key={w.name} className="me-card">{inner}</div>;
                 const ext = w.url && w.url.startsWith("http");
                 return (
                   <a
