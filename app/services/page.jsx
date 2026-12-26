@@ -2,7 +2,7 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import { JsonLd, breadcrumbJsonLd, servicesJsonLd } from "@/lib/seo";
 import { coreServices } from "@/lib/istack";
-import { services } from "@/lib/content";
+import { services, steps, sectors } from "@/lib/content";
 
 export const metadata = {
   alternates: { canonical: "/services" },
@@ -48,6 +48,34 @@ export default function Services() {
                 </ul>
               </article>
             ))}
+          </div>
+        </section>
+        <section className="section section-soft">
+          <div className="container">
+            <h2 className="how-title">How we work</h2>
+            <p className="how-intro">Four clear steps, so you always know what happens next.</p>
+            <ol className="how-steps">
+              {steps.map((st, i) => (
+                <li key={st.title}>
+                  <span className="how-num">{i + 1}</span>
+                  <h3>{st.title}</h3>
+                  <p>{st.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+        <section className="section">
+          <div className="container">
+            <h2 className="how-title">Who we work with</h2>
+            <ul className="how-sectors">
+              {sectors.map((sc) => (
+                <li key={sc.name}>
+                  <h3>{sc.name}</h3>
+                  <p>{sc.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
         <section className="section section-soft">

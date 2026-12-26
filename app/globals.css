@@ -1065,3 +1065,14 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
 .gas-avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--soft-2); color: var(--navy); font-weight: 800; display: grid; place-items: center; }
 .gas-email { flex: 1; min-width: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; font-size: .95rem; }
 .gas-date { flex: none; color: var(--muted); font-size: .85rem; }
+
+/* Services: how we work + sectors */
+.how-title { margin-bottom: 8px; }
+.how-intro { color: var(--muted, #4a6275); margin-bottom: 28px; }
+.how-steps, .how-sectors { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.how-steps li, .how-sectors li { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+.how-num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--ocean); color: #fff; font-weight: 800; margin-bottom: 16px; }
+.how-steps h3, .how-sectors h3 { font-size: 1.12rem; margin-bottom: 8px; color: var(--navy); }
+.how-steps p, .how-sectors p { font-size: 0.97rem; }
+@media (max-width: 1080px) { .how-steps, .how-sectors { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .how-steps, .how-sectors { grid-template-columns: 1fr; } }
