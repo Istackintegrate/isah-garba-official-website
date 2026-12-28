@@ -206,10 +206,6 @@ export default function GasRefilSite() {
                 He started GasRefil to solve a problem almost every Nigerian household knows: running out of cooking gas
                 at the worst possible moment.
               </p>
-              <a href={`${ISTACK}/isah`} className="g-site-card">
-                <span>{founder.name}: personal website</span>
-                <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </a>
             </div>
           </div>
         </section>
