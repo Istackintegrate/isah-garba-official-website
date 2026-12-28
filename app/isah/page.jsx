@@ -182,7 +182,7 @@ export default function IsahSite() {
           <div className="container">
             <h2 className="me-h2">Find me online</h2>
             <div className="me-find">
-              <img className="me-find-photo" src="/isah-garba.webp" alt="Isah Garba Isah, full-stack developer and founder of Istack Integrated Solutions, Katsina" width="160" height="160" loading="lazy" />
+              <img className="me-find-photo" src="/isah-garba-v2.webp" alt="Isah Garba Isah, full-stack developer and founder of Istack Integrated Solutions, Katsina" width="160" height="160" loading="lazy" />
               <div>
                 <p className="me-find-name">Isah Garba Isah</p>
                 <p className="me-find-sub">Full-stack developer · Founder, Istack Integrated Solutions Ltd. · Katsina, Nigeria</p>
