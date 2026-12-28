@@ -12,7 +12,7 @@ export function personJsonLd() {
     name: "Isah Garba Isah",
     alternateName: ["Isah Garba", "Engr Isah Garba", "Engineer Isah Garba", "Engr. Isah Garba Isah", "Isah Garba Isah Katsina", "@istackintegrate"],
     url: `${url}/isah`,
-    image: `${url}/isah-garba-v4.webp`,
+    image: `${url}/isah-garba-v5.webp`,
     disambiguatingDescription: "Katsina-based Nigerian full-stack developer and founder of Istack Integrated Solutions Ltd.",
     mainEntityOfPage: `${url}/isah`,
     jobTitle: "Full-stack developer and founder",
