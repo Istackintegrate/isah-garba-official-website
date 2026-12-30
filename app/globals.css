@@ -1081,3 +1081,48 @@ body:has(.g-hero) .svc::after, body:has(.g-hero) .g-feature::after, body:has(.g-
 .how-steps p, .how-sectors p { font-size: 0.97rem; }
 @media (max-width: 1080px) { .how-steps, .how-sectors { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .how-steps, .how-sectors { grid-template-columns: 1fr; } }
+
+/* Admin: visitors dashboard */
+.vis-sites { display: flex; gap: 8px; margin-bottom: 18px; }
+.vis-sites a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-weight: 600; font-size: .9rem; background: #fff; }
+.vis-sites a.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.vis-sites a.g.on { background: #059669; border-color: #059669; }
+.vis-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.vis-stats > div { background: linear-gradient(160deg, #fff, var(--soft)); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.vis-stats p { margin: 0; color: var(--ocean); font-weight: 600; font-size: .85rem; }
+.vis-stats strong { display: block; font-size: 2.3rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; color: var(--navy); margin: 6px 0 2px; }
+.vis-stats small { color: var(--muted); font-size: .82rem; }
+.vis-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 14px; }
+.vis-card h2 { font-size: 1.05rem; font-weight: 600; margin: 0 0 14px; color: var(--navy); }
+.vis-h2b { margin-top: 22px !important; }
+.vis-empty { padding: 28px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); background: var(--soft); }
+.vis-bars, .vis-list, .vis-recent { list-style: none; margin: 0; padding: 0; }
+.vis-bars li { display: flex; align-items: center; gap: 12px; padding: 7px 0; }
+.vis-flag { font-size: 1.35rem; width: 30px; text-align: center; flex: none; }
+.vis-name { width: 150px; flex: none; font-weight: 600; font-size: .92rem; color: var(--ink); }
+.vis-track { flex: 1; height: 10px; border-radius: 999px; background: var(--soft-2); overflow: hidden; }
+.vis-track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--ocean), var(--cyan)); }
+.vis-n { width: 70px; flex: none; text-align: right; font-weight: 600; color: var(--navy); }
+.vis-n small { margin-left: 6px; color: var(--muted); font-weight: 500; font-size: .78rem; }
+.vis-chart { display: flex; align-items: flex-end; gap: 4px; height: 130px; }
+.vis-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.vis-col i { display: block; width: 100%; border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, var(--cyan), var(--ocean)); }
+.vis-axis { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); font-size: .78rem; }
+.vis-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vis-list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .92rem; overflow-wrap: anywhere; }
+.vis-list li:last-child { border-bottom: 0; }
+.vis-list b { color: var(--navy); font-weight: 600; }
+.vis-recent li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.vis-recent li:last-child { border-bottom: 0; }
+.vis-who { flex: 1; min-width: 0; font-weight: 600; color: var(--ink); }
+.vis-who small { display: block; font-weight: 500; color: var(--muted); font-size: .78rem; }
+.vis-path { color: var(--muted); max-width: 22%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vis-tag { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--cyan-soft); color: var(--ocean); font-size: .74rem; font-weight: 600; }
+.vis-tag.g { background: #d1fae5; color: #047857; }
+.vis-when { flex: none; color: var(--muted); font-size: .8rem; width: 60px; text-align: right; }
+@media (max-width: 760px) {
+  .vis-stats { grid-template-columns: 1fr 1fr; }
+  .vis-two { grid-template-columns: 1fr; }
+  .vis-name { width: 96px; }
+  .vis-path { display: none; }
+}

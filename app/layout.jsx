@@ -1,6 +1,7 @@
 import { Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Motion from "./components/Motion";
+import Track from "./components/Track";
 
 const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <Motion />
+        <Track />
       </body>
     </html>
   );

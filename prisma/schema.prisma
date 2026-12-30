@@ -115,3 +115,21 @@ model PartnerRequest {
 
   @@index([status, createdAt])
 }
+
+// One row per page view, for the admin visitors dashboard. No IP address is stored,
+// only the country/city from the host's edge headers and a one-way daily visitor hash.
+model Visit {
+  id        String   @id @default(cuid())
+  site      String   @default("istack") @db.VarChar(20)
+  path      String   @db.VarChar(200)
+  country   String?  @db.VarChar(2)
+  city      String?  @db.VarChar(80)
+  device    String   @default("desktop") @db.VarChar(10)
+  referrer  String?  @db.VarChar(120)
+  visitor   String   @db.VarChar(24)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([country, createdAt])
+  @@index([site, createdAt])
+}
