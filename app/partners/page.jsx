@@ -37,10 +37,10 @@ export default async function Partners() {
         <section className="section section-tight">
           <div className="container partner-grid">
             {network.map((n) => (
-              <div key={n.name} className="partner-tile">
+              <a key={n.name} href={n.url} target="_blank" rel="noopener noreferrer" className="partner-tile" aria-label={`Visit ${n.name}`}>
                 <img src={n.logo} alt={`${n.name} logo`} width={n.w} height={n.h} loading="lazy" />
                 <span>{n.name}</span>
-              </div>
+              </a>
             ))}
             {approved.map((a) => {
               const name = a.publicName || a.organisation;
