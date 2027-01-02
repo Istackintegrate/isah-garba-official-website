@@ -2,7 +2,11 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import { person } from "@/lib/content";
 
-export const metadata = { title: "Privacy and terms · Istack Integrated Solutions Ltd." };
+export const metadata = {
+  alternates: { canonical: "/privacy" },
+  title: "Privacy and terms · Istack Integrated Solutions Ltd.",
+  description: "How Istack Integrated Solutions in Katsina, Nigeria handles the information you send through its website forms, and the terms for using the site.",
+};
 
 export default function Privacy() {
   return (

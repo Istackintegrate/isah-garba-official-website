@@ -6,6 +6,7 @@ import BlogArt from "../components/BlogArt";
 
 export const revalidate = 60;
 export const metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog · Istack Integrated Solutions Ltd.",
   description: "Practical, plain-language writing on business, money, security, psychology, discipline, technology and more, from Istack Integrated Solutions in Katsina, Nigeria.",
 };
